@@ -1,3 +1,7 @@
 .DS_Store
 iNetHack.xcodeproj/xcuserdata
 iNetHack.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Build outputs and editor state
+build/
+.vscode/

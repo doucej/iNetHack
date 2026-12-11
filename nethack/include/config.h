@@ -43,7 +43,7 @@
  * Some combinations make no sense.  See the installation document.
  */
 //#if !defined(NOTTYGRAPHICS)
-//#define TTY_GRAPHICS /* good old tty based graphics */
+/* #define TTY_GRAPHICS */ /* disabled: iOS app provides its own window backend */
 //#endif
 /* #define CURSES_GRAPHICS *//* Curses interface - Karl Garrison*/
 /* #define X11_GRAPHICS */   /* X11 interface */

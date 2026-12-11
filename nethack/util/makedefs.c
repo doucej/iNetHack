@@ -1774,6 +1774,9 @@ static struct win_info window_opts[] = {
 #ifdef BEOS_GRAPHICS /* unmaintained/defunct */
     { "BeOS", "BeOS InterfaceKit" },
 #endif
+#ifdef IPHONE_GRAPHICS
+    { "iphone", "iOS windowing backend" },
+#endif
     { 0, 0 }
 };
 
