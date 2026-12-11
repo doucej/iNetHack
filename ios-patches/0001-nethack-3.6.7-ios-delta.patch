@@ -1,0 +1,2506 @@
+diff --git a/nethack/doc/fixes36.7 b/nethack/doc/fixes36.7
+index f5138bb..68c46bd 100644
+--- a/nethack/doc/fixes36.7
++++ b/nethack/doc/fixes36.7
+@@ -40,6 +40,7 @@ none
+ 
+ Fixes to 3.6.7 Post-release Problems and other Post-release changes
+ -------------------------------------------------------------------
+-none
++extend the fix for build failure with newer c library headers to macOS (pr #988)
++
+ 
+ 
+diff --git a/nethack/include/config.h b/nethack/include/config.h
+index b606b5d..3d70a6f 100644
+--- a/nethack/include/config.h
++++ b/nethack/include/config.h
+@@ -42,20 +42,23 @@
+  * Define all of those you want supported in your binary.
+  * Some combinations make no sense.  See the installation document.
+  */
+-#if !defined(NOTTYGRAPHICS)
+-#define TTY_GRAPHICS /* good old tty based graphics */
+-#endif
++//#if !defined(NOTTYGRAPHICS)
++/* #define TTY_GRAPHICS */ /* disabled: iOS app provides its own window backend */
++//#endif
+ /* #define CURSES_GRAPHICS *//* Curses interface - Karl Garrison*/
+ /* #define X11_GRAPHICS */   /* X11 interface */
+ /* #define QT_GRAPHICS */    /* Qt interface */
+ /* #define GNOME_GRAPHICS */ /* Gnome interface */
+ /* #define MSWIN_GRAPHICS */ /* Windows NT, CE, Graphics */
+ 
++#define IPHONE_GRAPHICS
++#define TARGET_OS_IPHONE 1
++
+ /*
+  * Define the default window system.  This should be one that is compiled
+  * into your system (see defines above).  Known window systems are:
+  *
+- *      tty, X11, mac, amii, BeOS, Qt, Gem, Gnome
++ *      tty, X11, mac, amii, BeOS, Qt, Gem, Gnome, iphone
+  */
+ 
+ /* MAC also means MAC windows */
+@@ -196,7 +199,7 @@
+ #define WIZARD_NAME "wizard" /* value is ignored if SYSCF is enabled */
+ #endif
+ 
+-#ifndef SYSCF
++#ifdef SYSCF
+ #define SYSCF                /* use a global configuration */
+ #define SYSCF_FILE "sysconf" /* global configuration is in a file */
+ #endif
+@@ -211,7 +214,7 @@
+ /* note: "larger" is in comparison with 'record', the high-scores file
+    (whose name can be overridden via #define in global.h if desired) */
+ #define LOGFILE  "logfile"  /* larger file for debugging purposes */
+-#define XLOGFILE "xlogfile" /* even larger logfile */
++/*#define XLOGFILE "xlogfile" /* even larger logfile */
+ #define NEWS     "news"     /* the file containing the latest hack news */
+ #define PANICLOG "paniclog" /* log of panic and impossible events */
+ 
+@@ -270,6 +273,11 @@
+ /* #define COMPRESS_EXTENSION ".gz" */       /* normal gzip extension */
+ #endif
+ 
++#if TARGET_OS_IPHONE
++#undef COMPRESS
++#undef COMPRESS_EXTENSION
++#endif
++
+ #ifndef COMPRESS
+ /* # define ZLIB_COMP */            /* ZLIB for compression */
+ #endif
+@@ -335,6 +343,11 @@
+ /* #define REPRODUCIBLE_BUILD */ /* use getenv("SOURCE_DATE_EPOCH") instead
+                                     of current time when creating date.h */
+ 
++#if TARGET_OS_IPHONE                                                                                                    
++#define SELF_RECOVER           /* Allow the game itself to recover from an aborted game */
++#define WIZARD /* enable wizard mode */
++#define WIZARDS "*"
++#endif
+ /*
+  *      Defining INSURANCE slows down level changes, but allows games that
+  *      died due to program or system crashes to be resumed from the point
+diff --git a/nethack/include/dlb.h b/nethack/include/dlb.h
+index e8b9fd2..5b1b0ff 100644
+--- a/nethack/include/dlb.h
++++ b/nethack/include/dlb.h
+@@ -114,6 +114,16 @@ long rsrc_dlb_ftell(dlb *dp);
+ #define dlb_fgetc fgetc
+ #define dlb_ftell ftell
+ 
++#ifdef __APPLE__
++#include "TargetConditionals.h"
++#endif
++
++#if TARGET_OS_IPHONE
++dlb *iphone_fopen(const char *filename, const char *mode);
++#undef dlb_fopen
++#define dlb_fopen iphone_fopen
++#endif
++
+ #endif /* DLB */
+ 
+ /* various other I/O stuff we don't want to replicate everywhere */
+diff --git a/nethack/include/extern.h b/nethack/include/extern.h
+index e8285c0..8d3c117 100644
+--- a/nethack/include/extern.h
++++ b/nethack/include/extern.h
+@@ -1697,6 +1697,9 @@ E int NDECL(dodiscovered);
+ E int NDECL(doclassdisco);
+ E void NDECL(rename_disco);
+ 
++E void FDECL(obfuscate_tile, (int));
++E void NDECL(init_obfuscated_objs);
++
+ /* ### objects.c ### */
+ 
+ E void NDECL(objects_init);
+diff --git a/nethack/include/global.h b/nethack/include/global.h
+index a2b70d2..7d231f7 100644
+--- a/nethack/include/global.h
++++ b/nethack/include/global.h
+@@ -243,7 +243,7 @@ typedef uchar nhsym;
+ #endif
+ 
+ #if defined(X11_GRAPHICS) || defined(QT_GRAPHICS) || defined(GNOME_GRAPHICS) \
+-    || defined(WIN32)
++    || defined(WIN32) || defined(IPHONE_GRAPHICS)
+ #ifndef USE_TILES
+ #define USE_TILES /* glyph2tile[] will be available */
+ #endif
+diff --git a/nethack/include/monst.h b/nethack/include/monst.h
+index 3a2c40c..8b49376 100644
+--- a/nethack/include/monst.h
++++ b/nethack/include/monst.h
+@@ -170,6 +170,10 @@ struct monst {
+ 
+     int meating;           /* monster is eating timeout */
+     struct mextra *mextra; /* point to mextra struct */
++#if TARGET_OS_IPHONE
++    int _winiphone_magic; /* change footprint for hearse, both for target and build platform (for makedefs) */
++#endif
++
+ };
+ 
+ #define newmonst() (struct monst *) alloc(sizeof (struct monst))
+diff --git a/nethack/include/sys.h b/nethack/include/sys.h
+index ed2f578..8b823b0 100644
+--- a/nethack/include/sys.h
++++ b/nethack/include/sys.h
+@@ -51,6 +51,7 @@ struct sysopt {
+ 
+ extern struct sysopt sysopt;
+ 
+-#define SYSOPT_SEDUCE sysopt.seduce
++// iNethack2: enable seduce.
++#define SYSOPT_SEDUCE 1
+ 
+ #endif /* SYS_H */
+diff --git a/nethack/include/tradstdc.h b/nethack/include/tradstdc.h
+index a70698b..230c378 100644
+--- a/nethack/include/tradstdc.h
++++ b/nethack/include/tradstdc.h
+@@ -429,11 +429,12 @@ typedef genericptr genericptr_t; /* (void *) or (char *) */
+ #if __GNUC__ >= 3
+ #define UNUSED __attribute__((unused))
+ #define NORETURN __attribute__((noreturn))
+-#if !defined(__linux__) || defined(GCC_URWARN)
++#if (!defined(__linux__) && !defined(__APPLE__)) || defined(GCC_URWARN)
+ /* disable gcc's __attribute__((__warn_unused_result__)) since explicitly
+    discarding the result by casting to (void) is not accepted as a 'use' */
+-#define __warn_unused_result__ /*empty*/
+-#define warn_unused_result /*empty*/
++//iNethack comment out next 2 lines so we can compile
++// #define __warn_unused_result__ /*empty*/
++// #define warn_unused_result /*empty*/
+ #endif
+ #endif
+ #endif
+diff --git a/nethack/include/unixconf.h b/nethack/include/unixconf.h
+index c126d68..b0123b8 100644
+--- a/nethack/include/unixconf.h
++++ b/nethack/include/unixconf.h
+@@ -20,16 +20,17 @@
+  */
+ 
+ /* define exactly one of the following four choices */
+-/* #define BSD 1 */  /* define for 4.n/Free/Open/Net BSD  */
+-                     /* also for relatives like SunOS 4.x, DG/UX, and */
+-                     /* older versions of Linux */
+-/* #define ULTRIX */ /* define for Ultrix v3.0 or higher (but not lower) */
+-                     /* Use BSD for < v3.0 */
+-                     /* "ULTRIX" not to be confused with "ultrix" */
+-#define SYSV         /* define for System V, Solaris 2.x, newer versions */
+-                     /* of Linux */
+-/* #define HPUX */   /* Hewlett-Packard's Unix, version 6.5 or higher */
+-                     /* use SYSV for < v6.5 */
++#define BSD 1 */	/* define for 4.n/Free/Open/Net BSD  */
++			/* also for relatives like SunOS 4.x, DG/UX, and */
++			/* older versions of Linux */
++/* #define ULTRIX */	/* define for Ultrix v3.0 or higher (but not lower) */
++			/* Use BSD for < v3.0 */
++			/* "ULTRIX" not to be confused with "ultrix" */
++/*#define SYSV		/* define for System V, Solaris 2.x, newer versions */
++			/* of Linux */
++/* #define HPUX */	/* Hewlett-Packard's Unix, version 6.5 or higher */
++			/* use SYSV for < v6.5 */
++
+ 
+ /* define any of the following that are appropriate */
+ #define SVR4           /* use in addition to SYSV for System V Release 4 */
+@@ -149,7 +150,7 @@
+  * A stat system call is done on the mailbox every MAILCKFREQ moves.
+  */
+ #if !defined(NOMAIL)
+-#define MAIL /* Deliver mail during the game */
++/*#define MAIL  Deliver mail during the game */
+ #endif
+ 
+ /* The Andrew Message System does mail a little differently from normal
+@@ -245,9 +246,9 @@
+ /* fcntl(2) is a POSIX-portable call for manipulating file descriptors.
+  * Comment out the USE_FCNTL if for some reason you have a strange
+  * OS/filesystem combination for which fcntl(2) does not work. */
+-#ifdef POSIX_TYPES
+-#define USE_FCNTL
+-#endif
++// #ifdef POSIX_TYPES
++// #define USE_FCNTL
++// #endif
+ 
+ /*
+  * The remainder of the file should not need to be changed.
+diff --git a/nethack/include/you.h b/nethack/include/you.h
+index ad178a2..9305d54 100644
+--- a/nethack/include/you.h
++++ b/nethack/include/you.h
+@@ -394,7 +394,10 @@ struct you {
+     xchar skill_record[P_SKILL_LIMIT]; /* skill advancements */
+     struct skills weapon_skills[P_NUM_SKILLS];
+     boolean twoweap;         /* KMH -- Using two-weapon combat */
+-
++#if TARGET_OS_IPHONE
++    int _winiphone_magic; /* change footprint for hearse, both for target and build platform (for makedefs) */
++    int _winiphone_magic_1_3; /* iNetHack 1.3 */
++#endif
+ }; /* end of `struct you' */
+ 
+ #define Upolyd (u.umonnum != u.umonster)
+diff --git a/nethack/src/allmain.c b/nethack/src/allmain.c
+index 5111c69..a205302 100644
+--- a/nethack/src/allmain.c
++++ b/nethack/src/allmain.c
+@@ -36,7 +36,9 @@ boolean resuming;
+     decl_init();
+     monst_init();
+     objects_init();
+-
++#ifdef USE_TILES
++    init_obfuscated_objs();
++#endif
+     /* if a save file created in normal mode is now being restored in
+        explore mode, treat it as normal restore followed by 'X' command
+        to use up the save file and require confirmation for explore mode */
+@@ -89,7 +91,7 @@ boolean resuming;
+ #ifdef POSITIONBAR
+         do_positionbar();
+ #endif
+-
++        
+         if (context.move) {
+             /* actual time passed */
+             youmonst.movement -= NORMAL_SPEED;
+@@ -551,7 +553,7 @@ display_gamewindows()
+     WIN_INVEN = create_nhwindow(NHW_MENU);
+     /* in case of early quit where WIN_INVEN could be destroyed before
+        ever having been used, use it here to pacify the Qt interface */
+-    start_menu(WIN_INVEN), end_menu(WIN_INVEN, (char *) 0);
++    //start_menu(WIN_INVEN), end_menu(WIN_INVEN, (char *) 0);
+ 
+ #ifdef MAC
+     /* This _is_ the right place for this - maybe we will
+diff --git a/nethack/src/bones.c b/nethack/src/bones.c
+index da0de0f..5f56440 100644
+--- a/nethack/src/bones.c
++++ b/nethack/src/bones.c
+@@ -5,7 +5,9 @@
+ 
+ #include "hack.h"
+ #include "lev.h"
+-
++#if TARGET_OS_IPHONE
++#include "winiphone.h"
++#endif
+ extern char bones[]; /* from files.c */
+ #ifdef MFLOPPY
+ extern long bytes_counted;
+@@ -595,7 +597,9 @@ getbones()
+     fd = open_bonesfile(&u.uz, &bonesid);
+     if (fd < 0)
+         return 0;
+-
++#if TARGET_OS_IPHONE
++    iphone_will_load_bones(bonesid);
++#endif
+     if (validate(fd, bones) != 0) {
+         if (!wizard)
+             pline("Discarding unusable bones; no need to panic...");
+@@ -606,6 +610,9 @@ getbones()
+             if (yn("Get bones?") == 'n') {
+                 (void) nhclose(fd);
+                 compress_bonesfile();
++#if TARGET_OS_IPHONE
++                iphone_finished_bones(bonesid);
++#endif
+                 return 0;
+             }
+         }
+@@ -661,7 +668,9 @@ getbones()
+     (void) nhclose(fd);
+     sanitize_engravings();
+     u.uroleplay.numbones++;
+-
++#if TARGET_OS_IPHONE
++    iphone_finished_bones(bonesid);
++#endif
+     if (wizard) {
+         if (yn("Unlink bones?") == 'n') {
+             compress_bonesfile();
+diff --git a/nethack/src/cmd.c b/nethack/src/cmd.c
+index 6b28524..d016784 100644
+--- a/nethack/src/cmd.c
++++ b/nethack/src/cmd.c
+@@ -43,6 +43,11 @@ extern const char *enc_stat[]; /* encumbrance status from botl.c */
+ #if defined(SYSV) || defined(DGUX) || defined(HPUX)
+ #define NR_OF_EOFS 20
+ #endif
++
++#if TARGET_OS_IPHONE
++extern boolean winiphone_autokick;
++extern boolean winiphone_travel;
++#endif
+ #endif
+ 
+ #define CMD_TRAVEL (char) 0x90
+@@ -1357,7 +1362,12 @@ wiz_smell(VOID_ARGS)
+     pline("You can move the cursor to a monster that you want to smell.");
+     do {
+         pline("Pick a monster to smell.");
++#if TARGET_OS_IPHONE
++        /* make it easier to exit out of this mode on iphone */
++        ans = getpos(&cc, FALSE, "a monster");
++#else
+         ans = getpos(&cc, TRUE, "a monster");
++#endif
+         if (ans < 0 || cc.x < 0) {
+             return 0; /* done */
+         }
+@@ -4926,8 +4936,16 @@ register char *cmd;
+         while ((c = *cmd++) != '\0')
+             Strcat(expcmd, visctrl(c)); /* add 1..4 chars plus terminator */
+ 
+-        if (!prefix_seen || !help_dir(c1, spkey, "Invalid direction key!"))
+-            Norep("Unknown command '%s'.", expcmd);
++        if (!prefix_seen || !help_dir(c1, spkey, "Invalid direction key!")) {
++#if TARGET_OS_IPHONE
++            // iNethack dont print this message if you touched player
++            if (cmd[0] != '\0') {
++                Norep("Unknown command! '%s'.", expcmd);
++            }
++#else
++            Norep("Unknown command! '%s'.", expcmd);
++#endif
++        }
+     }
+     /* didn't move */
+     context.move = FALSE;
+@@ -5589,10 +5607,20 @@ int x, y, mod;
+         if (abs(x) <= 1 && abs(y) <= 1) {
+             x = sgn(x), y = sgn(y);
+         } else {
+-            u.tx = u.ux + x;
+-            u.ty = u.uy + y;
+-            cmd[0] = Cmd.spkeys[NHKF_TRAVEL];
+-            return cmd;
++	  //            u.tx = u.ux + x;
++	  //            u.ty = u.uy + y;
++	  //            cmd[0] = Cmd.spkeys[NHKF_TRAVEL];
++	  //            return cmd;
++            if (winiphone_travel) {
++                u.tx = u.ux+x;
++                u.ty = u.uy+y;
++                cmd[0] = CMD_TRAVEL;
++                return cmd;
++            } else {
++                //do nothing
++                cmd[0] = 0;
++                return cmd;
++            }
+         }
+ 
+         if (x == 0 && y == 0) {
+@@ -5613,17 +5641,58 @@ int x, y, mod;
+                        || (u.ux == sstairs.sx && u.uy == sstairs.sy
+                            && sstairs.up)
+                        || (u.ux == xupladder && u.uy == yupladder)) {
++#ifdef TARGET_OS_IPHONE
++                if (OBJ_AT(u.ux, u.uy)) {
++                    int r = yn_function("There are objects here. Still climb?", "yq,", 'y');
++                    if (r == 'y') {
++                        cmd[0] = cmd_from_func(doup);
++                        return cmd;
++                    } else if (r == 'q') {
++                        cmd[0] = 0;
++                        return cmd;
++                    } else {
++                        return ",";
++                    }
++                } else {
++                    cmd[0] = cmd_from_func(doup);
++                    return cmd;
++                }
++
++#else
+                 cmd[0] = cmd_from_func(doup);
+                 return cmd;
++#endif
+             } else if ((u.ux == xdnstair && u.uy == ydnstair)
+                        || (u.ux == sstairs.sx && u.uy == sstairs.sy
+                            && !sstairs.up)
+                        || (u.ux == xdnladder && u.uy == ydnladder)) {
++#ifdef TARGET_OS_IPHONE
++                if (OBJ_AT(u.ux, u.uy)) {
++                    int r = yn_function("There are objects here. Still climb?", "yq,", 'y');
++                    if (r == 'y') {
++                        cmd[0] = cmd_from_func(dodown);
++                        return cmd;
++                    } else if (r == 'q') {
++                        cmd[0] = 0;
++                        return cmd;
++                    } else {
++                        return ",";
++                    }
++                } else {
++                    cmd[0] = cmd_from_func(dodown);
++                    return cmd;
++                }
++#else
+                 cmd[0] = cmd_from_func(dodown);
+                 return cmd;
++#endif
+             } else if (OBJ_AT(u.ux, u.uy)) {
+                 cmd[0] = cmd_from_func(Is_container(level.objects[u.ux][u.uy])
+                                        ? doloot : dopickup);
++                // iNethack: allow touching on self for looting. convert l to the meta command.
++                if(cmd[0] == 'l') {
++                    cmd[0] = M('l');
++                }
+                 return cmd;
+             } else {
+                 cmd[0] = cmd_from_func(donull); /* just rest */
+@@ -5649,6 +5718,23 @@ int x, y, mod;
+             if (IS_DOOR(levl[u.ux + x][u.uy + y].typ)) {
+                 /* slight assistance to the player: choose kick/open for them
+                  */
++#if TARGET_OS_IPHONE
++                if (levl[u.ux+x][u.uy+y].doormask & D_LOCKED && winiphone_autokick) {
++                    int r = yn_function("Door is closed. Kick?", "yn", 'y');
++                    if (r == 'y') {
++                        cmd[0] = cmd_from_func(dokick);
++                        return cmd;
++                    } else if (r == 'n') {
++                        cmd[0] = 0;
++                        return cmd;
++                    }
++                }
++                if ((levl[u.ux+x][u.uy+y].doormask & D_CLOSED) ||
++                    (levl[u.ux+x][u.uy+y].doormask & D_LOCKED && !winiphone_autokick)) {
++                    cmd[0] = cmd_from_func(doopen);
++                    return cmd;
++                }
++#else
+                 if (levl[u.ux + x][u.uy + y].doormask & D_LOCKED) {
+                     cmd[0] = cmd_from_func(dokick);
+                     return cmd;
+@@ -5657,11 +5743,18 @@ int x, y, mod;
+                     cmd[0] = cmd_from_func(doopen);
+                     return cmd;
+                 }
++#endif
+             }
+             if (levl[u.ux + x][u.uy + y].typ <= SCORR) {
++#if TARGET_OS_IPHONE
++                // do nothing
++                cmd[0] = 0;
++                return cmd;
++#else
+                 cmd[0] = cmd_from_func(dosearch);
+                 cmd[1] = 0;
+                 return cmd;
++#endif
+             }
+         }
+     } else {
+diff --git a/nethack/src/do.c b/nethack/src/do.c
+index 8bbed39..07ec00b 100644
+--- a/nethack/src/do.c
++++ b/nethack/src/do.c
+@@ -1185,7 +1185,12 @@ void
+ save_currentstate()
+ {
+     int fd;
+-
++#if TARGET_OS_IPHONE
++    // Don't save if the game is over already.
++    if (program_state.gameover) {
++        return;
++    }
++#endif
+     if (flags.ins_chkpt) {
+         /* write out just-attained level, with pets and everything */
+         fd = currentlevel_rewrite();
+diff --git a/nethack/src/do_name.c b/nethack/src/do_name.c
+index 2c3f4e6..2f8fc06 100644
+--- a/nethack/src/do_name.c
++++ b/nethack/src/do_name.c
+@@ -5,6 +5,10 @@
+ 
+ #include "hack.h"
+ 
++#if TARGET_OS_IPHONE
++extern volatile boolean winiphone_clickable_tiles;
++#endif
++
+ STATIC_DCL char *NDECL(nextmbuf);
+ STATIC_DCL void FDECL(getpos_help, (BOOLEAN_P, const char *));
+ STATIC_DCL int FDECL(CFDECLSPEC cmp_coord_distu, (const void *, const void *));
+@@ -692,6 +696,9 @@ const char *goal;
+     lock_mouse_cursor(TRUE);
+ #endif
+     for (;;) {
++#if TARGET_OS_IPHONE
++        winiphone_clickable_tiles = TRUE;
++#endif
+         if (show_goal_msg) {
+             pline("Move cursor to %s:", goal);
+             curs(WIN_MAP, cx, cy);
+@@ -702,6 +709,9 @@ const char *goal;
+         }
+ 
+         c = nh_poskey(&tx, &ty, &sidx);
++#if TARGET_OS_IPHONE
++        winiphone_clickable_tiles = FALSE;
++#endif
+ 
+         if (hilite_state) {
+             (*getpos_hilitefunc)(2);
+diff --git a/nethack/src/end.c b/nethack/src/end.c
+index 4df88ce..134d60f 100644
+--- a/nethack/src/end.c
++++ b/nethack/src/end.c
+@@ -404,7 +404,7 @@ done_hangup(sig)
+ int sig;
+ {
+     program_state.done_hup++;
+-    sethanguphandler((void FDECL((*), (int) )) SIG_IGN);
++    /*sethanguphandler((void FDECL((*), (int) )) SIG_IGN);*/
+     done_intr(sig);
+     return;
+ }
+@@ -1255,15 +1255,19 @@ int how;
+ 
+     if (have_windows)
+         wait_synch(); /* flush screen output */
+-#ifndef NO_SIGNAL
++//#ifndef NO_SIGNAL
+     (void) signal(SIGINT, (SIG_RET_TYPE) done_intr);
+-#if defined(UNIX) || defined(VMS) || defined(__EMX__)
+-    (void) signal(SIGQUIT, (SIG_RET_TYPE) done_intr);
+-    sethanguphandler(done_hangup);
+-#endif
+-#endif /* NO_SIGNAL */
++//#if defined(UNIX) || defined(VMS) || defined(__EMX__)
++//    (void) signal(SIGQUIT, (SIG_RET_TYPE) done_intr);
++//    sethanguphandler(done_hangup);
++//#endif
++//#endif /* NO_SIGNAL */
+ 
+     bones_ok = (how < GENOCIDED) && can_make_bones();
++    
++      //iNethack2: for debugging and forcing bone creation, uncomment this section.
++//    if (depth(&u.uz) > 3)  //no bones for 1-3!
++//             bones_ok=TRUE;//forcing bones creation
+ 
+     if (bones_ok && launch_in_progress())
+         force_launch_placement();
+diff --git a/nethack/src/files.c b/nethack/src/files.c
+index 60d9aa5..a352e21 100644
+--- a/nethack/src/files.c
++++ b/nethack/src/files.c
+@@ -612,12 +612,12 @@ clearlocks()
+     {
+         register int x;
+ 
+-#ifndef NO_SIGNAL
++//#ifndef NO_SIGNAL
+         (void) signal(SIGINT, SIG_IGN);
+-#endif
+-#if defined(UNIX) || defined(VMS)
+-        sethanguphandler((void FDECL((*), (int) )) SIG_IGN);
+-#endif
++//#endif
++//#if defined(UNIX) || defined(VMS)
++//        sethanguphandler((void FDECL((*), (int) )) SIG_IGN);
++//#endif
+         /* can't access maxledgerno() before dungeons are created -dlc */
+         for (x = (n_dgns ? maxledgerno() : 0); x >= 0; x--)
+             delete_levelfile(x); /* not all levels need be present */
+@@ -2572,22 +2572,22 @@ char *origbuf;
+ #endif
+         sysopt.panictrace_gdb = n;
+     } else if (src == SET_IN_SYS && match_varname(buf, "GDBPATH", 7)) {
+-#if defined(PANICTRACE) && !defined(VMS)
++/*#if defined(PANICTRACE) && !defined(VMS)
+         if (!file_exists(bufp)) {
+             config_error_add("File specified in GDBPATH does not exist.");
+             return FALSE;
+         }
+-#endif
++#endif*/
+         if (sysopt.gdbpath)
+             free((genericptr_t) sysopt.gdbpath);
+         sysopt.gdbpath = dupstr(bufp);
+     } else if (src == SET_IN_SYS && match_varname(buf, "GREPPATH", 7)) {
+-#if defined(PANICTRACE) && !defined(VMS)
++/*#if defined(PANICTRACE) && !defined(VMS)
+         if (!file_exists(bufp)) {
+             config_error_add("File specified in GREPPATH does not exist.");
+             return FALSE;
+         }
+-#endif
++#endif*/
+         if (sysopt.greppath)
+             free((genericptr_t) sysopt.greppath);
+         sysopt.greppath = dupstr(bufp);
+@@ -3734,9 +3734,11 @@ recover_savefile()
+     }
+     if (read(gfd, (genericptr_t) &savelev, sizeof(savelev))
+         != sizeof(savelev)) {
++#if !TARGET_OS_IPHONE
+         raw_printf(
+          "\nCheckpointing was not in effect for %s -- recovery impossible.\n",
+                    lock);
++#endif
+         (void) nhclose(gfd);
+         return FALSE;
+     }
+diff --git a/nethack/src/hack.c b/nethack/src/hack.c
+index 79fe740..6244ee6 100644
+--- a/nethack/src/hack.c
++++ b/nethack/src/hack.c
+@@ -4,6 +4,9 @@
+ /* NetHack may be freely redistributed.  See license for details. */
+ 
+ #include "hack.h"
++#if TARGET_OS_IPHONE
++#include "winiphone.h"
++#endif
+ 
+ /* #define DEBUG */ /* uncomment for debugging */
+ 
+@@ -2012,6 +2015,9 @@ invocation_message()
+             Sprintf(buf, "under your %s", makeplural(body_part(FOOT)));
+ 
+         You_feel("a strange vibration %s.", buf);
++        #if TARGET_OS_IPHONE
++        iphone_haptic(HAPTIC_VIBRATING);
++        #endif
+         u.uevent.uvibrated = 1;
+         if (otmp && otmp->spe == 7 && otmp->lamplit)
+             pline("%s %s!", The(xname(otmp)),
+@@ -2990,6 +2996,9 @@ register int n;
+ register const char *knam;
+ boolean k_format;
+ {
++#if TARGET_OS_IPHONE
++    iphone_haptic(HAPTIC_DAMAGE);
++#endif
+     if (Upolyd) {
+         u.mh -= n;
+         if (u.mhmax < u.mh)
+diff --git a/nethack/src/invent.c b/nethack/src/invent.c
+index 151c531..778a1d7 100644
+--- a/nethack/src/invent.c
++++ b/nethack/src/invent.c
+@@ -5,6 +5,10 @@
+ 
+ #include "hack.h"
+ 
++#ifdef __APPLE__
++#include "TargetConditionals.h"
++#endif
++
+ #ifndef C /* same as cmd.c */
+ #define C(c) (0x1f & (c))
+ #endif
+@@ -2638,6 +2642,8 @@ long *out_cnt;
+     if (!flags.invlet_constant)
+         reassign();
+ 
++#if !TARGET_OS_IPHONE
++        
+     if (n == 1 && !iflags.force_invmenu) {
+         /* when only one item of interest, use pline instead of menus;
+            we actually use a fake message-line menu in order to allow
+@@ -2663,7 +2669,7 @@ long *out_cnt;
+             *out_cnt = -1L; /* select all */
+         return ret;
+     }
+-
++#endif
+     sortflags = (flags.sortloot == 'f') ? SORTLOOT_LOOT : SORTLOOT_INVLET;
+     if (flags.sortpack)
+         sortflags |= SORTLOOT_PACK;
+diff --git a/nethack/src/mapglyph.c b/nethack/src/mapglyph.c
+index cec7e2e..fd040c1 100644
+--- a/nethack/src/mapglyph.c
++++ b/nethack/src/mapglyph.c
+@@ -56,7 +56,10 @@ static const int explcolors[] = {
+ 
+ #define is_objpile(x,y) (!Hallucination && level.objects[(x)][(y)] \
+                          && level.objects[(x)][(y)]->nexthere)
+-
++#if TARGET_OS_IPHONE
++#define ROGUE_COLOR
++#define HAS_ROGUE_IBM_GRAPHICS (Is_rogue_level(&u.uz))
++#endif
+ /*ARGSUSED*/
+ int
+ mapglyph(glyph, ochar, ocolor, ospecial, x, y, mgflags)
+@@ -222,7 +225,22 @@ unsigned mgflags;
+ #endif
+         }
+     }
+-
++#if TARGET_OS_IPHONE // leave color in on iphone
++#ifdef TEXTCOLOR
++    /* Turn off color if no color defined, or rogue level w/o PC graphics. */
++# ifdef REINCARNATION
++#  ifdef ASCIIGRAPH
++    if (!has_color(color) || (Is_rogue_level(&u.uz) && !HAS_ROGUE_IBM_GRAPHICS))
++#  else
++        //printf("has_color(color) %d Is_rogue_level(&u.uz) %d\n", has_color(color), Is_rogue_level(&u.uz));
++    if (!has_color(color) || Is_rogue_level(&u.uz))
++#  endif
++# else
++    if (!has_color(color))
++# endif
++        color = color;// NO_COLOR; //iNethack2: not sure why this was setting it to "NO_COLOR". Was making rogue level all red.
++#endif
++#endif // TARGET_OS_IPHONE
+     /* These were requested by a blind player to enhance screen reader use */
+     if (sysopt.accessibility == 1 && !(mgflags & MG_FLAG_NOOVERRIDE)) {
+         int ovidx;
+diff --git a/nethack/src/mhitu.c b/nethack/src/mhitu.c
+index 849ddb1..5912a91 100644
+--- a/nethack/src/mhitu.c
++++ b/nethack/src/mhitu.c
+@@ -5,6 +5,9 @@
+ 
+ #include "hack.h"
+ #include "artifact.h"
++#if TARGET_OS_IPHONE
++#include "winiphone.h"
++#endif
+ 
+ STATIC_VAR NEARDATA struct obj *mon_currwep = (struct obj *) 0;
+ 
+@@ -2360,6 +2363,10 @@ mdamageu(mtmp, n)
+ struct monst *mtmp;
+ int n;
+ {
++#if TARGET_OS_IPHONE
++    iphone_haptic(HAPTIC_DAMAGE);
++#endif
++
+     context.botl = 1;
+     if (Upolyd) {
+         u.mh -= n;
+diff --git a/nethack/src/mklev.c b/nethack/src/mklev.c
+index 7493042..656e1d0 100644
+--- a/nethack/src/mklev.c
++++ b/nethack/src/mklev.c
+@@ -4,7 +4,9 @@
+ /* NetHack may be freely redistributed.  See license for details. */
+ 
+ #include "hack.h"
+-
++#if TARGET_OS_IPHONE
++#include "winiphone.h"
++#endif
+ /* for UNIX, Rand #def'd to (long)lrand48() or (long)random() */
+ /* croom->lx etc are schar (width <= int), so % arith ensures that */
+ /* conversion of result to int is reasonable */
+@@ -990,6 +992,10 @@ mklev()
+     struct mkroom *croom;
+     int ridx;
+ 
++#if TARGET_OS_IPHONE
++    iphone_reset_glyph_cache(); //iNethack2: new room, so reset the glyph cache
++#endif
++
+     reseed_random(rn2);
+     reseed_random(rn2_on_display_rng);
+ 
+diff --git a/nethack/src/o_init.c b/nethack/src/o_init.c
+index 5db3c41..c849dad 100644
+--- a/nethack/src/o_init.c
++++ b/nethack/src/o_init.c
+@@ -40,6 +40,216 @@ shuffle_tiles()
+     for (i = 0; i < NUM_OBJECTS; i++)
+         glyph2tile[i + GLYPH_OBJ_OFF] = tmp_tilemap[i];
+ }
++
++#define NUM_OBFUSCATED_OBJS 39
++
++#ifndef WORTHLESS_PIECE_OF_WHITE_GLASS
++#define    WORTHLESS_PIECE_OF_WHITE_GLASS    ( JADE + 1 )
++#define    WORTHLESS_PIECE_OF_BLUE_GLASS    ( JADE + 2 )
++#define    WORTHLESS_PIECE_OF_RED_GLASS    ( JADE + 3 )
++#define    WORTHLESS_PIECE_OF_YELLOWISH_B    ( JADE + 4 )
++#define    WORTHLESS_PIECE_OF_ORANGE_GLAS    ( JADE + 5 )
++#define    WORTHLESS_PIECE_OF_YELLOW_GLAS    ( JADE + 6 )
++#define    WORTHLESS_PIECE_OF_BLACK_GLASS    ( JADE + 7 )
++#define    WORTHLESS_PIECE_OF_GREEN_GLASS    ( JADE + 8 )
++#define    WORTHLESS_PIECE_OF_VIOLET_GLAS    ( JADE + 9 )
++#endif
++
++/* Array to store glyph2tile[] values to be used for items
++whose identities needs to be obfuscated. */
++struct obfuscated_obj { short objid; short kn_glyph_idx; short unk_glyph_idx; }
++obfuscated_objs[NUM_OBFUSCATED_OBJS] = {
++    { CORNUTHAUM, 0, 0 },
++    { FAKE_AMULET_OF_YENDOR, 0, 0 },
++    { OILSKIN_SACK, 0, 0 },
++    { BAG_OF_HOLDING, 0, 0 },
++    { BAG_OF_TRICKS, 0, 0 },
++    { MAGIC_LAMP, 0, 0 },
++    { TALLOW_CANDLE, 0, 0 },
++    { MAGIC_WHISTLE, 0, 0 },
++    { MAGIC_FLUTE, 0, 0 },
++    { FROST_HORN, 0, 0 },
++    { FIRE_HORN, 0, 0 },
++    { HORN_OF_PLENTY, 0, 0 },
++    { MAGIC_HARP, 0, 0 },
++    { DRUM_OF_EARTHQUAKE, 0, 0 },
++    { DILITHIUM_CRYSTAL, 0, 0 },
++    { DIAMOND, 0, 0 },
++    { RUBY, 0, 0 },
++    { JACINTH, 0, 0 },
++    { SAPPHIRE, 0, 0 },
++    { BLACK_OPAL, 0, 0 },
++    { EMERALD, 0, 0 },
++    { TURQUOISE, 0, 0 },
++    { CITRINE, 0, 0 },
++    { AQUAMARINE, 0, 0 },
++    { AMBER, 0, 0 },
++    { TOPAZ, 0, 0 },
++    { JET, 0, 0 },
++    { OPAL, 0, 0 },
++    { CHRYSOBERYL, 0, 0 },
++    { GARNET, 0, 0 },
++    { AMETHYST, 0, 0 },
++    { JASPER, 0, 0 },
++    { FLUORITE, 0, 0 },
++    { OBSIDIAN, 0, 0 },
++    { AGATE, 0, 0 },
++    { JADE, 0, 0 },
++    { LUCKSTONE, 0, 0 },
++    { LOADSTONE, 0, 0 },
++    { TOUCHSTONE, 0, 0 }
++};
++
++/* Initialize the obfuscated_objs array so it can be used by obfuscate_tile(). */
++void init_obfuscated_objs()
++{
++    int i;
++    for (i = 0; i < NUM_OBFUSCATED_OBJS; i++)
++    {    // get glyph indexes to use when item is known
++        obfuscated_objs[i].kn_glyph_idx =
++            glyph2tile[GLYPH_OBJ_OFF + obfuscated_objs[i].objid];
++        // get glyph indexes to use when item is unknown
++        switch (obfuscated_objs[i].objid)   // gem colors may be shuffled a bit
++        {
++        case CORNUTHAUM:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + DUNCE_CAP];
++            break;
++        case FAKE_AMULET_OF_YENDOR:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + AMULET_OF_YENDOR];
++            break;
++        case OILSKIN_SACK:
++        case BAG_OF_HOLDING:
++        case BAG_OF_TRICKS:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + SACK];
++            break;
++        case TALLOW_CANDLE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WAX_CANDLE];
++            break;
++        case MAGIC_LAMP:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + OIL_LAMP];
++            break;
++        case MAGIC_WHISTLE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + TIN_WHISTLE];
++            break;
++        case MAGIC_FLUTE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WOODEN_FLUTE];
++            break;
++        case FROST_HORN:
++        case FIRE_HORN:
++        case HORN_OF_PLENTY:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + TOOLED_HORN];
++            break;
++        case MAGIC_HARP:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WOODEN_HARP];
++            break;
++        case DRUM_OF_EARTHQUAKE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + LEATHER_DRUM];
++            break;
++        case DILITHIUM_CRYSTAL:
++        case DIAMOND:
++        case OPAL:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_WHITE_GLASS];
++            break;
++        case RUBY:
++        case GARNET:
++        case JASPER:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_RED_GLASS];
++            break;
++        case JACINTH:
++        case AGATE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_ORANGE_GLAS];
++            break;
++        case SAPPHIRE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_BLUE_GLASS];
++            break;
++        case BLACK_OPAL:
++        case JET:
++        case OBSIDIAN:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_BLACK_GLASS];
++            break;
++        case EMERALD:
++        case JADE:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_GREEN_GLASS];
++            break;
++        case CITRINE:
++        case CHRYSOBERYL:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_YELLOW_GLAS];
++            break;
++        case AMBER:
++        case TOPAZ:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_YELLOWISH_B];
++            break;
++        case AMETHYST:
++            obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_VIOLET_GLAS];
++            break;
++        case TURQUOISE:
++        case AQUAMARINE:
++            if (objects[obfuscated_objs[i].objid].oc_color == CLR_BLUE)
++                obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_BLUE_GLASS];
++            else obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_GREEN_GLASS];
++            break;
++        case FLUORITE:
++            if (objects[obfuscated_objs[i].objid].oc_color == CLR_WHITE)
++                obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_WHITE_GLASS];
++            else if (objects[obfuscated_objs[i].objid].oc_color == CLR_GREEN)
++                obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_GREEN_GLASS];
++            else if (objects[obfuscated_objs[i].objid].oc_color == CLR_BLUE)
++                obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_BLUE_GLASS];
++            else obfuscated_objs[i].unk_glyph_idx =
++                glyph2tile[GLYPH_OBJ_OFF + WORTHLESS_PIECE_OF_VIOLET_GLAS];
++            break;
++        case LUCKSTONE:
++        case LOADSTONE:
++        case TOUCHSTONE:
++            obfuscated_objs[i].unk_glyph_idx = glyph2tile[GLYPH_OBJ_OFF + FLINT];
++            break;
++        } // switch (obfuscated_objs[i].objid)
++    } // for (i = 0; i < NUM_OBFUSCATED_OBJS; i++)
++    for (i = 0; i < NUM_OBJECTS; i++)
++        obfuscate_tile(i);
++}
++
++void obfuscate_tile(item)
++int item;
++{
++    int i;
++    for (i = 0; i < NUM_OBFUSCATED_OBJS; i++)
++    {
++        if (item == obfuscated_objs[i].objid)
++        {
++            if (objects[item].oc_name_known)
++                glyph2tile[item + GLYPH_OBJ_OFF] =
++                obfuscated_objs[i].kn_glyph_idx;
++            else glyph2tile[item + GLYPH_OBJ_OFF] =
++                obfuscated_objs[i].unk_glyph_idx;
++        }
++    }
++}
++
+ #endif /* USE_TILES */
+ 
+ STATIC_OVL void
+@@ -362,6 +572,9 @@ boolean credit_hero;
+             if (credit_hero)
+                 exercise(A_WIS, TRUE);
+         }
++        #ifdef USE_TILES
++        obfuscate_tile(oindx);
++        #endif
+         /* moves==1L => initial inventory, gameover => final disclosure */
+         if (moves > 1L && !program_state.gameover) {
+             if (objects[oindx].oc_class == GEM_CLASS)
+@@ -395,6 +608,9 @@ register int oindx;
+         else
+             impossible("named object not in disco");
+ 
++        #ifdef USE_TILES
++        obfuscate_tile(oindx);
++        #endif
+         if (objects[oindx].oc_class == GEM_CLASS)
+             gem_learned(oindx); /* ok, it's actually been unlearned */
+         update_inventory();
+diff --git a/nethack/src/options.c b/nethack/src/options.c
+index 47145b9..f4fe483 100644
+--- a/nethack/src/options.c
++++ b/nethack/src/options.c
+@@ -797,6 +797,15 @@ initoptions_init()
+ #endif
+     }
+ #endif /* UNIX && TTY_GRAPHICS */
++
++#ifdef TARGET_OS_IPHONE
++    if (!symset[PRIMARY].explicitly)
++        load_symset("IBMGraphics", PRIMARY);
++    if (!symset[ROGUESET].explicitly)
++        load_symset("RogueIBM", ROGUESET);
++    switch_symbols(TRUE);
++#endif
++
+ #if defined(UNIX) || defined(VMS)
+ #ifdef TTY_GRAPHICS
+     /* detect whether a "vt" terminal can handle alternate charsets */
+@@ -6928,7 +6937,7 @@ void
+ set_playmode()
+ {
+     if (wizard) {
+-        if (authorize_wizard_mode())
++        if (/* authorize_wizard_mode()*/ 0)
+             Strcpy(plname, "wizard");
+         else
+             wizard = FALSE; /* not allowed or not available */
+diff --git a/nethack/src/restore.c b/nethack/src/restore.c
+index 8c8703b..962f065 100644
+--- a/nethack/src/restore.c
++++ b/nethack/src/restore.c
+@@ -6,7 +6,9 @@
+ #include "hack.h"
+ #include "lev.h"
+ #include "tcap.h" /* for TERMLIB and ASCIIGRAPH */
+-
++#if TARGET_OS_IPHONE
++#include "winiphone.h"
++#endif
+ #if defined(MICRO)
+ extern int dotcnt; /* shared with save */
+ extern int dotrow; /* shared with save */
+@@ -1033,7 +1035,9 @@ boolean ghostly;
+ #ifdef TOS
+     short tlev;
+ #endif
+-
++#if TARGET_OS_IPHONE
++            iphone_reset_glyph_cache();
++#endif
+     if (ghostly)
+         clear_id_mapping();
+ 
+diff --git a/nethack/src/save.c b/nethack/src/save.c
+index e0af4b8..2a198d7 100644
+--- a/nethack/src/save.c
++++ b/nethack/src/save.c
+@@ -127,12 +127,12 @@ dosave0()
+         return 0;
+     fq_save = fqname(SAVEF, SAVEPREFIX, 1); /* level files take 0 */
+ 
+-#if defined(UNIX) || defined(VMS)
+-    sethanguphandler((void FDECL((*), (int) )) SIG_IGN);
+-#endif
+-#ifndef NO_SIGNAL
++//#if defined(UNIX) || defined(VMS)
++//    sethanguphandler((void FDECL((*), (int) )) SIG_IGN);
++//#endif
++//#ifndef NO_SIGNAL
+     (void) signal(SIGINT, SIG_IGN);
+-#endif
++//#endif
+ 
+ #if defined(MICRO) && defined(MFLOPPY)
+     if (!saveDiskPrompt(0))
+diff --git a/nethack/src/version.c b/nethack/src/version.c
+index 468aae7..f35ce4b 100644
+--- a/nethack/src/version.c
++++ b/nethack/src/version.c
+@@ -189,16 +189,16 @@ boolean pastebuf;
+     raw_printf("%s", buf2);
+ 
+     if (pastebuf) {
+-#ifdef RUNTIME_PASTEBUF_SUPPORT
+-        /*
+-         * Call a platform/port-specific routine to insert the
+-         * version information into a paste buffer. Useful for
+-         * easy inclusion in bug reports.
+-         */
+-        port_insert_pastebuf(buf2);
+-#else
++//#ifdef RUNTIME_PASTEBUF_SUPPORT
++//        /*
++//         * Call a platform/port-specific routine to insert the
++//         * version information into a paste buffer. Useful for
++//         * easy inclusion in bug reports.
++//         */
++//        port_insert_pastebuf(buf2);
++//#else
+         raw_printf("%s", "Paste buffer copy is not available.\n");
+-#endif
++//#endif
+     }
+ }
+ 
+diff --git a/nethack/src/windows.c b/nethack/src/windows.c
+index 94ac40f..a014901 100644
+--- a/nethack/src/windows.c
++++ b/nethack/src/windows.c
+@@ -44,6 +44,9 @@ extern struct window_procs Gnome_procs;
+ #ifdef MSWIN_GRAPHICS
+ extern struct window_procs mswin_procs;
+ #endif
++#ifdef IPHONE_GRAPHICS
++extern struct window_procs iphone_procs;
++#endif
+ #ifdef WINCHAIN
+ extern struct window_procs chainin_procs;
+ extern void FDECL(chainin_procs_init, (int));
+@@ -128,6 +131,9 @@ static struct win_choices {
+ #ifdef MSWIN_GRAPHICS
+     { &mswin_procs, 0 CHAINR(0) },
+ #endif
++#ifdef IPHONE_GRAPHICS
++{ &iphone_procs, 0 },
++#endif
+ #ifdef WINCHAIN
+     { &chainin_procs, chainin_procs_init, chainin_procs_chain },
+     { (struct window_procs *) &chainout_procs, chainout_procs_init,
+diff --git a/nethack/util/makedefs.c b/nethack/util/makedefs.c
+index cd971bc..ceca97d 100644
+--- a/nethack/util/makedefs.c
++++ b/nethack/util/makedefs.c
+@@ -1773,6 +1773,9 @@ static struct win_info window_opts[] = {
+ #endif
+ #ifdef BEOS_GRAPHICS /* unmaintained/defunct */
+     { "BeOS", "BeOS InterfaceKit" },
++#endif
++#ifdef IPHONE_GRAPHICS
++    { "iphone", "iOS windowing backend" },
+ #endif
+     { 0, 0 }
+ };
+diff --git a/nethack/win/share/tilemap.c b/nethack/win/share/tilemap.c
+index f859f44..597dfb4 100644
+--- a/nethack/win/share/tilemap.c
++++ b/nethack/win/share/tilemap.c
+@@ -24,9 +24,10 @@ extern void FDECL(exit, (int));
+ #endif
+ #endif
+ 
+-#if defined(MSDOS) || defined(WIN32) || defined(X11_GRAPHICS)
++//iNethack, we need this define.
++//#if defined(MSDOS) || defined(WIN32) || defined(X11_GRAPHICS)
+ #define STATUES_LOOK_LIKE_MONSTERS
+-#endif
++//#endif
+ 
+ #define MON_GLYPH 1
+ #define OBJ_GLYPH 2
+diff --git a/nethack/.travis.yml b/nethack/.travis.yml
+new file mode 100644
+index 0000000..8755374
+--- /dev/null
++++ b/nethack/.travis.yml
+@@ -0,0 +1,117 @@
++language: c
++matrix:
++  include:
++    - os: linux
++      env: DESCR=linux-xenial-gcc HINTS=linux
++      compiler: gcc
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++    - os: linux
++      env: DESCR=linux-xenial-clang HINTS=linux
++      compiler: clang
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++    - os: linux
++      env: DESCR=linux-xenial-gcc-x11 HINTS=linux-x11
++      compiler: gcc
++      addons:
++        apt:
++          packages:
++            - libx11-dev
++            - libxaw7-dev
++            - xfonts-utils
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++    - os: linux
++      env: DESCR=linux-xenial-gcc-qt5 HINTS=linux-qt5
++      compiler: gcc
++      addons:
++        apt:
++          packages:
++            - libx11-dev
++            - libxaw7-dev
++            - xfonts-utils
++            - qtbase5-dev
++            - qtmultimedia5-dev
++            - qtbase5-dev-tools
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && QT_SELECT=5 make MOC=moc install"
++    - os: linux
++      env: DESCR=linux-bionic-gcc-x11 HINTS=linux-x11
++      dist: bionic
++      compiler: gcc
++      addons:
++        apt:
++          packages:
++            - libx11-dev
++            - libxaw7-dev
++            - xfonts-utils
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++    - os: linux
++      env: DESCR=linux-xenial-gcc-minimal HINTS=linux-minimal
++      compiler: gcc
++      script: |
++              cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../
++              sed -i '/^#define CLIPPING/d'       include/config.h
++              sed -i '/^#define COMPRESS/d'       include/config.h
++              #sed -i '/^#define DOAGAIN/d'        include/config.h
++              sed -i '/^#define DUMPLOG/d'        include/config.h
++              #sed -i '/^#define GDBPATH/d'        include/config.h
++              #sed -i '/^#define GREPPATH/d'       include/config.h
++              sed -i '/^#define INSURANCE/d'      include/config.h
++              sed -i '/^#define LOGFILE/d'        include/config.h
++              sed -i '/^#define NEWS/d'           include/config.h
++              sed -i '/^#define PANICLOG/d'       include/config.h
++              #sed -i '/^#define STATUS_HILITES/d' include/config.h
++              sed -i '/^#define SYSCF/d'          include/config.h
++              sed -i '/^#define USER_SOUNDS/d'    include/config.h
++              sed -i '/^#define XLOGFILE/d'       include/config.h
++
++              sed -i '/^#define MAIL/d'           include/unixconf.h
++              sed -i '/^#define SHELL/d'          include/unixconf.h
++              sed -i '/^#define SUSPEND/d'        include/unixconf.h
++              sed -i 's/^#define TEXTCOLOR//'     include/unixconf.h
++              make install
++              cat dat/options
++    - os: windows
++      env: DESCR=windows-visualstudio
++      language: shell
++      script:
++        - ./win/win32/vs2017/travisci.sh
++    - os: windows
++#     install: choco install mingw
++      env: DESCR=windows-mingw
++      script:
++        - git clone --depth 1 https://github.com/wmcbrine/PDCurses.git ../pdcurses
++        - export ADD_CURSES=Y
++        - export PDCURSES_TOP=../../pdcurses
++        - cd src
++        - cp ../sys/winnt/Makefile.gcc ./Makefile
++        - mingw32-make install
++  exclude:
++#    - os: osx
++#      osx_image: xcode10.3
++#      env: DESCR=osx-xcode10.3-x11 HINTS=macosx10.14 WANT_WIN_CURSES=1 WANT_WIN_X11=1 USE_XPM=1
++#      compiler: clang
++#      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++    - os: osx
++      osx_image: xcode10.2
++      env: HINTS=macosx10.14
++      compiler: clang
++      script: "cd sys/unix/ && sh setup.sh hints/$HINTS && cd ../../ && make install"
++#
++sudo: false
++notifications:
++  email:
++    recipients:
++      - devteam@nethack.org
++#
++deploy:
++  provider: releases
++  api_key:
++    secure: "U0Dt2CXrcG8Yi4taUCT/6AnM+0IJtdCv6IVG/2rGooUY3pZjNWE9XDM6X9ZeAmbI79aN6FPTppjUf3KbB/upYeJt+8mrjnxEk/ZTO1xXDDW8iL/DiqnczoFsMGmPsTM+Fkeak8bu0SifI7Qkx9i1N+zOyl2VdlaxGjchPfl/OJw2jcQs7rOGRfr23/rapZKTcFq+BFlxMiIHa0dXbCJ9vagdlyAeclOCtPjw1VoH/Cb/+0/Xlx2MFPncw4/1P+bO/fPantHyehh3/WCDVCnI4M7ftONpsTVRrQ+Hml89teUH9/1xXUOpbCeVghWr1rumLcQzMqLKNj2lP/gm9co2/DKpxiUPUzBfO/9Jvl1CNoEwPYQBRNb38kggDvAT4vKX38Oi5sZvumFEO4L0y7o4cW6SA4/CYIykfxOdkrryt8ltfWwopdy3I/DothYw31vJ9GsZOCAShFRAy3hJxYUbHhT+7SDUBadVSEkb4UqxQ+7zntAVT+Lp4DXLAfvsWxZGrQoP/IrWAgNOLRKILubpzh+YpadMH3Ygha2JRAeJAEZ3DnXf3vOOAucWnk4mNXDbW35GTDTAJDWMvddZCfsrUI/uHxgaRjFs9fLX1X5tqhGnsr27sKLWyX+zrIPVV0TPl3AzYPAf6Bc8Okeu+JEGQERvvgSasCuYcmhgYznBVJI="
++  file_glob: true
++  file: 
++    - "$TRAVIS_TAG.x86.zip"
++  skip_cleanup: true
++  on:
++    tags: true
++  prerelease: false
++  name: "Release build of NetHack 3.6.6"
++  body: "This is an auto generated Release build of NetHack 3.6.6"
+diff --git a/nethack/win/iphone/winiphone.h b/nethack/win/iphone/winiphone.h
+new file mode 100644
+index 0000000..d93c679
+--- /dev/null
++++ b/nethack/win/iphone/winiphone.h
+@@ -0,0 +1,82 @@
++/*
++ *  winiphone.h
++ *  iNetHack
++ *
++ *  Created by dirk on 6/26/09.
++ *  Copyright 2009 Dirk Zimmermann. All rights reserved.
++ *
++ */
++
++//  This file is part of iNetHack.
++//
++//  iNetHack is free software: you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation, version 2 of the License only.
++//
++//  iNetHack is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with iNetHack.  If not, see <http://www.gnu.org/licenses/>.
++
++#include "hack.h"
++
++void iphone_init_nhwindows(int* argc, char** argv);
++void iphone_player_selection();
++void iphone_askname();
++void iphone_get_nh_event();
++void iphone_exit_nhwindows(const char *str);
++void iphone_suspend_nhwindows(const char *str);
++void iphone_resume_nhwindows();
++winid iphone_create_nhwindow(int type);
++void iphone_clear_nhwindow(winid wid);
++void iphone_display_nhwindow(winid wid, BOOLEAN_P block);
++void iphone_destroy_nhwindow(winid wid);
++void iphone_curs(winid wid, int x, int y);
++void iphone_putstr(winid wid, int attr, const char *text);
++void iphone_putmixed(winid wid, int attr, const char *text);
++void iphone_display_file(const char *filename, BOOLEAN_P must_exist);
++void iphone_start_menu(winid wid);
++void iphone_add_menu(winid wid, int glyph, const ANY_P *identifier,
++					 CHAR_P accelerator, CHAR_P group_accel, int attr, 
++					 const char *str, BOOLEAN_P presel);
++void iphone_end_menu(winid wid, const char *prompt);
++int iphone_select_menu(winid wid, int how, menu_item **menu_list);
++void iphone_update_inventory();
++void iphone_mark_synch();
++void iphone_wait_synch();
++void iphone_cliparound(int x, int y);
++void iphone_cliparound_window(winid wid, int x, int y);
++void iphone_print_glyph(winid wid, XCHAR_P x, XCHAR_P y, int glyph, int ignore);
++void iphone_raw_print(const char *str);
++void iphone_raw_print_bold(const char *str);
++int iphone_nhgetch();
++int iphone_nh_poskey(int *x, int *y, int *mod);
++void iphone_nhbell();
++int iphone_doprev_message();
++char iphone_yn_function(const char *question, const char *choices, CHAR_P def);
++void iphone_getlin(const char *prompt, char *line);
++int iphone_get_ext_cmd();
++void iphone_number_pad(int num);
++void iphone_delay_output();
++void iphone_start_screen();
++void iphone_end_screen();
++void iphone_outrip(winid wid, int how, long ignore);
++
++// bones will be loaded
++void iphone_will_load_bones(const char *bonesid);
++// bones were loaded 
++void iphone_finished_bones(const char *bonesid);
++
++void iphone_test_main();
++void iphone_main();
++
++void iphone_reset_glyph_cache(); //iNethack2: reset glyph cache
++void iphone_haptic_reset();
++void iphone_haptic(int haptictype);
++
++#define VERSION_SANITY2_64 0xb8d26958UL //iNethack2: the versioninfo string for 64-bit bones
++#define HAPTIC_DAMAGE 1
++#define HAPTIC_VIBRATING 2
+diff --git a/nethack/win/iphone/winiphone.m b/nethack/win/iphone/winiphone.m
+new file mode 100644
+index 0000000..42fd68b
+--- /dev/null
++++ b/nethack/win/iphone/winiphone.m
+@@ -0,0 +1,1067 @@
++/*
++ *  iphone.c
++ *  iNetHack
++ *
++ *  Created by dirk on 6/26/09.
++ *  Copyright 2009 Dirk Zimmermann. All rights reserved.
++ *
++ */
++
++//  This file is part of iNetHack.
++//
++//  iNetHack is free software: you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation, version 2 of the License only.
++//
++//  iNetHack is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with iNetHack.  If not, see <http://www.gnu.org/licenses/>.
++
++#import "winiphone.h"
++#import "MainViewController.h"
++#import "Window.h"
++#import "NethackMenuItem.h"
++#import "NethackYnFunction.h"
++#import "NethackEvent.h"
++#import "NethackEventQueue.h"
++#import "NSString+Regexp.h"
++#import "TilePosition.h"
++
++#import <UIKit/UIKit.h>
++#import <CoreHaptics/CoreHaptics.h>
++
++// for md5 methods
++#import "Hearse.h"
++
++#import "NSString+Regexp.h"
++
++#include <stdio.h>
++#include <fcntl.h>
++#include "dlb.h"
++#include "hack.h"
++#include "date.h"
++
++#ifdef __APPLE__
++#include "TargetConditionals.h"
++#endif
++
++#define kOptionUsername (@"username")
++#define kOptionAutopickup (@"autopickup")
++#define kOptionPickupTypes (@"pickupTypes")
++#define kOptionBoulderSym (@"boulderSym")
++#define kOptionTravel (@"travel")
++#define kOptionPickupThrown (@"pickupThrown")
++#define kOptionWizard (@"wizard")
++#define kOptionAutokick (@"autokick")
++#define kOptionTime (@"time")
++#define kOptionShowExp (@"showexp")
++#define kOptionAutoDig (@"autodig")
++
++#undef DEFAULT_WINDOW_SYS
++#define DEFAULT_WINDOW_SYS "iphone"
++
++static CHHapticEngine *hapticEngine = nil;
++boolean dohaptics = TRUE;
++
++boolean winiphone_autokick = TRUE;
++boolean winiphone_clickable_tiles = FALSE;
++boolean winiphone_travel = TRUE;
++
++struct window_procs iphone_procs = {
++"iphone",
++WC_COLOR|WC_HILITE_PET|
++WC_ASCII_MAP|WC_TILED_MAP|
++WC_FONT_MAP|WC_TILE_FILE|WC_TILE_WIDTH|WC_TILE_HEIGHT|
++WC_PLAYER_SELECTION|WC_SPLASH_SCREEN,
++0L,
++{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
++iphone_init_nhwindows,
++iphone_player_selection,
++iphone_askname,
++iphone_get_nh_event,
++iphone_exit_nhwindows,
++iphone_suspend_nhwindows,
++iphone_resume_nhwindows,
++iphone_create_nhwindow,
++iphone_clear_nhwindow,
++iphone_display_nhwindow,
++iphone_destroy_nhwindow,
++iphone_curs,
++iphone_putstr,
++genl_putmixed,
++iphone_display_file,
++iphone_start_menu,
++iphone_add_menu,
++iphone_end_menu,
++iphone_select_menu,
++genl_message_menu,	  /* no need for X-specific handling */
++iphone_update_inventory,
++iphone_mark_synch,
++iphone_wait_synch,
++#ifdef CLIPPING
++iphone_cliparound,
++#endif
++#ifdef POSITIONBAR
++donull,
++#endif
++iphone_print_glyph,
++iphone_raw_print,
++iphone_raw_print_bold,
++iphone_nhgetch,
++iphone_nh_poskey,
++iphone_nhbell,
++iphone_doprev_message,
++iphone_yn_function,
++iphone_getlin,
++iphone_get_ext_cmd,
++iphone_number_pad,
++iphone_delay_output,
++#ifdef CHANGE_COLOR	 /* only a Mac option currently */
++donull,
++donull,
++#endif
++/* other defs that really should go away (they're tty specific) */
++iphone_start_screen,
++iphone_end_screen,
++iphone_outrip,
++genl_preference_update,
++genl_getmsghistory,
++genl_putmsghistory,
++genl_status_init,
++genl_status_finish,
++genl_status_enablefield,
++genl_status_update,
++genl_can_suspend_no,
++};
++
++// ScreenTimer object to handle updating map for animated tilesets.
++@interface ScreenTimer : NSObject
++@end
++
++@implementation ScreenTimer
++
++- (void)timerAction {
++    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
++        while (true) {
++            [[MainViewController instance] updateScreen];
++            
++            if ([[MainViewController instance] animFrame] == 0) {
++                [[MainViewController instance] setAnimFrame: 2];
++            } else {
++                [[MainViewController instance] setAnimFrame: 0];
++            }
++            usleep(500000); // sleep for 0.5 seconds.
++        }
++    });
++}
++@end
++
++@interface WinIPhone : NSObject {}
++
+++ (void) triggerInitialize;
++
++@end
++
++@implementation WinIPhone
++
+++ (void) triggerInitialize {
++	// do nothing
++}
++
+++ (void) initialize {
++	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
++	[defaults registerDefaults:[NSDictionary dictionaryWithObjectsAndKeys:
++								@"YES", kOptionAutopickup,
++								@"$\"=/!?+", kOptionPickupTypes,
++                                @"`", kOptionBoulderSym,
++                                @"YES", kOptionTravel,
++                                @"YES", kOptionPickupThrown,
++								@"YES", kOptionAutokick,
++								@"YES", kOptionShowExp,
++								@"YES", kOptionTime,
++								@"YES", kOptionAutoDig,
++								nil]];
++}
++
++@end
++
++FILE *iphone_fopen(const char *filename, const char *mode) {
++	NSString *path = [[NSBundle mainBundle]
++					  pathForResource:[NSString stringWithCString:filename encoding:NSASCIIStringEncoding] ofType:@""];
++	const char *pathc = [path fileSystemRepresentation];
++	FILE *file = fopen(pathc, mode);
++	return file;
++}
++
++// These must be defined but are not used (they handle keyboard interrupts).
++void intron() {}
++void introff() {}
++
++int dosuspend() {
++	//NSLog(@"dosuspend");
++	return 0;
++}
++
++int dosh() {
++	//NSLog(@"dosh");
++	return 0;
++}
++
++void error(const char *s, ...) {
++	//NSLog(@"error: %s");
++	exit(0);
++}
++
++void regularize(char *s) {
++	register char *lp;
++
++	for (lp = s; *lp; lp++) {
++		if (*lp == '.' || *lp == ':')
++			*lp = '_';
++	}
++}
++
++int child(int wt) {
++	//NSLog(@"child %d", wt);
++	return 0;
++}
++
++#pragma mark nethack window system API
++
++void iphone_init_nhwindows(int* argc, char** argv) {
++	iflags.window_inited = TRUE;
++}
++
++void iphone_player_selection() {
++	//strcpy(pl_character, "Barb");
++	[[MainViewController instance] doPlayerSelection];
++}
++
++void iphone_askname() {
++	if (!wizard) {
++		NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
++		NSString *name = [defaults objectForKey:kOptionUsername];
++
++		if (!name || name.length == 0) {
++			name = [NSFullUserName() capitalizedString];
++			[defaults setObject:name forKey:kOptionUsername];
++		}
++		// issue 33 patch provided by ciawal
++		if(![name getCString:plname maxLength:PL_NSIZ encoding:NSASCIIStringEncoding]) {
++			// If the conversion fails attempt to perform a lossy conversion instead
++			NSData* lossyName = [name dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];
++			[lossyName getBytes:plname length:PL_NSIZ-1];
++			plname[lossyName.length] = 0;
++		}
++		//NSCAssert1(plname[0], @"Failed to init plname from name '%@'", name);
++        if (!plname[0]) {
++            strcpy(plname, "Mobile User");
++            [defaults setObject:@"Mobile User" forKey:kOptionUsername];
++        }
++	} else {
++		strcpy(plname, "wizard");
++	}
++}
++
++void iphone_get_nh_event() {
++	//NSLog(@"iphone_get_nh_event");
++}
++
++void iphone_exit_nhwindows(const char *str) {
++	// please don't touch this without previous discussion dirkz
++	NSLog(@"iphone_exit_nhwindows %s", str);
++}
++
++void iphone_suspend_nhwindows(const char *str) {
++	NSLog(@"iphone_suspend_nhwindows %s", str);
++}
++
++void iphone_resume_nhwindows() {
++	NSLog(@"iphone_resume_nhwindows");
++}
++
++winid iphone_create_nhwindow(int type) {
++	winid wid = [[MainViewController instance] createWindow:type];
++	//NSLog(@"iphone_create_nhwindow(%d) -> %d", type, wid);
++	return wid;
++}
++
++void iphone_clear_nhwindow(winid wid) {
++	//NSLog(@"iphone_clear_nhwindow %d", wid);
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	[w clear];
++}
++
++void iphone_display_nhwindow(winid wid, BOOLEAN_P block) {
++	//NSLog(@"iphone_display_nhwindow %d", wid);
++	[[MainViewController instance] displayWindowId:wid blocking:block ? YES:NO];
++}
++
++void iphone_destroy_nhwindow(winid wid) {
++	//NSLog(@"iphone_destroy_nhwindow %d", wid);
++	[[MainViewController instance] destroyWindow:wid];
++}
++
++void iphone_curs(winid wid, int x, int y) {
++	//NSLog(@"iphone_curs %d %d,%d", wid, x, y);
++}
++
++void iphone_putstr(winid wid, int attr, const char *text) {
++	//NSLog(@"iphone_putstr %d %s", wid, text);
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	[w putString:text];
++}
++
++void iphone_display_file(const char *filename, BOOLEAN_P must_exist) {
++	//NSLog(@"iphone_display_file %s", filename);
++	[[MainViewController instance] displayFile:[NSString stringWithCString:filename encoding:NSASCIIStringEncoding]
++									 mustExist:must_exist ? YES : NO];
++}
++
++void iphone_start_menu(winid wid) {
++	//NSLog(@"iphone_start_menu %d", wid);
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	[w startMenu];
++}
++
++void iphone_add_menu(winid wid, int glyph, const ANY_P *identifier,
++					 CHAR_P accelerator, CHAR_P group_accel, int attr, 
++					 const char *str, BOOLEAN_P presel) {
++	//NSLog(@"iphone_add_menu %d %s", wid, str);
++    NethackMenuItem *i = [[NethackMenuItem alloc] initWithId:identifier title:str glyph:glyph preselected:presel?YES:NO accelerator:accelerator];
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	[w addMenuItem:i];
++	[i release];
++}
++
++void iphone_end_menu(winid wid, const char *prompt) {
++	//NSLog(@"iphone_end_menu %d, %s", wid, prompt);
++	if (prompt) {
++		Window *w = [[MainViewController instance] windowWithId:wid];
++		w.menuPrompt = [NSString stringWithCString:prompt encoding:NSASCIIStringEncoding];
++	}
++}
++
++int iphone_select_menu(winid wid, int how, menu_item **selected) {
++	//NSLog(@"iphone_select_menu %x", wid);
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	w.menuHow = how;
++	[[MainViewController instance] displayMenuWindow:w];
++	*selected = w.menuList;
++	//NSLog(@"iphone_select_menu -> %d", w.menuResult);
++	w.menuPrompt = nil;
++	return w.menuResult;
++}
++
++void iphone_update_inventory() {
++	//NSLog(@"iphone_update_inventory");
++}
++
++void iphone_mark_synch() {
++	//NSLog(@"iphone_mark_synch");
++}
++
++void iphone_wait_synch() {
++	//NSLog(@"iphone_wait_synch");
++}
++
++void iphone_cliparound(int x, int y) {
++	//NSLog(@"iphone_cliparound %d,%d", x, y);
++	MainViewController *v = [MainViewController instance];
++	v.clip.x = x;
++	v.clip.y = y;
++}
++
++void iphone_cliparound_window(winid wid, int x, int y) {
++	NSLog(@"iphone_cliparound_window %d %d,%d", wid, x, y);
++}
++
++void iphone_print_glyph(winid wid, XCHAR_P x, XCHAR_P y, int glyph, int ignore) {
++	//NSLog(@"iphone_print_glyph %d %d,%d", wid, x, y);
++	Window *w = [[MainViewController instance] windowWithId:wid];
++	[w setGlyph:glyph atX:x y:y];
++}
++
++void iphone_raw_print(const char *str) {
++	if (strlen(str)) {
++		NSLog(@"raw_print %s", str);
++		winid window = create_nhwindow(NHW_TEXT);
++		putstr(window, ATR_NONE, str);
++		display_nhwindow(window, true);
++		destroy_nhwindow(window);
++	}
++}
++
++void iphone_raw_print_bold(const char *str) {
++	if (strlen(str)) {
++		NSLog(@"raw_print_bold %s", str);
++		winid window = create_nhwindow(NHW_TEXT);
++		putstr(window, ATR_BOLD, str);
++		display_nhwindow(window, true);
++		destroy_nhwindow(window);
++	}
++}
++
++int iphone_nhgetch() {
++	NSLog(@"iphone_nhgetch");
++	return 0;
++}
++
++int iphone_nh_poskey(int *x, int *y, int *mod) {
++	//NSLog(@"iphone_nh_poskey");
++	NethackEvent *e = [[[MainViewController instance] nethackEventQueue] waitForNextEvent];
++	*x = e.x;
++	*y = e.y;
++	*mod = CLICK_1;
++	return e.key;
++}
++
++void iphone_nhbell() {}
++
++// message log is accessible from the menu, so we don't really need it here
++int iphone_doprev_message() {
++	//NSLog(@"iphone_doprev_message");
++	return 0;
++}
++
++// expands stuff like 'a-c' into 'abc'
++static NSString *expandInventoryLetters(NSString *lets) {
++	NSMutableString *res = [NSMutableString string];
++	char lastChar;
++	BOOL isRange = NO;
++	for (int i = 0; i < lets.length; ++i) {
++		char c = [lets characterAtIndex:i];
++		if (isRange) {
++			for (char ch = lastChar+1; ch <= c; ++ch) {
++				[res appendString:[NSString stringWithFormat:@"%c", ch]];
++			}
++			isRange = NO;
++		} else if (c == '-' && lastChar) {
++			isRange = YES;
++		} else {
++			[res appendString:[NSString stringWithFormat:@"%c", c]];
++			lastChar = c;
++		}
++	}
++	//NSLog(@"expandInventoryLetters(@%) -> %@", lets, res);
++	return res;
++}
++
++char iphone_yn_function(const char *question, const char *choices, CHAR_P def) {
++	NSLog(@"iphone_yn_function %s", question);
++	[[MainViewController instance] updateScreen];
++	if (!choices) {
++		NSString *s = [NSString stringWithCString:question encoding:NSASCIIStringEncoding];
++		if ([s containsString:@"direction"]) {
++			return [[MainViewController instance] getDirectionInput];
++		} else {
++			NSString *q = [NSString stringWithCString:question encoding:NSASCIIStringEncoding];
++			NSString *preLets = [q substringBetweenDelimiters:@"[]"];
++			if (preLets && preLets.length > 0) {
++				Window *inventoryWindow = [[MainViewController instance] windowWithId:WIN_INVEN];
++				inventoryWindow.nethackMenuItem = nil;
++				BOOL alphaBegan = NO;
++				BOOL terminateLoop = NO;
++				int index;
++				int start=0; //iNethack2: initializing this as it was causing a crash when bringing up screens with no inventory options
++				for (int i = 0; i < preLets.length && !terminateLoop; ++i) {
++					index = i;
++					char c = [preLets characterAtIndex:i];
++					if (!alphaBegan) {
++						switch (c) {
++							case '$':
++								inventoryWindow.acceptMoney = YES;
++								break;
++							case '-':
++								inventoryWindow.acceptBareHanded = YES;
++								break;
++							default:
++								if (isalpha(c)) {
++									start = i;
++									alphaBegan = YES;
++								}
++								break;
++						}
++					} else {
++						if (c == ' ') {
++							terminateLoop = YES;
++						}
++					}
++				}
++				if (!terminateLoop) {
++					index++;
++				}
++				NSRange r = NSMakeRange(start, index-start);
++				NSString *lets = [preLets substringWithRange:r];
++				r = [preLets rangeOfString:@"or "];
++                if (r.location == NSNotFound) {
++                    r = [preLets rangeOfString:@"*"]; // If you don't have the appopriate item we still need the * option to be visible.
++                }
++				if (r.location != NSNotFound) {
++					NSString *moreOptions = [preLets substringFromIndex:r.location+r.length];
++                    if ([preLets  isEqual: @"*"]) {
++                        moreOptions = preLets;
++                    }
++					for (int i = 0; i < moreOptions.length; ++i) {
++						char c = [moreOptions characterAtIndex:i];
++						if (c == '*') {
++							inventoryWindow.acceptMore = YES;
++						}
++					}
++				}
++				lets = expandInventoryLetters(lets);
++				inventoryWindow.menuPrompt = q;
++				char c = display_inventory([lets cStringUsingEncoding:NSASCIIStringEncoding], TRUE);
++				inventoryWindow.acceptMoney      = NO;
++				inventoryWindow.acceptBareHanded = NO;
++				inventoryWindow.acceptMore       = NO;
++				if (inventoryWindow.nethackMenuItem && inventoryWindow.nethackMenuItem.amount != -1) {
++					int amount = inventoryWindow.nethackMenuItem.amount;
++					inventoryWindow.nethackMenuItem = nil;
++					NSString *stringAmount = [NSString stringWithFormat:@"%d%c", amount, c];
++					c = [stringAmount characterAtIndex:0];
++					for (int i = 1; i < stringAmount.length; ++i) {
++						char ch = [stringAmount characterAtIndex:i];
++						[[[MainViewController instance] nethackEventQueue] addKeyEvent:ch];
++					}
++					return c;
++				} else {
++					return c;
++				}
++			} else {
++				// no preLets defined ([])
++				iphone_putstr(WIN_MESSAGE, ATR_NONE, question);
++				[[MainViewController instance] updateScreen];
++				[[MainViewController instance] showKeyboard:YES];
++				NethackEvent *e = [[[MainViewController instance] nethackEventQueue] waitForNextEvent];
++				[[MainViewController instance] showKeyboard:NO];
++				return e.key;
++			}
++		}
++	} else {
++		NSString *s = [NSString stringWithCString:question encoding:NSASCIIStringEncoding];
++		if ([s isEqualToString:@"Really save?"] || [s isEqualToString:@"Overwrite the old file?"]) {
++			return 'y';
++		} 
++		NethackYnFunction *yn = [[NethackYnFunction alloc] initWithQuestion:question choices:choices defaultChoice:def];
++		[[MainViewController instance] displayYnQuestion:yn];
++		[yn autorelease];
++		return yn.choice;
++	}
++}
++
++void iphone_getlin(const char *prompt, char *line) {
++	//NSLog(@"iphone_getlin %s", prompt);
++	[[MainViewController instance] getLine:line prompt:prompt];
++}
++
++int iphone_get_ext_cmd() {
++	return [[MainViewController instance] getExtendedCommand];
++}
++
++void iphone_number_pad(int num) {
++	//NSLog(@"iphone_number_pad %d", num);
++}
++
++void iphone_delay_output() {
++	//NSLog(@"iphone_delay_output");
++    usleep(50000); // Standard delay so animations are visible.
++}
++
++void iphone_start_screen() {
++	//NSLog(@"iphone_start_screen");
++}
++
++void iphone_end_screen() {
++	//NSLog(@"iphone_end_screen");
++}
++
++void iphone_outrip(winid wid, int how, long ignore) {
++	//NSLog(@"iphone_outrip %d", wid);
++}
++
++#pragma mark options
++
++void iphone_init_options() {
++    [WinIPhone triggerInitialize];
++    iflags.use_color = TRUE;
++    flags.runmode = RUN_STEP;
++    flags.verbose = TRUE;
++    iflags.toptenwin = TRUE;
++    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
++    //iNethack2: custom boulder symbol
++    NSString *boulderSym = [defaults objectForKey:kOptionBoulderSym];
++    if (boulderSym==NULL)
++        boulderSym=@"`";
++    const char *bould = [boulderSym UTF8String];
++    boulderSym = [boulderSym substringToIndex:1];
++    //Update user preference to ensure it's only 1 character long
++    if ([[NSUserDefaults standardUserDefaults] stringForKey:@"boulderSym"]) {
++        [[NSUserDefaults standardUserDefaults] setObject:boulderSym forKey:@"boulderSym"];
++    }
++    iflags.bouldersym = (uchar) bould[0];
++    
++    // Nethack 36: custom boulders work different now.
++    if (![boulderSym isEqual: @"`"]) {
++        ov_primary_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
++        ov_rogue_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
++        init_primary_symbols();
++        init_showsyms();
++    }
++
++    //iNethack2: pickup_thrown setting
++    flags.pickup_thrown = [defaults boolForKey:kOptionPickupThrown];
++    
++    flags.pickup = [defaults boolForKey:kOptionAutopickup];
++    NSString *pickupTypes = [defaults objectForKey:kOptionPickupTypes];
++    if (flags.pickup && pickupTypes) {
++        NSMutableString *tmp = [NSMutableString string];
++        for (int i = 0; i < pickupTypes.length; ++i) {
++            int oc_sym = def_char_to_objclass([pickupTypes characterAtIndex:i]);
++            if (![tmp containsChar:oc_sym]) {
++                [tmp appendFormat:@"%c", oc_sym];
++            }
++        }
++        [tmp getCString:flags.pickup_types maxLength:MAXOCLASSES encoding:NSASCIIStringEncoding];
++    }
++
++#if TARGET_IPHONE_SIMULATOR
++    wizard = YES; //iNethack2 YES for sim usually..
++#else */
++    wizard = [defaults boolForKey:kOptionWizard];
++
++#endif
++
++    winiphone_autokick = [defaults boolForKey:kOptionAutokick];
++    //iNethack2: travel setting. not the travelcmd setting as that would prevent clickable tiles from working.
++    winiphone_travel = [defaults boolForKey:kOptionTravel];
++    flags.showexp = [defaults boolForKey:kOptionShowExp];
++    flags.time = [defaults boolForKey:kOptionTime];
++    flags.autodig = [defaults boolForKey:kOptionAutoDig];
++    flags.lit_corridor = true;
++    NSLog(@"Wizard is %d", wizard);
++}
++
++void iphone_override_options() {
++	// somehow the flags seem to be erased (after restore?)
++	// so just call it again
++	iphone_init_options();
++}
++
++void process_options(int argc, char *argv[]) {
++}
++
++#pragma mark main
++
++void iphone_remove_stale_files() {
++	NSString *pattern = [NSString stringWithFormat:@"%d%s", getuid(),
++						 [NSUserName() cStringUsingEncoding:NSASCIIStringEncoding]];
++
++    NSArray *filelist= [[NSFileManager defaultManager] contentsOfDirectoryAtPath:@"." error:nil];
++    
++	for (NSString *filename in filelist) {
++		if ([filename startsWithString:pattern]) {
++			int fail = unlink([filename fileSystemRepresentation]);
++			if (!fail) {
++				NSLog(@"removed %@", filename);
++			} else {
++				NSLog(@"failure to remove %@", filename);
++			}
++		}
++	}
++}
++
++void
++getlock(void)
++{
++	int fd;
++	int pid = getpid(); /* Process ID */
++
++	set_levelfile_name(lock, 0);
++
++	const char* fq_lock = fqname(lock, LEVELPREFIX, 1);
++	if ((fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644)) == -1) {
++        //char c = yn("There are files from a game in progress. Recover?");
++        char c = 'y'; // 2.1.0+: autoload checkpoint file to work smoothly with new saving method.
++		if (c != 'y' && c != 'Y') {
++			int fail = unlink(lock);
++			if (!fail) {
++				iphone_remove_stale_files();
++				fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644);
++				delete_savefile();
++			} else {
++				panic("Failed to unlink %s", lock);
++			}
++		} else {
++			// Try to recover
++			if(!recover_savefile()) {
++// iNethack36: let's just silently ignore it.
++//				int fail = unlink(lock);
++//				NSCAssert1(!fail, @"Failed to unlink lock %s", lock);
++//				panic("Couldn't recover old game.");
++                iphone_remove_stale_files();
++                fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644);
++                delete_savefile();
++			} else {
++				set_levelfile_name(lock, 0);
++				fd = open(fq_lock, O_RDWR | O_EXCL | O_CREAT, 0644);
++			}
++		}
++	}
++	
++	if (write(fd, (char *)&pid, sizeof (pid)) != sizeof (pid))  {
++		raw_printf("Could not lock the game %s.", lock);
++		panic("Disk locked?");
++	}
++	close (fd);
++}
++
++void iphone_test_main() {
++	// place for threaded tests
++}
++
++void iphone_test_endianness() {
++	NSString *filename = @"endianness";
++	const char *cFilename = [filename fileSystemRepresentation];
++	int someInt = 42;
++	[[NSFileManager defaultManager] removeItemAtPath:filename error:NULL];
++	int fd = open(cFilename, O_CREAT | O_WRONLY, S_IRUSR | S_IWUSR);
++	write(fd, &someInt, sizeof(someInt));
++	close(fd);
++	NSLog(@"wrote %d", someInt);
++
++	char buffer[4];
++	fd = open(cFilename, O_RDONLY);
++	read(fd, buffer, sizeof(buffer));
++	close(fd);
++	NSLog(@"read %d %d %d %d", buffer[0], buffer[1], buffer[2], buffer[3]);
++	[[NSFileManager defaultManager] removeItemAtPath:filename error:NULL];
++}
++
++void iphone_will_load_bones(const char *bonesid) {
++	//NSLog(@"load bones %s", bonesid);
++	NSString *src = [NSString stringWithFormat:@"./bon%s", bonesid]; //iNethack2 prepending with ./
++	NSString *dest = [NSString stringWithFormat:@"./bon%s.bad", bonesid]; //iNethack2 prepending with ./
++	NSString *md5 = [Hearse md5HexForFile:src];
++	NSError *error = nil;
++	[md5 writeToFile:dest atomically:YES encoding:NSASCIIStringEncoding error:&error];
++}
++
++void iphone_finished_bones(const char *bonesid) {
++	//NSLog(@"finished bones %s", bonesid);
++	NSString *dest = [NSString stringWithFormat:@"bon%s.bad", bonesid];
++	NSError *error = nil;
++	[[NSFileManager defaultManager] removeItemAtPath:dest error:&error];
++}
++//iNethack2: pass along the glyph cache reset
++void iphone_reset_glyph_cache(void) {
++	[[MainViewController instance] resetGlyphCache];
++}
++
++// Reset haptic engine so it is recreated next time.
++void iphone_haptic_reset() {
++    hapticEngine = nil;
++}
++
++// Trigger haptic feedback when damaged.
++void iphone_haptic(int haptictype) {
++    dohaptics = [[NSUserDefaults standardUserDefaults] floatForKey:@"haptics"];
++    if ([[NSUserDefaults standardUserDefaults] objectForKey:@"haptics"] == nil) {
++        // Possible they haven't updated settings since this option was added. Default is true.
++        [[NSUserDefaults standardUserDefaults] setBool:TRUE forKey:@"haptics"];
++        [[NSUserDefaults standardUserDefaults] synchronize];
++        dohaptics = TRUE;
++    }
++    if (!dohaptics) {
++        return;
++    }
++
++    if (@available(iOS 13.0, *)) { // Core Haptics requires iOS 13 or later
++        if (!hapticEngine) {  // Create the engine only once
++            // Check if the device supports haptics
++            if (!CHHapticEngine.capabilitiesForHardware.supportsHaptics) {
++                NSLog(@"Haptics not supported on this device");
++                dohaptics = FALSE;
++                return;
++            }
++
++            NSError *error = nil;
++            
++            hapticEngine = [[CHHapticEngine alloc] initAndReturnError:&error];
++            if (!hapticEngine) {
++                NSLog(@"Failed to create haptic engine: %@", error);
++                dohaptics = FALSE;
++                return; // Early return if engine creation fails
++            }
++            [hapticEngine startAndReturnError:&error];
++            if (error) {
++                NSLog(@"Failed to start haptic engine: %@", error);
++                dohaptics = FALSE;
++                hapticEngine = nil; // Reset if start fails. Important!
++                return;
++            }
++        }
++
++        NSError *error = nil;
++        CHHapticEvent *event = nil;
++        CHHapticEventParameter *intensity;
++        CHHapticEventParameter *sharpness;
++        if (haptictype == HAPTIC_VIBRATING) {
++            intensity = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticIntensity value:1.0];
++            sharpness = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticSharpness value:0.2];
++            event = [[CHHapticEvent alloc] initWithEventType:CHHapticEventTypeHapticContinuous parameters:@[intensity, sharpness] relativeTime:0.0 duration:0.6];
++        } else {
++            intensity = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticIntensity value:1.0];
++            sharpness = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticSharpness value:0.5];
++            event = [[CHHapticEvent alloc] initWithEventType:CHHapticEventTypeHapticContinuous parameters:@[intensity, sharpness] relativeTime:0.0 duration:0.2];
++        }
++        CHHapticPattern *pattern = [[CHHapticPattern alloc] initWithEvents:@[event] parameterCurves:@[] error:&error];
++                if (pattern) {
++                    id<CHHapticPatternPlayer> player = [hapticEngine createPlayerWithPattern:pattern error:&error];
++                    if (error) {
++                        NSLog(@"Error creating haptic player: %@", error.localizedDescription);
++                        return;
++                    }
++                    // Start the player
++                    [player startAtTime:0 error:&error];
++                    if (error) {
++                        NSLog(@"Error starting haptic player: %@", error.localizedDescription);
++                    }
++                } else {
++                    NSLog(@"Failed to create haptic pattern: %@", error);
++                }
++    } else {
++        // Use simple method.
++        UINotificationFeedbackGenerator *generator = [[UINotificationFeedbackGenerator alloc] init];
++        [generator notificationOccurred:UINotificationFeedbackTypeSuccess];
++    }
++}
++
++boolean
++check_version_64(version_data, filename, complain)
++struct version_info *version_data;
++const char *filename;
++boolean complain;
++{
++    unsigned long sanity2;
++#if __LP64__
++    sanity2=VERSION_SANITY2_64;
++#else
++    sanity2=VERSION_SANITY2;
++#endif
++    
++    if (
++#ifdef VERSION_COMPATIBILITY
++        version_data->incarnation < VERSION_COMPATIBILITY ||
++        version_data->incarnation > VERSION_NUMBER
++#else
++        version_data->incarnation != VERSION_NUMBER
++#endif
++        ) {
++        if (complain)
++            pline("Version mismatch for file \"%s\".", filename);
++        return FALSE;
++    } else if (
++#ifndef IGNORED_FEATURES
++               version_data->feature_set != VERSION_FEATURES ||
++#else
++               (version_data->feature_set & ~IGNORED_FEATURES) !=
++               (VERSION_FEATURES & ~IGNORED_FEATURES) ||
++#endif
++               version_data->entity_count != VERSION_SANITY1 /*||
++               version_data->struct_sizes != sanity2*/) {
++        if (complain)
++            pline("Configuration incompatibility for file \"%s\".",
++                  filename);
++        return FALSE;
++    }
++    return TRUE;
++}
++
++/* this used to be based on file date and somewhat OS-dependant,
++ but now examines the initial part of the file's contents */
++boolean
++uptodate_64(fd, name)
++int fd;
++const char *name;
++{
++    int rlen;
++    struct version_info vers_info;
++    boolean verbose = name ? TRUE : FALSE;
++    
++    rlen = read(fd, (genericptr_t) &vers_info, sizeof vers_info);
++    minit();		/* ZEROCOMP */
++    if (rlen == 0) {
++        if (verbose) {
++            pline("File \"%s\" is empty?", name);
++            wait_synch();
++        }
++        return FALSE;
++    }
++    if (!check_version_64(&vers_info, name, verbose)) {
++        if (verbose) wait_synch();
++        return FALSE;
++    }
++    return TRUE;
++}
++
++void
++store_version_64(fd)
++int fd;
++{
++#if __LP64__
++    const static struct version_info version_data = {
++        VERSION_NUMBER, VERSION_FEATURES,
++        VERSION_SANITY1, VERSION_SANITY2_64
++    };
++#else
++    const static struct version_info version_data = {
++        VERSION_NUMBER, VERSION_FEATURES,
++        VERSION_SANITY1, VERSION_SANITY2
++    };
++#endif
++    bufoff(fd);
++    /* bwrite() before bufon() uses plain write() */
++    bwrite(fd,(genericptr_t)&version_data,(unsigned)(sizeof version_data));
++    bufon(fd);
++    return;
++}
++
++// iNetack added function copied from sys/unix/unixmain.c
++unsigned long
++sys_random_seed()
++{
++    unsigned long seed = 0L;
++    unsigned long pid = (unsigned long) getpid();
++    boolean no_seed = TRUE;
++#ifdef DEV_RANDOM
++    FILE *fptr;
++
++    fptr = fopen(DEV_RANDOM, "r");
++    if (fptr) {
++        fread(&seed, sizeof (long), 1, fptr);
++        has_strong_rngseed = TRUE;  /* decl.c */
++        no_seed = FALSE;
++        (void) fclose(fptr);
++    } else {
++        /* leaves clue, doesn't exit */
++        paniclog("sys_random_seed", "falling back to weak seed");
++    }
++#endif
++    if (no_seed) {
++        seed = (unsigned long) getnow(); /* time((TIME_type) 0) */
++        /* Quick dirty band-aid to prevent PRNG prediction */
++        if (pid) {
++            if (!(pid & 3L))
++                pid -= 1L;
++            seed *= pid;
++        }
++    }
++    return seed;
++}
++
++
++
++void iphone_main() {
++	int argc = 0;
++	char **argv = NULL;
++    
++    ScreenTimer *screenTimer = [[ScreenTimer alloc] init];
++    [screenTimer timerAction];
++    
++
++	
++	// from macmain.c, enables special levels like sokoban
++	x_maze_max = COLNO-1;
++	if (x_maze_max % 2) {
++		x_maze_max--;
++	}
++	y_maze_max = ROWNO-1;
++	if (y_maze_max % 2) {
++		y_maze_max--;
++	}
++
++	hackpid = getpid();
++	
++	choose_windows(DEFAULT_WINDOW_SYS); /* choose a default window system */
++	initoptions();			   /* read the resource file */
++	init_nhwindows(&argc, argv);		   /* initialize the window system */
++	process_options(argc, argv);	   /* process command line options or equiv */
++	iphone_init_options();
++
++    NSString* logFilePath =	[[NSString alloc] initWithCString:LOGFILE encoding:NSASCIIStringEncoding];
++
++    logFilePath = [NSString stringWithFormat:@"./%@", logFilePath]; //iNethack2 -- fix for iOS8.. needs full path
++    
++    if (![[NSFileManager defaultManager] fileExistsAtPath:logFilePath]) {
++		[[NSFileManager defaultManager] createFileAtPath:logFilePath contents:nil attributes:nil];
++	}
++	[logFilePath release];
++
++	check_recordfile("");
++
++	dlb_init();
++	vision_init();
++	display_gamewindows();		   /* create & display the game windows */
++
++	Sprintf(lock, "%d%s", getuid(), [NSUserName() cStringUsingEncoding:NSASCIIStringEncoding]);
++	getlock();
++
++	register int fd;
++    bool restored = false;
++	if ((fd = restore_saved_game()) >= 0) {
++#ifdef WIZARD
++		/* Since wizard is actually flags.debug, restoring might
++		 * overwrite it.
++		 */
++		boolean remember_wiz_mode = wizard;
++        restored = true;
++#endif
++		//(void) chmod(fq_save,0);	/* disallow parallel restores */
++		(void) signal(SIGINT, (SIG_RET_TYPE) done1);
++#ifdef NEWS
++		if(iflags.news) {
++		    display_file(NEWS, FALSE);
++		    iflags.news = FALSE; /* in case dorecover() fails */
++		}
++#endif
++		pline("Restoring save file...");
++		mark_synch();	/* flush output */
++		if(!dorecover(fd))
++			goto not_recovered;
++#ifdef WIZARD
++		if(!wizard && remember_wiz_mode) wizard = TRUE;
++#endif
++		check_special_room(FALSE);
++		//wd_message();
++		
++		if (discover || wizard) {
++			if(yn("Do you want to keep the save file?") == 'n') {
++			    (void) delete_savefile();
++			}
++			else {
++			    //(void) chmod(fq_save,FCMASK); /* back to readable */
++				// compress only works in the sim
++			    //compress(fq_save);
++			}
++		}
++	} else {
++	not_recovered:
++        restored = false;
++		player_selection();
++		newgame();
++		//wd_message();
++        set_wear(0);
++		(void) pickup(1);
++	}
++	
++	iphone_override_options();
++	[[MainViewController instance] setGameInProgress:YES];
++	moveloop(restored);
++	[[MainViewController instance] setGameInProgress:NO];
++	exit(EXIT_SUCCESS);
++}
