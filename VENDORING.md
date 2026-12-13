@@ -13,7 +13,9 @@ tree can be upgraded (e.g. to 5.0.x) without repliying years of merge conflicts.
 | `tools/sync-vendor.sh` | Rebuilds `nethack/` = pristine + patches (idempotent). |
 | `nethack/` | Working tree: pristine + delta + generated artifacts. Never edit by hand except via a new patch. |
 
-Current pin: **`NetHack-3.6.7_Released`** (commit `ed600d9`).
+Current pin: **`NetHack-5.0.0_Released`** (commit `16ff591`) on branch
+`vendor/nethack-5.0.0`. The previous 3.6.7 pin (`ed600d9`, branch
+`vendor/nethack`) is kept around for diffing.
 
 ### What lives where
 

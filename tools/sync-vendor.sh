@@ -23,8 +23,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
-VENDOR_BRANCH="vendor/nethack"
-PINNED_TAG="NetHack-3.6.7_Released"
+VENDOR_BRANCH="vendor/nethack-5.0.0"
+PINNED_TAG="NetHack-5.0.0_Released"
 UPSTREAM_REMOTE="nethack-upstream"
 
 CLEAN=0
