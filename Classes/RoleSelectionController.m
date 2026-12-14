@@ -123,7 +123,7 @@ static void reset_choices (int type)
 	NSAssert([sender respondsToSelector:@selector(tag)], @"sender has no tag");
 
 	reset_choices(RESET_RACE);
-	pl_race = [sender tag];
+	gp.pl_race = [sender tag]; /* 5.0: pl_race moved into instance globals */
 	flags.initrace = (int) [sender tag];
 
 	[self moveToNextStep:nil];
@@ -154,7 +154,7 @@ static void reset_choices (int type)
 
 	reset_choices(RESET_ROLE);
 	flags.initrole = (int) [sender tag];
-	strcpy(pl_character, roles[flags.initrole].filecode);
+	strcpy(svp.pl_character, roles[flags.initrole].filecode); /* 5.0: pl_character moved into saved instance globals */
 
 	[self moveToNextStep:nil];
 }

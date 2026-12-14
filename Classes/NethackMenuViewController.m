@@ -89,7 +89,8 @@ extern short glyph2tile[];
 		}
 		if (menuWindow.acceptMoney) {
 			any.a_int = '$';
-            NSString *title = [NSString stringWithFormat:@"%d %s ($)", (int) money_cnt(invent), currency(u.umoney0)];
+		// 5.0: invent is a linked list in instance globals (gi.invent)
+		NSString *title = [NSString stringWithFormat:@"%d %s ($)", (int) money_cnt(gi.invent), currency(u.umoney0)];
 
 			NethackMenuItem *mi = [[NethackMenuItem alloc] initWithId:&any title:[title cStringUsingEncoding:NSASCIIStringEncoding]
 																glyph:kNoGlyph isMeta:YES preselected:NO];
