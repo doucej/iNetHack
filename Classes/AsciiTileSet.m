@@ -134,7 +134,14 @@ static float _colorTable[][4] = {
         UIFont *font = [UIFont systemFontOfSize:28];
         int ochar, ocolor;
         unsigned special;
-        mapglyph(g, &ochar, &ocolor, &special, x, y, 0);
+        // NetHack 5.0: mapglyph() was replaced by map_glyphinfo() which
+        // fills a glyph_info; the character comes from the current symset
+        // via gs.showsyms[] (same scheme as 3.6.7's mapglyph output).
+        glyph_info gi;
+        map_glyphinfo(x, y, g, 0U, &gi);
+        ochar = (int) gs.showsyms[gi.gm.sym.symidx];
+        ocolor = gi.gm.sym.color;
+        special = gi.gm.glyphflags;
 
         if (ibmTileset) {
             font = [UIFont fontWithName:@"Px437_IBM_VGA_8x16" size:64];

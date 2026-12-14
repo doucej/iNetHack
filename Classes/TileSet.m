@@ -21,19 +21,22 @@
 //  along with iNetHack.  If not, see <http://www.gnu.org/licenses/>.
 
 #import "TileSet.h"
+#include "hack.h"
 
-extern short glyph2tile[];
+// NetHack 5.0: glyph2tile[] was replaced by glyph_map glyphmap[MAX_GLYPH]
+// (defined in the generated src/tile.c); the tile index is glyphmap[g].tileidx.
+extern glyph_map glyphmap[];
 
 static TileSet *instance = nil;
 
 @implementation TileSet
 
 + (TileSet *) instance {
-	return instance;
+        return instance;
 }
 
 + (int) glyphToTileIndex:(int)g {
-	return glyph2tile[g];
+        return glyphmap[g].tileidx;
 }
 
 - (id) initWithImage:(UIImage *)image tileSize:(CGSize)ts {
