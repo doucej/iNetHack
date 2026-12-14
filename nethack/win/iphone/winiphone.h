@@ -32,38 +32,41 @@ void iphone_suspend_nhwindows(const char *str);
 void iphone_resume_nhwindows();
 winid iphone_create_nhwindow(int type);
 void iphone_clear_nhwindow(winid wid);
-void iphone_display_nhwindow(winid wid, BOOLEAN_P block);
+void iphone_display_nhwindow(winid wid, boolean block);
 void iphone_destroy_nhwindow(winid wid);
 void iphone_curs(winid wid, int x, int y);
 void iphone_putstr(winid wid, int attr, const char *text);
 void iphone_putmixed(winid wid, int attr, const char *text);
-void iphone_display_file(const char *filename, BOOLEAN_P must_exist);
-void iphone_start_menu(winid wid);
-void iphone_add_menu(winid wid, int glyph, const ANY_P *identifier,
-					 CHAR_P accelerator, CHAR_P group_accel, int attr, 
-					 const char *str, BOOLEAN_P presel);
+void iphone_display_file(const char *filename, boolean must_exist);
+void iphone_start_menu(winid wid, unsigned long behavior);
+void iphone_add_menu(winid wid, const glyph_info *glyphinfo,
+					 const ANY_P *identifier,
+					 char accelerator, char group_accel, int attr,
+					 int color, const char *str, unsigned int itemflags);
 void iphone_end_menu(winid wid, const char *prompt);
 int iphone_select_menu(winid wid, int how, menu_item **menu_list);
-void iphone_update_inventory();
+void iphone_update_inventory(int winid);
 void iphone_mark_synch();
 void iphone_wait_synch();
 void iphone_cliparound(int x, int y);
 void iphone_cliparound_window(winid wid, int x, int y);
-void iphone_print_glyph(winid wid, XCHAR_P x, XCHAR_P y, int glyph, int ignore);
+void iphone_print_glyph(winid wid, coordxy x, coordxy y,
+						const glyph_info *glyphinfo,
+						const glyph_info *bkglyphinfo);
 void iphone_raw_print(const char *str);
 void iphone_raw_print_bold(const char *str);
 int iphone_nhgetch();
-int iphone_nh_poskey(int *x, int *y, int *mod);
+int iphone_nh_poskey(coordxy *x, coordxy *y, int *mod);
 void iphone_nhbell();
 int iphone_doprev_message();
-char iphone_yn_function(const char *question, const char *choices, CHAR_P def);
+char iphone_yn_function(const char *question, const char *choices, char def);
 void iphone_getlin(const char *prompt, char *line);
 int iphone_get_ext_cmd();
 void iphone_number_pad(int num);
 void iphone_delay_output();
-void iphone_start_screen();
-void iphone_end_screen();
-void iphone_outrip(winid wid, int how, long ignore);
+win_request_info *iphone_ctrl_nhwindow(winid wid, int req,
+									   win_request_info *info);
+void iphone_outrip(winid wid, int how, time_t when);
 
 // bones will be loaded
 void iphone_will_load_bones(const char *bonesid);
@@ -77,6 +80,5 @@ void iphone_reset_glyph_cache(); //iNethack2: reset glyph cache
 void iphone_haptic_reset();
 void iphone_haptic(int haptictype);
 
-#define VERSION_SANITY2_64 0xb8d26958UL //iNethack2: the versioninfo string for 64-bit bones
 #define HAPTIC_DAMAGE 1
 #define HAPTIC_VIBRATING 2

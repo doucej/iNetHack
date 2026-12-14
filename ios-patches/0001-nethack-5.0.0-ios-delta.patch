@@ -1183,10 +1183,10 @@ index 0000000..203cf2d
 +#define HAPTIC_VIBRATING 2
 diff --git a/nethack/win/iphone/winiphone.m b/nethack/win/iphone/winiphone.m
 new file mode 100644
-index 0000000..4617c5b
+index 0000000..6c672f7
 --- /dev/null
 +++ b/nethack/win/iphone/winiphone.m
-@@ -0,0 +1,974 @@
+@@ -0,0 +1,984 @@
 +/*
 + *  iphone.c
 + *  iNetHack
@@ -1232,7 +1232,6 @@ index 0000000..4617c5b
 +#include <fcntl.h>
 +#include "dlb.h"
 +#include "hack.h"
-+#include "date.h"
 +
 +#ifdef __APPLE__
 +#include "TargetConditionals.h"
@@ -2073,6 +2072,17 @@ index 0000000..4617c5b
 +	/* iNethack2 5.0: follow sys/unix/unixmain.c main() flow.
 +	   x_maze_max/y_maze_max are now initialized via the gx grid
 +	   (decl.c); set_wear(0)/pickup(1) happen in moveloop_preamble(). */
++
++	/* early_init() must run before initoptions(): it initializes the
++	   obj_descr[], monster and decl global tables that initoptions()
++	   reads (e.g. fill_glyphid_cache() -> parse_id() dereferences
++	   obj_descr[].oc_name/oc_descr). Mirrors unixmain.c main().
++	   NB: early_init()->crashreport_init() does `char *binfile = argv[0]`
++	   on MACOS, so argv must not be NULL — supply a stub. */
++	{
++		char *early_argv[] = { (char *) "iNetHack2", NULL };
++		early_init(1, early_argv);
++	}
 +
 +	svh.hackpid = getpid();
 +	u.uhp = 1; /* prevent RIP on early quits */
