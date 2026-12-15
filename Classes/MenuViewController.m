@@ -76,6 +76,53 @@
     
 }
 
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [self becomeFirstResponder];
+    if (menuItems.count > 0 && ![self.tableView indexPathForSelectedRow]) {
+        [self.tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]
+                                 animated:NO
+                                   scrollPosition:UITableViewScrollPositionNone];
+    }
+}
+
+- (BOOL)canBecomeFirstResponder {
+    return YES;
+}
+
+- (NSArray *)keyCommands {
+    return @[
+        [UIKeyCommand keyCommandWithInput:UIKeyInputUpArrow modifierFlags:0 action:@selector(selectPreviousRow:)],
+        [UIKeyCommand keyCommandWithInput:UIKeyInputDownArrow modifierFlags:0 action:@selector(selectNextRow:)],
+        [UIKeyCommand keyCommandWithInput:@"\r" modifierFlags:0 action:@selector(activateSelectedRow:)]
+    ];
+}
+
+- (void)selectPreviousRow:(UIKeyCommand *)command {
+    NSIndexPath *selected = [self.tableView indexPathForSelectedRow];
+    NSInteger row = selected ? MAX(0, selected.row - 1) : 0;
+    [self.tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:row inSection:0]
+                             animated:NO
+                               scrollPosition:UITableViewScrollPositionMiddle];
+}
+
+- (void)selectNextRow:(UIKeyCommand *)command {
+    NSInteger lastRow = (NSInteger)menuItems.count - 1;
+    if (lastRow < 0) return;
+    NSIndexPath *selected = [self.tableView indexPathForSelectedRow];
+    NSInteger row = selected ? MIN(lastRow, selected.row + 1) : 0;
+    [self.tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:row inSection:0]
+                             animated:NO
+                               scrollPosition:UITableViewScrollPositionMiddle];
+}
+
+- (void)activateSelectedRow:(UIKeyCommand *)command {
+    NSIndexPath *selected = [self.tableView indexPathForSelectedRow];
+    if (selected) {
+        [self tableView:self.tableView didSelectRowAtIndexPath:selected];
+    }
+}
+
 #pragma mark UITableView delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
