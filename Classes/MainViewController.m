@@ -901,13 +901,7 @@ static MainViewController *instance;
     [self broadcastUIEvent];
 }
 
-//iNethack2 -- trying this function instead of clickedButtonAtIndex as clickedButtonAtIndex was occasionally hanging
-- (void)actionSheet:(UIActionSheet *)actionSheet willDismissWithButtonIndex:(NSInteger)buttonIndex {
-    currentYnFunction.chosen = (int) buttonIndex;
-    [self broadcastUIEvent];
-    [actionSheet release];
-    currentYnFunction = nil;
-}
+
 
 - (void) displayYnQuestion:(NethackYnFunction *)yn {
 	[uiCondition lock];
@@ -943,31 +937,35 @@ static MainViewController *instance;
 
 
 - (void) displayYnQuestionOnUIThread:(NethackYnFunction *)yn {
+	// iNethack2: replaced deprecated UIActionSheet (invisible on iOS 26+, and had
+	// mis-centering issues on iPad -- see VENDORING history). UIAlertController
+	// is presented from the view controller so it works regardless of view bounds.
 	currentYnFunction = yn;
-	UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:[NSString stringWithCString:yn.question
-																				  encoding:NSASCIIStringEncoding]
-													  delegate:self cancelButtonTitle:nil destructiveButtonTitle:nil
-											 otherButtonTitles:nil];
+	NSString *question = [NSString stringWithCString:yn.question
+											encoding:NSASCIIStringEncoding];
+	UIAlertController *alert = [UIAlertController alertControllerWithTitle:question
+																   message:nil
+															preferredStyle:UIAlertControllerStyleAlert];
 	const char *p = yn.choices;
 	char c;
-
-    while ((c = *p++)) {
+	int index = 0;
+	while ((c = *p++)) {
 		char str[] = {c,0};
-		[menu addButtonWithTitle:[NSString stringWithCString:str encoding:NSASCIIStringEncoding]];
-		//NSLog(@"added button %d %s", i, str);
+		NSString *title = [NSString stringWithCString:str encoding:NSASCIIStringEncoding];
+		NethackYnFunction *ynCopy = yn; // captured for the handler
+		[alert addAction:[UIAlertAction actionWithTitle:title
+												  style:UIAlertActionStyleDefault
+												handler:^(UIAlertAction *action) {
+			currentYnFunction.chosen = index;
+			currentYnFunction = nil;
+			(void)ynCopy;
+			[self broadcastUIEvent];
+		}]];
+		index++;
 	}
-    /*
-     iNethack2: on iPad iOS8, actionsheet not displaying in center because of self view bounds not matching screen size. 
-        So this hack sets bounds to match screen size, displays actionsheet, then sets them back. 
-        TODO: replace ActionSheet with proper UIAlertController. Will require several changes to accepting the user input.
-        Also there are issues with rotation while displayed, but may be unfixable (or not worth the effort).
-    */
-    // iNethack2: iOS9: Keyboard stopped dismissing when yn menu appears, the next line forced it to close
+    // iNethack2: iOS9: Keyboard stopped dismissing when yn menu appears, this forced it to close
     [[UIApplication sharedApplication] sendAction:@selector(resignFirstResponder) to:nil from:nil forEvent:nil];
-    CGRect oldViewBounds = CGRectFromString(NSStringFromCGRect(self.view.bounds));
-    self.view.bounds = CGRectMake(0, 0, [MainViewController screenSize].width, [MainViewController screenSize].height);
-    [menu showInView:self.view];
-    self.view.bounds=oldViewBounds;
+	[self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void) getLine:(char *)line prompt:(const char *)p {
