@@ -22,6 +22,7 @@
 
 #import "MainView.h"
 #import "MainViewController.h"
+#import "NethackEventQueue.h"
 #import "Window.h"
 #import "TilePosition.h"
 #import "TileSet.h"
@@ -141,6 +142,39 @@
 }
 
 - (BOOL)canBecomeFirstResponder { return YES; }
+
+// iNethack2: hardware keyboard support. When a physical keyboard is attached
+// (or the simulator sends key events), route characters straight into the
+// NetHack event queue instead of relying on the hidden dummy text field.
+- (void)pressesBegan:(NSSet<UIPress *> *)presses withEvent:(UIPress *)event {
+	for (UIPress *press in presses) {
+		UIKey *key = press.key;
+		if (!key) continue;
+		int c = 0;
+		switch (key.keyCode) {
+			case UIKeyboardHIDUsageKeyboardUpArrow:				c = 'k'; break;
+			case UIKeyboardHIDUsageKeyboardDownArrow:			c = 'j'; break;
+			case UIKeyboardHIDUsageKeyboardLeftArrow:			c = 'h'; break;
+			case UIKeyboardHIDUsageKeyboardRightArrow:			c = 'l'; break;
+			case UIKeyboardHIDUsageKeyboardReturnOrEnter:
+			case UIKeyboardHIDUsageKeyboardReturn:				c = '\n'; break;
+			case UIKeyboardHIDUsageKeyboardEscape:				c = 27; break;
+			case UIKeyboardHIDUsageKeyboardTab:					c = '\t'; break;
+			case UIKeyboardHIDUsageKeyboardDeleteOrBackspace:	c = 127; break;
+			case UIKeyboardHIDUsageKeyboardSpacebar:			c = ' '; break;
+			default: {
+				NSString *chars = key.charactersIgnoringModifiers;
+				if (chars.length > 0)
+					c = [chars characterAtIndex:0];
+				break;
+			}
+		}
+		if (c) {
+			[[[MainViewController instance] nethackEventQueue] addKeyEvent:c];
+			[[MainViewController instance] broadcastUIEvent];
+		}
+	}
+}
 
 - (void)layoutSubviews {
     CGSize s = [MainView screenSize];
