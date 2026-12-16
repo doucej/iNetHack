@@ -27,6 +27,7 @@
 	CGSize tileSize;
 	CGImageRef *images;
 	int numImages;
+	BOOL native50Sheet;	// YES when the sheet covers the full NetHack 5.0 tile table
 
 }
 

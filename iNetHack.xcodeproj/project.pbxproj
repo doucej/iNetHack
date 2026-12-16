@@ -246,6 +246,7 @@
 		705067F14AEC155621D7A0C3 /* Val-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 86DEA51EF2E96AA826DE202E /* Val-fila.lua */; };
 		71C471D2DB44E96A0767C073 /* bigrm-13.lua in Resources */ = {isa = PBXBuildFile; fileRef = 7947F4E28D1A3FB1DF677C1D /* bigrm-13.lua */; };
 		7254754B89364A6118D109D8 /* Pri-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 665C8DB88367A5BB9B752C3A /* Pri-strt.lua */; };
+		727E166D95FED733ACB65567 /* nevanda5.png in Resources */ = {isa = PBXBuildFile; fileRef = 672A06EC668D548610CB727B /* nevanda5.png */; };
 		72F793D8C0DC5928D910D1DE /* Pri-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 00B809B9AB30C9139509C8F2 /* Pri-loca.lua */; };
 		745A8DDC4F1F6ECDDFEC23A1 /* bigrm-12.lua in Resources */ = {isa = PBXBuildFile; fileRef = 66402FB3374802F82FD5F8AE /* bigrm-12.lua */; };
 		769F57743865FDF56BCCB2A6 /* bogusmon in Resources */ = {isa = PBXBuildFile; fileRef = D46EF75E7CF6D5D256D14E37 /* bogusmon */; };
@@ -695,6 +696,7 @@
 		65DC8BB764F8F60398D2C72D /* astral.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = astral.lua; path = nethack/dat/astral.lua; sourceTree = "<group>"; };
 		66402FB3374802F82FD5F8AE /* bigrm-12.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-12.lua"; path = "nethack/dat/bigrm-12.lua"; sourceTree = "<group>"; };
 		665C8DB88367A5BB9B752C3A /* Pri-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-strt.lua"; path = "nethack/dat/Pri-strt.lua"; sourceTree = "<group>"; };
+		672A06EC668D548610CB727B /* nevanda5.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = nevanda5.png; sourceTree = "<group>"; };
 		67C3069C76F82BBBE0DBA8AE /* Mon-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-strt.lua"; path = "nethack/dat/Mon-strt.lua"; sourceTree = "<group>"; };
 		69488405FD93856018922408 /* soko3-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko3-2.lua"; path = "nethack/dat/soko3-2.lua"; sourceTree = "<group>"; };
 		696BAF03637223ED84C7A552 /* iactions.c */ = {isa = PBXFileReference; includeInIndex = 1; name = iactions.c; path = nethack/src/iactions.c; sourceTree = "<group>"; };
@@ -1026,6 +1028,7 @@
 				43A103A710B5706E006DD634 /* tiles32.png */,
 				FB6CDF9C29B9C31500BD5D0E /* tiles32classic.png */,
 				43A7B1C9103046EA0083CE1B /* petmark.png */,
+				672A06EC668D548610CB727B /* nevanda5.png */,
 			);
 			path = Tilesets;
 			sourceTree = "<group>";
@@ -1698,6 +1701,7 @@
 				6F16E3FE853668B242E387A4 /* wizard1.lua in Resources */,
 				05A68E7DCDC677CDA9462339 /* wizard2.lua in Resources */,
 				133344FA906AE2FB02DCB85E /* wizard3.lua in Resources */,
+				727E166D95FED733ACB65567 /* nevanda5.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
