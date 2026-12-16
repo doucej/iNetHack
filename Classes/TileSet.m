@@ -65,8 +65,10 @@ static CGImageRef blankTileImage(CGFloat w, CGFloat h) {
 			CGImageRef base = image.CGImage;
 			int x = CGImageGetWidth(base) / tileSize.width;
 			int y = CGImageGetHeight(base) / tileSize.height;
-			numImages = x*y;
-			images = malloc(numImages * sizeof(CGImageRef));
+			numImages = x*y;			// Sheets laid out per the full NetHack 5.0 tile table (2303 tiles,
+			// e.g. Nevanda 5.0) use tileidx directly; legacy 3.6.7-era sheets
+			// (1480 slots) need the TileRemap.h translation.
+			native50Sheet = (numImages >= TILE_REMAP_SIZE);			images = malloc(numImages * sizeof(CGImageRef));
 			int index = 0;
 			for (int j = 0; j < y; ++j) {
 				for (int i = 0; i < x; ++i) {
@@ -89,9 +91,13 @@ static CGImageRef blankTileImage(CGFloat w, CGFloat h) {
 	return images[i];
 }
 
-// Translate a NetHack 5.0 tile index to a slot in the legacy tileset sheet.
-// Returns -1 when the sheet has no equivalent art.
+// Translate a NetHack 5.0 tile index to a slot in the tileset sheet.
+// Native 5.0 sheets use the index directly; legacy sheets go through the
+// remap table, which returns -1 when the sheet has no equivalent art.
 - (int) sheetIndexForTile:(int)tile {
+	if (native50Sheet) {
+		return tile;
+	}
 	if (tile < 0 || tile >= TILE_REMAP_SIZE) {
 		return -1;
 	}
