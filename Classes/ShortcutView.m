@@ -164,6 +164,7 @@ static NSArray *DefaultShortcuts () {
     if (self = [super initWithFrame:frame]) {
 		shortcutLayers      = [NSMutableArray new];
 		self.pagingEnabled  = YES;
+		self.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
 		self.indicatorStyle = UIScrollViewIndicatorStyleWhite;
 		[[NSUserDefaults standardUserDefaults]
 		 addObserver:self
@@ -249,9 +250,13 @@ static NSArray *DefaultShortcuts () {
 // ===========
 
 - (void)layoutSubviews {
+	[super layoutSubviews];
     CGFloat tilesOnScreen = self.bounds.size.width / ShortcutTileSize.width;
 	CGFloat pages = ceil(self.shortcuts.count / tilesOnScreen);
 	self.contentSize = CGSizeMake((pages * tilesOnScreen) * ShortcutTileSize.width, ShortcutTileSize.height);
+	for (CALayer *layer in shortcutLayers) {
+		[layer setNeedsDisplay];
+	}
 }
 
 - (CGSize)sizeThatFits:(CGSize)size {

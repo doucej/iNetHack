@@ -111,6 +111,13 @@ static MainViewController *instance;
 	// the first time you rotate layoutSubivews doesn't get called :(
 	// so make sure
 	[self.view setNeedsLayout];
+	[self.view setNeedsDisplay];
+}
+
+- (void)viewSafeAreaInsetsDidChange {
+	[super viewSafeAreaInsetsDidChange];
+	[self.view setNeedsLayout];
+	[self.view setNeedsDisplay];
 }
 
 - (void)didReceiveMemoryWarning {
@@ -494,15 +501,20 @@ static MainViewController *instance;
 	[touchInfoStore storeTouches:touches];
 	if (touches.count == 1) {
 		UITouch *touch = [touches anyObject];
-		if (touch.tapCount == 2) {
-			TouchInfo *ti = [touchInfoStore touchInfoForTouch:touch];
-			NSTimeInterval touchDuration = touch.timestamp - touchInfoStore.singleTapTimestamp;
-			if (doubleTapSensitivity >= 1.0f || touchDuration < doubleTapSensitivity) {
-				ti.doubleTap = YES;
-			}
-		} else {
-			touchInfoStore.singleTapTimestamp = touch.timestamp;
+		TouchInfo *ti = [touchInfoStore touchInfoForTouch:touch];
+		CGPoint location = [touch locationInView:self.view];
+		NSTimeInterval touchDuration = touch.timestamp - touchInfoStore.singleTapTimestamp;
+		CGFloat dx = location.x - touchInfoStore.singleTapLocation.x;
+		CGFloat dy = location.y - touchInfoStore.singleTapLocation.y;
+		if (touchInfoStore.singleTapTimestamp > 0
+			&& doubleTapSensitivity > 0
+			&& touchDuration >= 0
+			&& touchDuration <= doubleTapSensitivity
+			&& sqrt(dx * dx + dy * dy) <= kMaximumDoubleTapDistance) {
+			ti.doubleTap = YES;
 		}
+		touchInfoStore.singleTapTimestamp = touch.timestamp;
+		touchInfoStore.singleTapLocation = location;
 		//[self.view setNeedsDisplay];
 	} else if (touches.count == 2) {
 		NSArray *allTouches = [touches allObjects];

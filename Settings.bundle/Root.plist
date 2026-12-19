@@ -230,7 +230,7 @@
 			<key>MaximumValue</key>
 			<real>1</real>
 			<key>DefaultValue</key>
-			<real>0</real>
+			<real>0.5</real>
 		</dict>
 		<dict>
 			<key>Type</key>

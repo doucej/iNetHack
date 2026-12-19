@@ -32,6 +32,7 @@
 #define kMinimumPanDelta (20)
 
 #define kCenterTapWidth (40)
+#define kMaximumDoubleTapDistance (44)
 
 @class Window, NethackMenuViewController, NethackYnFunction, TextInputViewController, NethackEventQueue;
 @class DirectionInputViewController, ExtendedCommandViewController;

@@ -19,7 +19,6 @@
 #if TARGET_OS_IPHONE
 extern boolean winiphone_autokick;
 extern boolean winiphone_travel;
-extern volatile boolean winiphone_clickable_tiles;
 #endif
 
 #ifdef DUMB /* stuff commented out in extern.h, but needed here */
@@ -5286,15 +5285,8 @@ readchar_core(coordxy *x, coordxy *y, int *mod)
         sym = *readchar_queue++;
     else if (gi.in_doagain)
         sym = pgetchar();
-    else {
-#if TARGET_OS_IPHONE
-        winiphone_clickable_tiles = TRUE;
-#endif
+    else
         sym = nh_poskey(x, y, mod);
-#if TARGET_OS_IPHONE
-        winiphone_clickable_tiles = FALSE;
-#endif
-    }
 
 #ifdef NR_OF_EOFS
     if (sym == EOF) {

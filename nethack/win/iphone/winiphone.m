@@ -232,6 +232,11 @@ int child(int wt) {
 
 void iphone_init_nhwindows(int* argc, char** argv) {
 	iflags.window_inited = TRUE;
+	/* Keep all end-of-game score output in one NHW_TEXT window.  Without
+	   this, topten_print() falls back to raw_print() and the iPhone backend
+	   presents every individual score line as a separate OK modal. */
+	iflags.toptenwin = TRUE;
+	set_option_mod_status("toptenwin", set_in_config);
 }
 
 void iphone_player_selection() {

@@ -32,6 +32,7 @@
 
 @property (nonatomic, readonly) NSInteger count;
 @property (nonatomic, assign) NSTimeInterval singleTapTimestamp;
+@property (nonatomic, assign) CGPoint singleTapLocation;
 
 - (void) storeTouches:(NSSet<TouchInfo*> *)touches;
 - (TouchInfo *) touchInfoForTouch:(UITouch *)t;

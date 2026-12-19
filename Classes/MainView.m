@@ -138,7 +138,11 @@
 }
 
 - (CGPoint) subViewedCenter {
-    return CGPointMake([MainView screenSize].width/2, ([MainView screenSize].height-shortcutView.bounds.size.height)/2);
+    CGRect safeFrame = UIEdgeInsetsInsetRect(self.bounds, self.safeAreaInsets);
+    CGFloat shortcutHeight = shortcutView.bounds.size.height;
+    return CGPointMake(CGRectGetMidX(safeFrame),
+                       CGRectGetMinY(safeFrame)
+                       + (safeFrame.size.height - shortcutHeight) / 2);
 }
 
 - (BOOL)canBecomeFirstResponder { return YES; }
@@ -177,19 +181,19 @@
 }
 
 - (void)layoutSubviews {
-    CGSize s = [MainView screenSize];
+    [super layoutSubviews];
+    CGRect safeFrame = UIEdgeInsetsInsetRect(self.bounds, self.safeAreaInsets);
+    CGSize s = [shortcutView sizeThatFits:safeFrame.size];
 
     CGRect frame;
 
-    s = [shortcutView sizeThatFits:s];
-
-    frame.origin.x = ([MainView screenSize].width-s.width)/2;
-    frame.origin.x+=[MainView screenXOffset];
-    frame.origin.y = [MainView screenSize].height-s.height;
+    frame.origin.x = CGRectGetMinX(safeFrame) + (safeFrame.size.width - s.width) / 2;
+    frame.origin.y = CGRectGetMaxY(safeFrame) - s.height;
 
     frame.size.width = s.width;
 	frame.size.height = s.height;
     shortcutView.frame = frame;
+	[shortcutView setNeedsLayout];
 
 	// subviews like direction input
 	for (UIView *v in self.subviews) {
@@ -228,41 +232,20 @@
 }
 
 + (int) screenYOffset {
-    BOOL hasInsets = NO;
-    int offset=0;
+    CGFloat offset = 0;
     if (@available(iOS 11.0, *)) {
         UIEdgeInsets safeRect = [[[[UIApplication sharedApplication] delegate] window] safeAreaInsets];
-        if (safeRect.top > 0.0 || safeRect.bottom >  0.0) {
-            hasInsets = YES;
-        }
-        if (hasInsets) {
-            // NSLog(@"Y: %f, %f - %f,%f" , safeRect.left, safeRect.top, safeRect.right, safeRect.bottom);
-            if (safeRect.top > 0.0)
-                offset+=safeRect.top;
-            else
-                offset+=safeRect.bottom;
-        }
+        offset = safeRect.top;
     }
-    return offset;
+    return (int) offset;
 }
 + (int) screenXOffset {
-    BOOL hasInsets = NO;
-    
-    int offset=0;
+    CGFloat offset = 0;
     if (@available(iOS 11.0, *)) {
         UIEdgeInsets safeRect = [[[[UIApplication sharedApplication] delegate] window] safeAreaInsets];
-        if (safeRect.left > 0.0 || safeRect.right > 0.0) {
-            hasInsets = YES;
-        }
-        if (hasInsets) {
-            // NSLog(@"X: %f, %f - %f,%f" , safeRect.left, safeRect.top, safeRect.right, safeRect.bottom);
-            if (safeRect.left > 0.0)
-                offset+=safeRect.left;
-            else
-                offset+=safeRect.right;
-        }
+        offset = safeRect.left;
     }
-    return offset;
+    return (int) offset;
 }
 
 #pragma mark drawing

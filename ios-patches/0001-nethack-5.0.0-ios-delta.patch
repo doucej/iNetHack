@@ -328,14 +328,13 @@ diff --git a/nethack/src/cmd.c b/nethack/src/cmd.c
 index 73b6c4c..b8924f6 100644
 --- a/nethack/src/cmd.c
 +++ b/nethack/src/cmd.c
-@@ -16,6 +16,12 @@
+@@ -16,6 +16,11 @@
  #endif
  #endif
  
 +#if TARGET_OS_IPHONE
 +extern boolean winiphone_autokick;
 +extern boolean winiphone_travel;
-+extern volatile boolean winiphone_clickable_tiles;
 +#endif
 +
  #ifdef DUMB /* stuff commented out in extern.h, but needed here */
@@ -438,23 +437,6 @@ index 73b6c4c..b8924f6 100644
              }
              cmdq_add_ec(CQ_CANNED, move_funcs[dir][MV_WALK]);
              return ECMD_OK;
-@@ -5222,8 +5286,15 @@ readchar_core(coordxy *x, coordxy *y, int *mod)
-         sym = *readchar_queue++;
-     else if (gi.in_doagain)
-         sym = pgetchar();
--    else
-+    else {
-+#if TARGET_OS_IPHONE
-+        winiphone_clickable_tiles = TRUE;
-+#endif
-         sym = nh_poskey(x, y, mod);
-+#if TARGET_OS_IPHONE
-+        winiphone_clickable_tiles = FALSE;
-+#endif
-+    }
- 
- #ifdef NR_OF_EOFS
-     if (sym == EOF) {
 diff --git a/nethack/src/display.c b/nethack/src/display.c
 index 6f4f5f7..07cf788 100644
 --- a/nethack/src/display.c
@@ -1186,7 +1168,7 @@ new file mode 100644
 index 0000000..6c672f7
 --- /dev/null
 +++ b/nethack/win/iphone/winiphone.m
-@@ -0,0 +1,984 @@
+@@ -0,0 +1,989 @@
 +/*
 + *  iphone.c
 + *  iNetHack
@@ -1421,6 +1403,11 @@ index 0000000..6c672f7
 +
 +void iphone_init_nhwindows(int* argc, char** argv) {
 +	iflags.window_inited = TRUE;
++	/* Keep all end-of-game score output in one NHW_TEXT window.  Without
++	   this, topten_print() falls back to raw_print() and the iPhone backend
++	   presents every individual score line as a separate OK modal. */
++	iflags.toptenwin = TRUE;
++	set_option_mod_status("toptenwin", set_in_config);
 +}
 +
 +void iphone_player_selection() {
