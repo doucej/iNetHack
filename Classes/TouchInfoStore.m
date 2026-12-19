@@ -25,11 +25,13 @@
 
 @implementation TouchInfoStore
 
-@synthesize singleTapTimestamp;
+@synthesize singleTapTimestamp, singleTapLocation;
 
 - (id) init {
 	if (self = [super init]) {
 		currentTouchInfos = [[NSMutableDictionary alloc] init];
+		singleTapTimestamp = 0;
+		singleTapLocation = CGPointZero;
 	}
 	return self;
 }
