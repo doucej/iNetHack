@@ -980,7 +980,9 @@ static MainViewController *instance;
 	textInputCondition = [[NSCondition alloc] init];
 	textInputViewController.condition = textInputCondition;
 	textInputViewController.prompt = s;
-	textInputViewController.text = @"Elbereth";
+	// was: text = @"Elbereth" -- an upstream debug leftover that pre-filled
+	// every getlin prompt (crash email, level name, ...) with "Elbereth"
+	textInputViewController.text = @"";
 	[self.navigationController setNavigationBarHidden:NO animated:YES];
     self.navigationController.view.frame = [[UIScreen mainScreen] applicationFrame]; //iNethack2 - fix for width on iphone6
 	[self.navigationController pushViewController:textInputViewController animated:YES];
