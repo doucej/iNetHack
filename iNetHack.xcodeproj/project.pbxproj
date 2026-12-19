@@ -674,7 +674,7 @@
 		45DDA0020EB19C7E8821C994 /* hh */ = {isa = PBXFileReference; includeInIndex = 1; name = hh; path = nethack/dat/hh; sourceTree = "<group>"; };
 		47DE579F3D0E6FA13419E4A1 /* keyhelp */ = {isa = PBXFileReference; includeInIndex = 1; name = keyhelp; path = nethack/dat/keyhelp; sourceTree = "<group>"; };
 		4935FF66CE452929A8BAEA38 /* Ran-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-filb.lua"; path = "nethack/dat/Ran-filb.lua"; sourceTree = "<group>"; };
-		4A225128E42931143481DA09 /* liblua-5.4.8.a */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = archive.ar; name = "liblua-5.4.8.a"; path = "nethack/lib/lua-5.4.8-ios/iphonesimulator/liblua-5.4.8.a"; sourceTree = "<group>"; };
+		4A225128E42931143481DA09 /* liblua-5.4.8.a */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = archive.ar; name = "liblua-5.4.8.a"; path = "nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)/liblua-5.4.8.a"; sourceTree = "<group>"; };
 		4BAE6533ECD4029244E6667F /* strutil.c */ = {isa = PBXFileReference; includeInIndex = 1; name = strutil.c; path = nethack/src/strutil.c; sourceTree = "<group>"; };
 		4BB0D71747B2E42DA8AD2A14 /* bigrm-6.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-6.lua"; path = "nethack/dat/bigrm-6.lua"; sourceTree = "<group>"; };
 		4C1E8FB6027C39D914728445 /* orcus.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = orcus.lua; path = nethack/dat/orcus.lua; sourceTree = "<group>"; };
@@ -1909,14 +1909,15 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/iphonesimulator",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
 				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
 		};
@@ -1940,13 +1941,14 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/iphonesimulator",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
 				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;
 		};
@@ -2010,14 +2012,15 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/iphonesimulator",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
 				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Distribution;
 		};

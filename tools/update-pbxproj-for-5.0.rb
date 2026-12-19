@@ -120,16 +120,21 @@ if !proj.files.any? { |f| f.isa == "PBXFileReference" && f.path.to_s.end_with?("
 end
 
 # --- 4. link liblua ------------------------------------------------------------
-lua_path = "nethack/lib/lua-5.4.8-ios/iphonesimulator/liblua-5.4.8.a"
-abort("build #{lua_path} first (tools/build-lua-ios.sh)") unless File.exist?(lua_path)
+lua_path = "nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)/liblua-5.4.8.a"
+%w[iphonesimulator iphoneos macosx].each do |platform|
+    path = lua_path.sub("$(PLATFORM_NAME)", platform)
+    abort("build #{path} first (tools/build-lua-ios.sh all)") unless File.exist?(path)
+end
 already_linked = proj.files.any? do |f|
-    f.isa == "PBXFileReference" && f.real_path.to_s.end_with?(lua_path)
+    f.isa == "PBXFileReference" && f.path.to_s == lua_path
 end
 unless already_linked
     lib_group = proj.main_group["lib"] || proj.main_group.new_group("lib", ".")
-    ref = lib_group.new_file(lua_path)
+    ref = lib_group.files.find { |f| f.name.to_s == "liblua-5.4.8.a" }
+    ref ||= lib_group.new_file(lua_path)
+    ref.path = lua_path
     ref.name = "liblua-5.4.8.a"
-    frameworks_phase.add_file_reference(ref, true)
+    frameworks_phase.add_file_reference(ref, true) unless frameworks_phase.files_references.include?(ref)
     puts "linked #{lua_path}"
 else
     puts "liblua already linked"
@@ -138,7 +143,8 @@ end
 # Xcode links the .a via -llua-5.4.8, so the directory must be on the search path
 target.build_configurations.each do |c|
     paths = c.build_settings["LIBRARY_SEARCH_PATHS"] || ["$(inherited)"]
-    entry = "$(SRCROOT)/nethack/lib/lua-5.4.8-ios/iphonesimulator"
+    paths.delete("$(SRCROOT)/nethack/lib/lua-5.4.8-ios/iphonesimulator")
+    entry = "$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)"
     paths << entry unless paths.include?(entry)
     c.build_settings["LIBRARY_SEARCH_PATHS"] = paths
 end
