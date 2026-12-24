@@ -159,14 +159,16 @@ From the repository root:
 
 ```sh
 tools/build-lua-ios.sh all
-tools/sync-vendor.sh
+tools/vendor.sh base
+tools/vendor.sh diff --stat
 git diff --exit-code
 ```
 
 Pass criteria:
 
-- [ ] The vendor sync reports `0 differing files`.
-- [ ] The vendor sync does not modify tracked files.
+- [ ] `vendor.sh base` prints the upstream commit for the intended release.
+- [ ] `vendor.sh diff` lists only intentional iOS changes and generated files.
+- [ ] The build does not modify tracked files.
 - [ ] Lua libraries exist for `iphonesimulator`, `iphoneos`, and `macosx`.
 - [ ] The simulator Lua archive contains `arm64` and `x86_64`.
 - [ ] The device Lua archive contains `arm64`.

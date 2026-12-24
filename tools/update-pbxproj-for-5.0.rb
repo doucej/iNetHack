@@ -3,7 +3,7 @@
 # NetHack 5.0.0 tree layout:
 #
 #   * drops file references for nethack/src or nethack/dat files that no
-#     longer exist after `tools/sync-vendor.sh --clean` (e.g. mapglyph.c,
+#     longer exist in the 5.0 tree (e.g. mapglyph.c,
 #     all *.lev/*.des, nhdat, news, ...)
 #   * drops ALL nethack/dat resource references and re-adds the 5.0 runtime
 #     dat set (help text, *.lua level scripts, makedefs-generated data files)

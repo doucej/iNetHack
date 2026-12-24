@@ -32,6 +32,27 @@ rest become ordinary merge conflicts. Resolve them, commit,
 then regenerate build outputs, build and play-test. A merge without conflicts
 can still fail to compile or behave differently.
 
+## Generated files
+
+`nethack/src/tile.c` is committed build output, so it appears in the diff and
+must be regenerated when tiles, objects or monsters change. With the current
+5.0 tree, after `tools/build-lua-ios.sh` has run:
+
+```sh
+out=$(mktemp -d)
+mkdir -p "$out/util" "$out/src" "$out/win/share" "$out/obj"
+cp nethack/win/share/*.txt "$out/win/share/"
+for src in win/share/tilemap.c src/{objects,monst,drawing,hacklib}.c; do
+    clang -w -I nethack/include -I nethack/lib/lua-5.4.8/src \
+        -DNOTTYGRAPHICS -DTILES_IN_GLYPHMAP -DNOMAIL \
+        -c "nethack/$src" -o "$out/obj/$(basename "$src" .c).o"
+done
+clang "$out"/obj/*.o -o "$out/util/tilemap"
+(cd "$out/util" && ./tilemap)
+cp "$out/src/tile.c" nethack/src/tile.c
+rm -rf "$out"
+```
+
 ## Rules
 
 - **Merge pull requests that touch subtree history with "Create a merge
