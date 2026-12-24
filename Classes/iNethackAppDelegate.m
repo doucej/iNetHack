@@ -31,7 +31,12 @@
 #define kBonesFilename (@"filename")
 #define kBonesMd5 (@"md5")
 
-@implementation iNethackAppDelegate
+@implementation iNethackAppDelegate {
+	// Guard so the launch setup runs exactly once, whether UIKit delivers
+	// applicationDidFinishLaunching: itself or the scene delegate has to call
+	// it manually (see iNetHackSceneDelegate.m).
+	BOOL _hasRunFinishLaunching;
+}
 
 @synthesize window;
 
@@ -51,6 +56,15 @@
 - (void)applicationDidFinishLaunching:(UIApplication *)application {
 //	[self loggingTest];
 //	return;
+
+	if (_hasRunFinishLaunching) {
+		return;
+	}
+	_hasRunFinishLaunching = YES;
+
+	// Smoke-test breadcrumb (unified logging): confirms the delegate wiring
+	// and gives us a marker when searching simctl logs.
+	NSLog(@"iNethack2: applicationDidFinishLaunching");
 
 	BOOL badBonesSeen = [self checkNetHackDirectories];
     //iNethack2: UPDATE: iOS9 the below fix actually causese issues. commenting out.
@@ -102,10 +116,18 @@
     if ([[MainViewController instance] gameInProgress]) {
 		dosave();
 	} else {
-		NSString *lockFile = [NSString stringWithCString:lock encoding:NSASCIIStringEncoding];
-		if ([[NSFileManager defaultManager] fileExistsAtPath:lockFile]) {
-			int fail = unlink(lock);
-			NSCAssert1(!fail, @"Failed to unlink lock %s", lock);
+		// NetHack 5.0 removed the global `lock` variable; lock files are now
+		// per-file "<name>_lock" next to the locked file. Clean up any stale
+		// locks left behind by a previous abnormal exit.
+		NSFileManager *fm = [NSFileManager defaultManager];
+		NSArray<NSString *> *dirs = @[@".", @"save"];
+		for (NSString *dir in dirs) {
+			for (NSString *entry in [fm contentsOfDirectoryAtPath:dir error:NULL] ?: @[]) {
+				if ([entry hasSuffix:@"_lock"]) {
+					NSString *path = [dir stringByAppendingPathComponent:entry];
+					[fm removeItemAtPath:path error:NULL];
+				}
+			}
 		}
 	}
 }
@@ -130,6 +152,49 @@
 	[md5Bones writeToFile:@"./bonD0.1.bad" atomically:NO encoding:NSASCIIStringEncoding error:NULL]; //iNethack2 -- added "./"
 }
 
+// Copy the 5.0 runtime dat files bundled as app resources into the sandbox
+// working directory. Files are stored flat in the bundle root. The bundled
+// copy wins when it is newer, so updated game data ships with app updates;
+// user-modified copies (older) are otherwise left alone.
+- (void) provisionBundledDataFilesTo:(NSString *)dir {
+	NSFileManager *fm = [NSFileManager defaultManager];
+	NSArray<NSString *> *datNames = @[
+		@"help", @"hh", @"cmdhelp", @"keyhelp", @"history", @"opthelp",
+		@"optmenu", @"usagehlp", @"wizhelp", @"license", @"symbols",
+		@"tribute", @"data", @"rumors", @"oracles", @"engrave",
+		@"epitaph", @"bogusmon", @"options"
+	];
+	NSMutableArray<NSString *> *toCopy = [datNames mutableCopy];
+	// all Lua level/theme scripts (*.lua land flat in the bundle root too)
+	for (NSString *resource in [fm contentsOfDirectoryAtPath:[NSBundle mainBundle].resourcePath
+													   error:NULL] ?: @[]) {
+		if ([resource.pathExtension caseInsensitiveCompare:@"lua"] == NSOrderedSame) {
+			[toCopy addObject:resource];
+		}
+	}
+
+	NSString *bundlePath = [NSBundle mainBundle].resourcePath;
+	for (NSString *name in toCopy) {
+		NSString *src = [bundlePath stringByAppendingPathComponent:name];
+		NSString *dst = [dir stringByAppendingPathComponent:name];
+		if (![fm fileExistsAtPath:src])
+			continue;
+		NSTimeInterval srcMod = [[fm attributesOfItemAtPath:src error:NULL]
+								 fileModificationDate].timeIntervalSince1970;
+		NSTimeInterval dstMod = -1;
+		NSDictionary *dstAttrs = [fm attributesOfItemAtPath:dst error:NULL];
+		if (dstAttrs)
+			dstMod = [dstAttrs fileModificationDate].timeIntervalSince1970;
+		if (dstAttrs && dstMod >= srcMod)
+			continue; // sandbox copy is up to date
+		[fm removeItemAtPath:dst error:NULL];
+		NSError *error = nil;
+		if (![fm copyItemAtPath:src toPath:dst error:&error]) {
+			NSLog(@"failed to provision dat file %@: %@", name, error);
+		}
+	}
+}
+
 - (BOOL) checkNetHackDirectories {
 	BOOL badBonesSeen = NO;
 	static NSString *const suffix = @".bad";
@@ -152,6 +217,12 @@
 		}
 	}
 	[[NSFileManager defaultManager] changeCurrentDirectoryPath:currentDirectory];
+
+	// NetHack 5.0 loads dungeon themes, quest text and various data tables
+	// as plain files (nhcore.lua, dungeon.lua, quest.lua, data, oracles, ...)
+	// relative to the current directory. Copy the bundled data files into the
+	// sandbox working directory before the game starts.
+	[self provisionBundledDataFilesTo:currentDirectory];
 
     NSArray *filelist= [[NSFileManager defaultManager]  contentsOfDirectoryAtPath:saveDirectory error:nil];
     

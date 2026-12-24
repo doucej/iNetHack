@@ -7,12 +7,54 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0104AB51B16980AAA75EFBB4 /* tut-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 80F645575A857C6F6CF15559 /* tut-1.lua */; };
+		01336113DFF2B2BFA3D21576 /* strutil.c in Sources */ = {isa = PBXBuildFile; fileRef = 4BAE6533ECD4029244E6667F /* strutil.c */; };
+		0161EED1FC7006B60B8FEFCC /* iactions.c in Sources */ = {isa = PBXBuildFile; fileRef = 696BAF03637223ED84C7A552 /* iactions.c */; };
+		02566E5536B99238DFDF4AA6 /* nhlua.c in Sources */ = {isa = PBXBuildFile; fileRef = 4D75313F8C92836698BF05C0 /* nhlua.c */; };
+		0268637331109A48B33D90AA /* Wiz-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 2A253561DA1CD251DD898842 /* Wiz-strt.lua */; };
+		038A731ED2CF2E634350D5C5 /* minetn-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 9A6701872553C9A7B597E857 /* minetn-2.lua */; };
+		05A68E7DCDC677CDA9462339 /* wizard2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 30E29685EE6437568BA14F48 /* wizard2.lua */; };
+		062C68684623112648E9EDDE /* glyphs.c in Sources */ = {isa = PBXBuildFile; fileRef = CF7DD902B15C9551385EE1B7 /* glyphs.c */; };
+		08B18938427BB5975776D764 /* wizcmds.c in Sources */ = {isa = PBXBuildFile; fileRef = 832533F60DB61F90B11B8AAF /* wizcmds.c */; };
+		0A3AAB60330FC44326BF9D0F /* minend-3.lua in Resources */ = {isa = PBXBuildFile; fileRef = 989A2DC933D14B7EA37D7868 /* minend-3.lua */; };
+		0C63FC276B65E3FD57A68F5D /* symbols.c in Sources */ = {isa = PBXBuildFile; fileRef = 647C8FE0DBA5A0CAE5F4EB02 /* symbols.c */; };
+		0CAED14D315AA39DAD4C3148 /* Arc-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = E47E8C3199E7B945D69668A3 /* Arc-fila.lua */; };
+		0EFA81E106E2418FA1E22E60 /* oracles in Resources */ = {isa = PBXBuildFile; fileRef = EF7C67A6661678EA1861910A /* oracles */; };
+		11C0041437134F856F29198C /* soko1-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = D24855A13BB71318C9F5E866 /* soko1-2.lua */; };
+		12CDD091606933C2AE995E9B /* data in Resources */ = {isa = PBXBuildFile; fileRef = 559CF84DB35572AA3BAD59A0 /* data */; };
+		133344FA906AE2FB02DCB85E /* wizard3.lua in Resources */ = {isa = PBXBuildFile; fileRef = ED674B8C8F6DF21D94834427 /* wizard3.lua */; };
+		13CC3A8741CB3152F4842FCD /* dungeon.lua in Resources */ = {isa = PBXBuildFile; fileRef = 8939973CD36C136A9CF3119F /* dungeon.lua */; };
+		16379EFE69160AA70ED53722 /* optmenu in Resources */ = {isa = PBXBuildFile; fileRef = AD6A8B9673C11F647A9F2C9F /* optmenu */; };
+		1844EBED17D96673CE0AED11 /* tut-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = DB5481F0E84DE1EB0C9AAFB4 /* tut-2.lua */; };
+		18C5835BB6BE3CB0A979AEB6 /* Tou-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = F7C3B37018D38C1EDC9C7429 /* Tou-fila.lua */; };
+		199E6C928417EF765BB29109 /* Wiz-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = C1212F963D2DC79B874A6484 /* Wiz-loca.lua */; };
+		1B6E251B1127371A86907342 /* cmdhelp in Resources */ = {isa = PBXBuildFile; fileRef = 8E7077685EDA278C8C3AA805 /* cmdhelp */; };
+		1B8DE052B1972E3CA65231B3 /* Hea-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1FF6D2B6BB6EE8C27547ED1E /* Hea-filb.lua */; };
+		1C2F455885C2E10FC046E921 /* Kni-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = D98D706CCC340BBA86CE05D3 /* Kni-filb.lua */; };
 		1D3623260D0F684500981E51 /* iNethackAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D3623250D0F684500981E51 /* iNethackAppDelegate.m */; };
 		1D60589B0D05DD56006BFB54 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; };
 		1D60589F0D05DD5A006BFB54 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D30AB110D05D00D00671497 /* Foundation.framework */; };
 		1DF5F4E00D08C38300B7A737 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF5F4DF0D08C38300B7A737 /* UIKit.framework */; };
+		1F9F8195EC124E6DF2957FF6 /* Rog-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 35E196A9A12576EBF36E6430 /* Rog-fila.lua */; };
+		2298474CD9071C4DEADAD99A /* engrave in Resources */ = {isa = PBXBuildFile; fileRef = 1DF11807971D41B54A87D6C3 /* engrave */; };
+		259426098DF6B47F5EF19965 /* air.lua in Resources */ = {isa = PBXBuildFile; fileRef = 6C13F7910C57985CB48C3FDD /* air.lua */; };
 		288765FD0DF74451002DB57D /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 288765FC0DF74451002DB57D /* CoreGraphics.framework */; };
 		28AD733F0D9D9553002E5188 /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 28AD733E0D9D9553002E5188 /* MainWindow.xib */; };
+		294EB0BD0E74301E89402E53 /* keyhelp in Resources */ = {isa = PBXBuildFile; fileRef = 47DE579F3D0E6FA13419E4A1 /* keyhelp */; };
+		29B940E4BF3806B151E257D1 /* bigrm-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 197827184A9198B51D3F8C74 /* bigrm-2.lua */; };
+		2A36A4530C80FE3A08878F88 /* Val-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 9B8B133A4199C424EE3D2307 /* Val-strt.lua */; };
+		2A70A9CAFC82B8B5A6C93929 /* oracle.lua in Resources */ = {isa = PBXBuildFile; fileRef = C29136EAEF39622DD1734665 /* oracle.lua */; };
+		2B8692B8E16FB0C4EF225BC6 /* Bar-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = FE2ED949B546F218D40A164A /* Bar-fila.lua */; };
+		2BFB4036343156ABE65B3E06 /* Hea-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = E7FA9534D8FC1A2BFA64A18B /* Hea-strt.lua */; };
+		2E5A569CCA58D9A42C3041C2 /* medusa-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 6C6864BF08BBD7B20E72D591 /* medusa-2.lua */; };
+		2E6B3D04A4641C1528BD6222 /* tribute in Resources */ = {isa = PBXBuildFile; fileRef = 742D22CB1A285AB5246E3D16 /* tribute */; };
+		2E95D594729880B221D8CB80 /* selvar.c in Sources */ = {isa = PBXBuildFile; fileRef = 070F1BC9C127A4A338511184 /* selvar.c */; };
+		2F7E59BA22AC80428712ECE8 /* minetn-6.lua in Resources */ = {isa = PBXBuildFile; fileRef = AD3BDD7EE65AC697C22C2FBF /* minetn-6.lua */; };
+		31798F2EC1C85BE2274A5468 /* water.lua in Resources */ = {isa = PBXBuildFile; fileRef = F9FC3B2864C76A2BDD22CD7C /* water.lua */; };
+		32254F4AC002F7C3F5835AF5 /* Arc-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = A29E085EC2137C94A5C1AB98 /* Arc-loca.lua */; };
+		3F72552F220C8B155DA042F0 /* Sam-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 2E5650418D5FF7D7535C52C7 /* Sam-filb.lua */; };
+		403140F7D43AE1BBD94847DB /* epitaph in Resources */ = {isa = PBXBuildFile; fileRef = 60DF1A1604A5301DC3FF431C /* epitaph */; };
+		4108446026FEA8E4F8B54241 /* Rog-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 34B2E5A14633EFC804090EF5 /* Rog-filb.lua */; };
 		431FD068100B598200DC7260 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 431FD067100B598200DC7260 /* Settings.bundle */; };
 		431FE2EB102ADC7200B15149 /* TouchInfoStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 431FE2EA102ADC7200B15149 /* TouchInfoStore.m */; };
 		431FE517102B3CE800B15149 /* NSString+Regexp.m in Sources */ = {isa = PBXBuildFile; fileRef = 431FE516102B3CE800B15149 /* NSString+Regexp.m */; };
@@ -39,6 +81,7 @@
 		43AFFC21103FE53500DCC8C1 /* ItemAmountViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 43AFFC1F103FE53500DCC8C1 /* ItemAmountViewController.m */; };
 		43AFFC22103FE53500DCC8C1 /* ItemAmountView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43AFFC20103FE53500DCC8C1 /* ItemAmountView.xib */; };
 		43B0812B102ABE0B00D08BED /* TouchInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 43B0812A102ABE0B00D08BED /* TouchInfo.m */; };
+		43B1E06D6A7296831BDF71A9 /* baalz.lua in Resources */ = {isa = PBXBuildFile; fileRef = 7D769F194D71F631B6858C05 /* baalz.lua */; };
 		43C0DD6C0FE79DFE00B63ED3 /* allmain.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD020FE79DFE00B63ED3 /* allmain.c */; };
 		43C0DD6D0FE79DFE00B63ED3 /* alloc.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD030FE79DFE00B63ED3 /* alloc.c */; };
 		43C0DD6E0FE79DFE00B63ED3 /* apply.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD040FE79DFE00B63ED3 /* apply.c */; };
@@ -78,7 +121,6 @@
 		43C0DD900FE79DFE00B63ED3 /* lock.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD260FE79DFE00B63ED3 /* lock.c */; };
 		43C0DD910FE79DFE00B63ED3 /* mail.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD270FE79DFE00B63ED3 /* mail.c */; };
 		43C0DD920FE79DFE00B63ED3 /* makemon.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD280FE79DFE00B63ED3 /* makemon.c */; };
-		43C0DD930FE79DFE00B63ED3 /* mapglyph.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD290FE79DFE00B63ED3 /* mapglyph.c */; };
 		43C0DD940FE79DFE00B63ED3 /* mcastu.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD2A0FE79DFE00B63ED3 /* mcastu.c */; };
 		43C0DD950FE79DFE00B63ED3 /* mhitm.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD2B0FE79DFE00B63ED3 /* mhitm.c */; };
 		43C0DD960FE79DFE00B63ED3 /* mhitu.c in Sources */ = {isa = PBXBuildFile; fileRef = 43C0DD2C0FE79DFE00B63ED3 /* mhitu.c */; };
@@ -164,10 +206,143 @@
 		43DD0C430FF4ECEB00580249 /* Window.m in Sources */ = {isa = PBXBuildFile; fileRef = 43DD0C420FF4ECEB00580249 /* Window.m */; };
 		43F3397910BD4C6F0054E1A9 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43F3397810BD4C6F0054E1A9 /* SystemConfiguration.framework */; };
 		43F33A1610BD59390054E1A9 /* FileLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 43F33A1510BD59390054E1A9 /* FileLogger.m */; };
-		AA5C00022F000001000000B2 /* iNetHackSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = AA5C00022F000001000000B3 /* iNetHackSceneDelegate.m */; };
+		446578EFD9A29C089AC08FD3 /* license in Resources */ = {isa = PBXBuildFile; fileRef = 44A145268A1E9C32BADE4380 /* license */; };
+		456421A3D4A99C054AAD8845 /* Bar-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3FEFFC2CD47431A9480C069B /* Bar-strt.lua */; };
+		465811FC6B77AED0C08DEF34 /* nhlsel.c in Sources */ = {isa = PBXBuildFile; fileRef = B85073C02DDB7EFF9BD89D8E /* nhlsel.c */; };
+		47FD32007C66FA0A3E5EB6A2 /* Mon-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = DF0BED0107A656DB8A086A5C /* Mon-filb.lua */; };
+		4B49BB5E2638ADF904C9F6CF /* Bar-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = A01A6566A259AAB49980049E /* Bar-filb.lua */; };
+		4CAC51760FE82F5F11682E21 /* symbols in Resources */ = {isa = PBXBuildFile; fileRef = B7DF31BD79A9B4915BC1DEB0 /* symbols */; };
+		4D0603D66ED78FFB9AA17F72 /* castle.lua in Resources */ = {isa = PBXBuildFile; fileRef = 78DFE74A3B54602EE23AB740 /* castle.lua */; };
+		4D2DB68B00236F36FFC1D4FE /* Sam-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = F2FC60FE2FACC08BC667AE50 /* Sam-goal.lua */; };
+		5121DB386918F3DA9259E5F0 /* earth.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1E408905FDB74DDCE7CFBE47 /* earth.lua */; };
+		51433CE74845C52E713EC802 /* Tou-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 8C6622B36EAAE73DB5CEE336 /* Tou-filb.lua */; };
+		518C7B93551155C802EFE420 /* bigrm-6.lua in Resources */ = {isa = PBXBuildFile; fileRef = 4BB0D71747B2E42DA8AD2A14 /* bigrm-6.lua */; };
+		51D1C45C182307F7827CEF83 /* Cav-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = E3808BD1629EBD1E2D8719DD /* Cav-strt.lua */; };
+		51F9119B78D5EEDD2D3B916E /* bigrm-4.lua in Resources */ = {isa = PBXBuildFile; fileRef = 43A9FECD0F23C8134955D927 /* bigrm-4.lua */; };
+		51FB19931D62E032AC3EFA33 /* help in Resources */ = {isa = PBXBuildFile; fileRef = 91C5027DA1959897089A8ADC /* help */; };
+		52C9C739EA668B715B0BD936 /* Pri-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 572DE7825427A31911D940DC /* Pri-fila.lua */; };
+		54A815E99C390BF826135104 /* rumors in Resources */ = {isa = PBXBuildFile; fileRef = D1A8B4CF9405F8101AEFDA73 /* rumors */; };
+		5582F77957B5FD4F43DD24AD /* orcus.lua in Resources */ = {isa = PBXBuildFile; fileRef = 4C1E8FB6027C39D914728445 /* orcus.lua */; };
+		5908847EB391A68EE41E21F2 /* Pri-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 22E0B514AE996EDEDC6DEA06 /* Pri-goal.lua */; };
+		5A89DC7166654C072826D4E3 /* nhcore.lua in Resources */ = {isa = PBXBuildFile; fileRef = 13E3EA43B69C073D43F2AC90 /* nhcore.lua */; };
+		5B198CC858B49FA27D746C77 /* fakewiz1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3E4FE35BFE1238DFCC82C0CA /* fakewiz1.lua */; };
+		5B1AB2996F5C67F8E08861A6 /* soko3-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 0A97EB5D42B8E2118FFEEB64 /* soko3-1.lua */; };
+		5CF418335AD60F51658F3CA5 /* usagehlp in Resources */ = {isa = PBXBuildFile; fileRef = FF6745F3B32E30329F31E716 /* usagehlp */; };
+		5F161380D694972BC09A82AC /* nhlobj.c in Sources */ = {isa = PBXBuildFile; fileRef = 7AEE28EDA921FE3035280AE2 /* nhlobj.c */; };
+		5F68DBDF487B573FD895A829 /* getpos.c in Sources */ = {isa = PBXBuildFile; fileRef = A5B3A602E26CB6F43556C19F /* getpos.c */; };
+		5FBEBBE184D04B67E495EBD3 /* soko2-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = BB1360E6DB45CCA8A8D50581 /* soko2-1.lua */; };
+		63AB601B4C63E55F6401B565 /* quest.lua in Resources */ = {isa = PBXBuildFile; fileRef = 317C19B74D8059614A03E386 /* quest.lua */; };
+		647CEC99B3448B01B8F93511 /* Hea-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 078275CE4F8BF6943C37819C /* Hea-goal.lua */; };
+		64A0892EE1D43FF00A2F5423 /* Tou-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = DBCA558CC76E5BDE04AEE40A /* Tou-goal.lua */; };
+		6917DE4B91D1962B39BF7410 /* soko4-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 94BBAAB8BCF45F13FBE933BE /* soko4-1.lua */; };
+		69F0159C68E666A697E6B77A /* bigrm-5.lua in Resources */ = {isa = PBXBuildFile; fileRef = A34177E4B525C967DF30975A /* bigrm-5.lua */; };
+		6A4F70A78672C79EA1BE9A22 /* Kni-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 8C0693822F35FB26AB9DD523 /* Kni-goal.lua */; };
+		6B1F3CF4C4E75AE68F37187A /* Hea-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 54012B730CC655FB886C78A9 /* Hea-loca.lua */; };
+		6B9B4C022AC93BEC625F4152 /* Pri-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 6007258B75A8DB36A523B019 /* Pri-filb.lua */; };
+		6BECFCF0405A37B90D55B212 /* hellfill.lua in Resources */ = {isa = PBXBuildFile; fileRef = 9824DC21A5A5114A2F54B6D4 /* hellfill.lua */; };
+		6C57B1715EAE96E6C2BE2668 /* Ran-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1A3BBA7B952D5FC150B4898C /* Ran-strt.lua */; };
+		6F16E3FE853668B242E387A4 /* wizard1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 71B32B7EB6C8373B3290AE0A /* wizard1.lua */; };
+		704BDCD1133F31918375225B /* Kni-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = FF60EC81D762968F0D98073B /* Kni-fila.lua */; };
+		705067F14AEC155621D7A0C3 /* Val-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 86DEA51EF2E96AA826DE202E /* Val-fila.lua */; };
+		71C471D2DB44E96A0767C073 /* bigrm-13.lua in Resources */ = {isa = PBXBuildFile; fileRef = 7947F4E28D1A3FB1DF677C1D /* bigrm-13.lua */; };
+		7254754B89364A6118D109D8 /* Pri-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 665C8DB88367A5BB9B752C3A /* Pri-strt.lua */; };
+		727E166D95FED733ACB65567 /* nevanda5.png in Resources */ = {isa = PBXBuildFile; fileRef = 672A06EC668D548610CB727B /* nevanda5.png */; };
+		72F793D8C0DC5928D910D1DE /* Pri-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 00B809B9AB30C9139509C8F2 /* Pri-loca.lua */; };
+		745A8DDC4F1F6ECDDFEC23A1 /* bigrm-12.lua in Resources */ = {isa = PBXBuildFile; fileRef = 66402FB3374802F82FD5F8AE /* bigrm-12.lua */; };
+		769F57743865FDF56BCCB2A6 /* bogusmon in Resources */ = {isa = PBXBuildFile; fileRef = D46EF75E7CF6D5D256D14E37 /* bogusmon */; };
+		76CAE98FA2CFFE388DC311C1 /* Cav-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = C38E633EE175167255C4C1DB /* Cav-goal.lua */; };
+		76EB45BB30415BD1AD389EA3 /* Val-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 8BA75F4F5EFC319A2568327F /* Val-goal.lua */; };
+		773A7F223560BBF80EC0A3C3 /* utf8map.c in Sources */ = {isa = PBXBuildFile; fileRef = B6C12518B23BC4F7B555F6F9 /* utf8map.c */; };
+		795D30DBE4384521F98018D1 /* medusa-4.lua in Resources */ = {isa = PBXBuildFile; fileRef = 7D569E8C4D266EA22EC077C0 /* medusa-4.lua */; };
+		7B591D8DA0431DBCFF83FF82 /* Hea-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 6034B76CE78A9D327C8EC1A3 /* Hea-fila.lua */; };
+		7BD46D2E5510162085E341EE /* Val-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 9BF17345758C8ED81B2D00A0 /* Val-loca.lua */; };
+		7DB7F0DB589EE330935734AB /* history in Resources */ = {isa = PBXBuildFile; fileRef = E449A6A380D19D4AEB6D5751 /* history */; };
+		7E54AE2ABF4C9D64AFFA2EB0 /* sfstruct.c in Sources */ = {isa = PBXBuildFile; fileRef = 2F3B2A537B47258585BEFFB0 /* sfstruct.c */; };
+		7EAE0FEDB3F50E1A4CA015BD /* bigrm-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = CCB203D1F83549D0E52892C5 /* bigrm-1.lua */; };
+		7F69BBAD8F9A90F104C36FFD /* Mon-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 0866FFB287AC19CA1CFDE1EE /* Mon-goal.lua */; };
+		7FD5AD60D6C59FDE2610089D /* themerms.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1A878541A723C2843647D6C5 /* themerms.lua */; };
+		831A216BEB7CD0798A3238F0 /* bigrm-10.lua in Resources */ = {isa = PBXBuildFile; fileRef = 443FC549D77AFB9FAD4671AA /* bigrm-10.lua */; };
+		85892C9528DFB49B4D6540EA /* soko1-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = 0B0CD923C2D6E434A6D1A1FE /* soko1-1.lua */; };
+		8594A439E541BF229E0447DA /* Sam-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 26D6F1CB7AB646DE8F7D4FFF /* Sam-strt.lua */; };
+		859A615B33301FAE6D7BF5F2 /* astral.lua in Resources */ = {isa = PBXBuildFile; fileRef = 65DC8BB764F8F60398D2C72D /* astral.lua */; };
+		8636FF8266EEAF4F21756CE4 /* fire.lua in Resources */ = {isa = PBXBuildFile; fileRef = 654A22FA42E8F3C7FC5D64FE /* fire.lua */; };
+		87202CB3F67ED2EF2EA5C788 /* Rog-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 97D2976FDE71BA32EAA7FC46 /* Rog-strt.lua */; };
+		8C7E715C6A6AC9E2AB8F19B5 /* cfgfiles.c in Sources */ = {isa = PBXBuildFile; fileRef = A61694C8691107D615CE48D2 /* cfgfiles.c */; };
+		8D3DCA30F4E027921CE8495F /* earlyarg.c in Sources */ = {isa = PBXBuildFile; fileRef = C59CDD0DC23693B21C0E5461 /* earlyarg.c */; };
+		8F62A4E1ABAD03A0E89DDAEA /* liblua-5.4.8.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A225128E42931143481DA09 /* liblua-5.4.8.a */; };
+		910E161F2CA84DF7DC28F721 /* juiblex.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3CF48F947EC8C696897F46D5 /* juiblex.lua */; };
 		916CE038102C57E8000535FC /* credits.html in Resources */ = {isa = PBXBuildFile; fileRef = 916CE037102C57E8000535FC /* credits.html */; };
 		9194B22C1032CADB009BDE61 /* RoleSelectionController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9194B22B1032CADB009BDE61 /* RoleSelectionController.m */; };
 		9194B2AE1032E48A009BDE61 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9194B2AD1032E48A009BDE61 /* QuartzCore.framework */; };
+		920FCE37AC2BDA92F08EE045 /* Tou-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = E54D7808A341BC3E370D0626 /* Tou-strt.lua */; };
+		94784AA478541D8E826306C9 /* Rog-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1C83688436171CF242C746A0 /* Rog-goal.lua */; };
+		95877A4CE50A621CC1438CF9 /* report.c in Sources */ = {isa = PBXBuildFile; fileRef = 17F5B9402A48F9DBE81E1789 /* report.c */; };
+		96914EC08D1A9FEC618D44DF /* sanctum.lua in Resources */ = {isa = PBXBuildFile; fileRef = F5C932C52396334BA6532EBD /* sanctum.lua */; };
+		99597BF021109BC3D8F05FD1 /* valley.lua in Resources */ = {isa = PBXBuildFile; fileRef = A8F6552FB4FF1472C65AD4C3 /* valley.lua */; };
+		9A2ED497CC448AABEA99ED83 /* Wiz-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = FECAB3B43FFB66DB59EABD80 /* Wiz-fila.lua */; };
+		9B0C2DEB80CD176C77E036F0 /* Arc-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = B23E343F99EB5DE6FD0CE65C /* Arc-strt.lua */; };
+		9BCDA495FE484B4E8B200031 /* tower3.lua in Resources */ = {isa = PBXBuildFile; fileRef = 41B7EC67190428B5A8848134 /* tower3.lua */; };
+		9C40D7378BFFA04DF2A482F9 /* bigrm-7.lua in Resources */ = {isa = PBXBuildFile; fileRef = FEA0DF76182A3E7DA2933514 /* bigrm-7.lua */; };
+		9E0FA081C05863B891E912CC /* Kni-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = CEE03C34F5873733FDF0E796 /* Kni-strt.lua */; };
+		9E8E62A76BDA72C643FA6D8E /* Cav-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 43DA20DFB93BF60DAA9D3AF7 /* Cav-loca.lua */; };
+		9F9928080C96FE75E9B1208B /* Ran-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = A48B2FADE4DE37E1BA9C069C /* Ran-loca.lua */; };
+		A0E1E5FF3F67A9F81883C8EB /* Kni-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = DEBFCF43CBC039A20082E830 /* Kni-loca.lua */; };
+		A4341C6F30F2385A45D60C0F /* stairs.c in Sources */ = {isa = PBXBuildFile; fileRef = 275E9FC75F9C457A7D95F0E7 /* stairs.c */; };
+		A4E7452B22E0ED7EF42D1E6C /* asmodeus.lua in Resources */ = {isa = PBXBuildFile; fileRef = 74E9F70B1C566E6A2423E274 /* asmodeus.lua */; };
+		A69DE557CC048F4CAE2556F7 /* minetn-4.lua in Resources */ = {isa = PBXBuildFile; fileRef = CB893D41520A306C1AFA9CD9 /* minetn-4.lua */; };
+		A89982E06CDD4B40F9C166D7 /* minetn-5.lua in Resources */ = {isa = PBXBuildFile; fileRef = EEAC3EDF6291F6D6A413D833 /* minetn-5.lua */; };
+		A9B208337FC4703CA5347B62 /* medusa-3.lua in Resources */ = {isa = PBXBuildFile; fileRef = 9A5B5FB652DE9FE160AF7044 /* medusa-3.lua */; };
+		A9CD58CFAA8D36D0ACDE571B /* Ran-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = D7D90D625BBB4697EAA7329E /* Ran-fila.lua */; };
+		A9F8CA6EC005C2924A4DC58C /* Cav-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 2ACAA688B1EBF9859717E1C7 /* Cav-fila.lua */; };
+		AA5C00022F000001000000B2 /* iNetHackSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = AA5C00022F000001000000B3 /* iNetHackSceneDelegate.m */; };
+		AA88285BE6B4306EAE3CD70A /* insight.c in Sources */ = {isa = PBXBuildFile; fileRef = 32336F2447E0C2D200BC0FB4 /* insight.c */; };
+		AEF3F2E8E3F835C01AB02B0C /* Ran-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 4935FF66CE452929A8BAEA38 /* Ran-filb.lua */; };
+		B2810725BC10EBFCD3D3DD21 /* opthelp in Resources */ = {isa = PBXBuildFile; fileRef = F25005E7313F0154936AB2AF /* opthelp */; };
+		B2E0D0B2FE46FBB39514292B /* hh in Resources */ = {isa = PBXBuildFile; fileRef = 45DDA0020EB19C7E8821C994 /* hh */; };
+		B368EBE4D340EF089BDF4E25 /* Wiz-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 17C0E20E5D8CB3732078FAD2 /* Wiz-filb.lua */; };
+		B399D4CB69E8D3848D83C768 /* mdlib.c in Sources */ = {isa = PBXBuildFile; fileRef = 76267EBDF57D16466968C91A /* mdlib.c */; };
+		B3AAE76E93396675CB7C57F5 /* Val-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = CE27B8F2C662871ED7E3D777 /* Val-filb.lua */; };
+		B3B9B5C350BDE063757B9D53 /* medusa-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = BB2D0AC40111C83C63B612B8 /* medusa-1.lua */; };
+		B3C0029B58A6C64262BE0010 /* Ran-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1E2376DE78A384DF4750210D /* Ran-goal.lua */; };
+		B6F5922A056F62E1984EABED /* Sam-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = F4C74EB0DBACBF7041A98739 /* Sam-fila.lua */; };
+		B89941740D7968276DF80E01 /* Rog-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = F5FF5743CAF2902AC98A2BB0 /* Rog-loca.lua */; };
+		B9B3798EA586C53D0C32551A /* knox.lua in Resources */ = {isa = PBXBuildFile; fileRef = B811784935CEE8C18AEC75EE /* knox.lua */; };
+		BAE7FE5C4180982AA9899312 /* Cav-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 2A207282CFD8B4E04996C331 /* Cav-filb.lua */; };
+		BB8ABE307A691DA9D149B491 /* nhmd4.c in Sources */ = {isa = PBXBuildFile; fileRef = D91A77CA9F747BBEBB27B167 /* nhmd4.c */; };
+		BC703D15179D511825C34826 /* bigrm-9.lua in Resources */ = {isa = PBXBuildFile; fileRef = 5456395C816C56540B1C6A38 /* bigrm-9.lua */; };
+		BDFA20CA0462C06AA4F30AFC /* Sam-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = B42544AB9508E697F6F94593 /* Sam-loca.lua */; };
+		BEEEF47A26AB28183564D442 /* bigrm-3.lua in Resources */ = {isa = PBXBuildFile; fileRef = 041326D4D911E2B3B3C192A7 /* bigrm-3.lua */; };
+		BF7F911ED9F180AE64BD9EE0 /* minetn-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = AC73C6C107DE8467559F56CE /* minetn-1.lua */; };
+		C0CFFA8472F52694910B63EE /* tower1.lua in Resources */ = {isa = PBXBuildFile; fileRef = A86AAD1C2930E9E1FF292959 /* tower1.lua */; };
+		C4B1476F0E4D0A6C90862420 /* Bar-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3B102B95ED01CFC434B8F72B /* Bar-loca.lua */; };
+		C4CBC9265FA4DB103FD197D6 /* Mon-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = 1A398D275347EA7A3A2F15D0 /* Mon-loca.lua */; };
+		C5BA7E3B5BE60E33A172BF0E /* Arc-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = F1449BB0939BBAFFF9031842 /* Arc-goal.lua */; };
+		C840173A1853A7EE1E0738BE /* Bar-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = CAD1D20C2FA13FBEDBCC3E28 /* Bar-goal.lua */; };
+		C894F72FAF5155372E919339 /* soko4-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = A215F8F7C6DCD8045AFF5874 /* soko4-2.lua */; };
+		CA0F03C211AFEE111AE14DA3 /* tower2.lua in Resources */ = {isa = PBXBuildFile; fileRef = DE678E71B0DED206E9F2EBB3 /* tower2.lua */; };
+		CF4AE9883E39E17091CF071B /* wizhelp in Resources */ = {isa = PBXBuildFile; fileRef = EBA499647AB6CB1E22A6EF0D /* wizhelp */; };
+		D0B99B60EA37FB558A310A5A /* bigrm-11.lua in Resources */ = {isa = PBXBuildFile; fileRef = DE90BBB8EA410FED41F49DA6 /* bigrm-11.lua */; };
+		D57AF2A7257E449488354633 /* sfbase.c in Sources */ = {isa = PBXBuildFile; fileRef = 1087B6214309E63DCEDF1B2B /* sfbase.c */; };
+		D8C661C169687E9D30C79E70 /* soko3-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 69488405FD93856018922408 /* soko3-2.lua */; };
+		DBF42D9983E92FB9B25DE479 /* bigrm-8.lua in Resources */ = {isa = PBXBuildFile; fileRef = C012CEFFBB2533FCEA4CBFC5 /* bigrm-8.lua */; };
+		DE234B6937F0A9891BBAE6A1 /* minend-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 0382D94602DFF866F6934D35 /* minend-2.lua */; };
+		E0202BEC4D538AD1DAA3721B /* Arc-filb.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3EA235663538EA941E5F2774 /* Arc-filb.lua */; };
+		E0CE59D89BD1003DFAE1F015 /* Mon-strt.lua in Resources */ = {isa = PBXBuildFile; fileRef = 67C3069C76F82BBBE0DBA8AE /* Mon-strt.lua */; };
+		E10EA282166762B5156FD9A9 /* Tou-loca.lua in Resources */ = {isa = PBXBuildFile; fileRef = D8B79F1B1550207C26F19405 /* Tou-loca.lua */; };
+		E2A41C3FB57512B9CB361A8B /* minetn-3.lua in Resources */ = {isa = PBXBuildFile; fileRef = 24F338792175F4A86F46555F /* minetn-3.lua */; };
+		E7727B44E528B2594F2E2EAA /* calendar.c in Sources */ = {isa = PBXBuildFile; fileRef = EBBFFC30778EEA72D85B4EE3 /* calendar.c */; };
+		E7ACEAAA2D50D944F7AED2C2 /* minetn-7.lua in Resources */ = {isa = PBXBuildFile; fileRef = EF3612D06F0C84564A322655 /* minetn-7.lua */; };
+		E89C3DA035D10140C765D3C5 /* date.c in Sources */ = {isa = PBXBuildFile; fileRef = 14C38ED4BCA33E4A540D2F9F /* date.c */; };
+		EA7BB8D72AE6D1659E73CA07 /* Mon-fila.lua in Resources */ = {isa = PBXBuildFile; fileRef = 2090480FC6B0B288FD158543 /* Mon-fila.lua */; };
+		EB7FD6E59BF5AAC4198F9340 /* fakewiz2.lua in Resources */ = {isa = PBXBuildFile; fileRef = 658C5750133E97D15C72C6FF /* fakewiz2.lua */; };
+		EC2D238D54A26ED9CA0CE64D /* PlatformImpl.m in Sources */ = {isa = PBXBuildFile; fileRef = B35547FE7E675A67D2E8FCE0 /* PlatformImpl.m */; };
+		ED7E223E2A08E07E217B0DAE /* nhlib.lua in Resources */ = {isa = PBXBuildFile; fileRef = F34F132A11FC6C8416D16AC3 /* nhlib.lua */; };
+		EEC1116F2E365EB6157ABEF9 /* coloratt.c in Sources */ = {isa = PBXBuildFile; fileRef = 26E4491A89144CEE2A63DEEF /* coloratt.c */; };
+		F0BB0024D4CD86862ED2D312 /* soko2-2.lua in Resources */ = {isa = PBXBuildFile; fileRef = AF47A5B713A120C004577E93 /* soko2-2.lua */; };
+		F4A99920E858A35D85D98F83 /* minefill.lua in Resources */ = {isa = PBXBuildFile; fileRef = B639204A85C72DF2C331B0EA /* minefill.lua */; };
+		F84056950B0360E9AA2ACF84 /* Wiz-goal.lua in Resources */ = {isa = PBXBuildFile; fileRef = 3222381A86AF328BC5EBA8E1 /* Wiz-goal.lua */; };
+		F858CF76FF2AC238790D0709 /* options in Resources */ = {isa = PBXBuildFile; fileRef = 78D1536425BDB2A01DE7E4B5 /* options */; };
+		FA7D15F30945932D1477DE0E /* minend-1.lua in Resources */ = {isa = PBXBuildFile; fileRef = A4FA40A5A1AF37E588DE4DD7 /* minend-1.lua */; };
 		FB33C48B1A7F774A0020F638 /* dawnhack32.png in Resources */ = {isa = PBXBuildFile; fileRef = FB33C48A1A7F774A0020F638 /* dawnhack32.png */; };
 		FB64D9551A785ED80035BA74 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FB64D9541A785ED80035BA74 /* Icon.png */; };
 		FB65443F298457F7002F4737 /* posixregex.c in Sources */ = {isa = PBXBuildFile; fileRef = FB65443E298457F7002F4737 /* posixregex.c */; };
@@ -178,205 +353,79 @@
 		FB65445429884A03002F4737 /* nethackmodern.png in Resources */ = {isa = PBXBuildFile; fileRef = FB65445329884A03002F4737 /* nethackmodern.png */; };
 		FB65445629884A0E002F4737 /* pixelhack32x32.png in Resources */ = {isa = PBXBuildFile; fileRef = FB65445529884A0E002F4737 /* pixelhack32x32.png */; };
 		FB65445829884A98002F4737 /* chozo32b.png in Resources */ = {isa = PBXBuildFile; fileRef = FB65445729884A98002F4737 /* chozo32b.png */; };
-		FB6CDF7829944BF400BD5D0E /* lib in Resources */ = {isa = PBXBuildFile; fileRef = FB6CDF7729944BF400BD5D0E /* lib */; };
 		FB6CDF992996977600BD5D0E /* Px437_IBM_VGA_8x16.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB6CDF982996976300BD5D0E /* Px437_IBM_VGA_8x16.ttf */; };
 		FB6CDF9D29B9C31A00BD5D0E /* tiles32classic.png in Resources */ = {isa = PBXBuildFile; fileRef = FB6CDF9C29B9C31500BD5D0E /* tiles32classic.png */; };
 		FB76CA252D53BB5500DF971A /* dawnhack32-anim.png in Resources */ = {isa = PBXBuildFile; fileRef = FB76CA242D53BB5500DF971A /* dawnhack32-anim.png */; };
 		FB94F05A2D5A794F00A9E36A /* duskhack32.png in Resources */ = {isa = PBXBuildFile; fileRef = FB94F0592D5A794F00A9E36A /* duskhack32.png */; };
 		FBA6C9DA1B47442C006C88B5 /* nevanda32.png in Resources */ = {isa = PBXBuildFile; fileRef = FBA6C9D81B47442C006C88B5 /* nevanda32.png */; };
 		FBA6D35E1D52410A006B4238 /* TextInputView.xib in Resources */ = {isa = PBXBuildFile; fileRef = FBA6D35D1D52410A006B4238 /* TextInputView.xib */; };
-		FBAC441C298C379500CCFA26 /* mines.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436C298C378A00CCFA26 /* mines.des */; };
-		FBAC441D298C379500CCFA26 /* bigrm-10.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4375298C378A00CCFA26 /* bigrm-10.lev */; };
-		FBAC441E298C379500CCFA26 /* Arch.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4376298C378A00CCFA26 /* Arch.des */; };
-		FBAC441F298C379500CCFA26 /* endgame.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4379298C378B00CCFA26 /* endgame.des */; };
-		FBAC4420298C379500CCFA26 /* bigrm-7.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437D298C378B00CCFA26 /* bigrm-7.lev */; };
-		FBAC4421298C379500CCFA26 /* engrave in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4382298C378B00CCFA26 /* engrave */; };
-		FBAC4422298C379500CCFA26 /* Barb.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4385298C378B00CCFA26 /* Barb.des */; };
-		FBAC4423298C379500CCFA26 /* Knight.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4397298C378D00CCFA26 /* Knight.des */; };
-		FBAC4424298C379500CCFA26 /* Priest.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4398298C378D00CCFA26 /* Priest.des */; };
-		FBAC4425298C379500CCFA26 /* symbols in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4399298C378D00CCFA26 /* symbols */; };
-		FBAC4426298C379500CCFA26 /* Healer.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439E298C378D00CCFA26 /* Healer.des */; };
-		FBAC4427298C379500CCFA26 /* yendor.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A4298C378E00CCFA26 /* yendor.des */; };
-		FBAC4428298C379500CCFA26 /* bigrm-9.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B1298C378E00CCFA26 /* bigrm-9.lev */; };
-		FBAC4429298C379500CCFA26 /* Monk.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B3298C378E00CCFA26 /* Monk.des */; };
-		FBAC442A298C379500CCFA26 /* sokoban.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B4298C378F00CCFA26 /* sokoban.des */; };
-		FBAC442B298C379500CCFA26 /* Valkyrie.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B6298C378F00CCFA26 /* Valkyrie.des */; };
-		FBAC442C298C379500CCFA26 /* Ranger.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BC298C378F00CCFA26 /* Ranger.des */; };
-		FBAC442D298C379500CCFA26 /* bogusmon.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C2298C378F00CCFA26 /* bogusmon.txt */; };
-		FBAC442E298C379500CCFA26 /* bogusmon in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C3298C379000CCFA26 /* bogusmon */; };
-		FBAC442F298C379500CCFA26 /* Caveman.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C5298C379000CCFA26 /* Caveman.des */; };
-		FBAC4430298C379500CCFA26 /* keyhelp in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C8298C379000CCFA26 /* keyhelp */; };
-		FBAC4431298C379500CCFA26 /* Rogue.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D1298C379000CCFA26 /* Rogue.des */; };
-		FBAC4432298C379500CCFA26 /* tribute in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D8298C379100CCFA26 /* tribute */; };
-		FBAC4433298C379500CCFA26 /* tower.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DC298C379100CCFA26 /* tower.des */; };
-		FBAC4434298C379500CCFA26 /* epitaph in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E5298C379200CCFA26 /* epitaph */; };
-		FBAC4435298C379500CCFA26 /* bigrm-8.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43EB298C379200CCFA26 /* bigrm-8.lev */; };
-		FBAC4436298C379500CCFA26 /* engrave.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43EC298C379200CCFA26 /* engrave.txt */; };
-		FBAC4437298C379500CCFA26 /* nhdat in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43EE298C379200CCFA26 /* nhdat */; };
-		FBAC4438298C379500CCFA26 /* oracle.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43EF298C379200CCFA26 /* oracle.des */; };
-		FBAC4439298C379500CCFA26 /* medusa.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F2298C379200CCFA26 /* medusa.des */; };
-		FBAC443A298C379500CCFA26 /* bigrm-6.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F7298C379300CCFA26 /* bigrm-6.lev */; };
-		FBAC443B298C379500CCFA26 /* medusa-3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F8298C379300CCFA26 /* medusa-3.lev */; };
-		FBAC443C298C379500CCFA26 /* epitaph.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F9298C379300CCFA26 /* epitaph.txt */; };
-		FBAC443D298C379500CCFA26 /* Makefile in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FC298C379300CCFA26 /* Makefile */; };
-		FBAC443E298C379500CCFA26 /* castle.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FD298C379300CCFA26 /* castle.des */; };
-		FBAC443F298C379600CCFA26 /* knox.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4407298C379400CCFA26 /* knox.des */; };
-		FBAC4440298C379600CCFA26 /* Samurai.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4411298C379400CCFA26 /* Samurai.des */; };
-		FBAC4441298C379600CCFA26 /* Tourist.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4414298C379400CCFA26 /* Tourist.des */; };
-		FBAC4442298C379600CCFA26 /* medusa-4.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4415298C379500CCFA26 /* medusa-4.lev */; };
-		FBAC4444298C5F7700CCFA26 /* Val-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4418298C379500CCFA26 /* Val-filb.lev */; };
-		FBAC4445298C5FAC00CCFA26 /* air.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440F298C379400CCFA26 /* air.lev */; };
-		FBAC4446298C5FAC00CCFA26 /* Arc-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C6298C379000CCFA26 /* Arc-fila.lev */; };
-		FBAC4447298C5FAC00CCFA26 /* Arc-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437B298C378B00CCFA26 /* Arc-filb.lev */; };
-		FBAC4448298C5FAC00CCFA26 /* Arc-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F3298C379200CCFA26 /* Arc-goal.lev */; };
-		FBAC4449298C5FAC00CCFA26 /* Arc-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CF298C379000CCFA26 /* Arc-loca.lev */; };
-		FBAC444A298C5FAC00CCFA26 /* Arc-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E1298C379100CCFA26 /* Arc-strt.lev */; };
-		FBAC444B298C5FAC00CCFA26 /* asmodeus.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D9298C379100CCFA26 /* asmodeus.lev */; };
-		FBAC444C298C5FAC00CCFA26 /* astral.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BB298C378F00CCFA26 /* astral.lev */; };
-		FBAC444D298C5FAC00CCFA26 /* baalz.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4404298C379300CCFA26 /* baalz.lev */; };
-		FBAC444E298C5FAC00CCFA26 /* Bar-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F0298C379200CCFA26 /* Bar-fila.lev */; };
-		FBAC444F298C5FAC00CCFA26 /* Bar-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4387298C378C00CCFA26 /* Bar-filb.lev */; };
-		FBAC4450298C5FAC00CCFA26 /* Bar-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C7298C379000CCFA26 /* Bar-goal.lev */; };
-		FBAC4451298C5FAC00CCFA26 /* Bar-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B7298C378F00CCFA26 /* Bar-loca.lev */; };
-		FBAC4452298C5FAC00CCFA26 /* Bar-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DE298C379100CCFA26 /* Bar-strt.lev */; };
-		FBAC4453298C5FAC00CCFA26 /* bigrm-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4413298C379400CCFA26 /* bigrm-1.lev */; };
-		FBAC4454298C5FAC00CCFA26 /* bigrm-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4417298C379500CCFA26 /* bigrm-2.lev */; };
-		FBAC4455298C5FAC00CCFA26 /* bigrm-3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DB298C379100CCFA26 /* bigrm-3.lev */; };
-		FBAC4456298C5FAC00CCFA26 /* bigrm-4.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AC298C378E00CCFA26 /* bigrm-4.lev */; };
-		FBAC4457298C5FAC00CCFA26 /* bigrm-5.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4419298C379500CCFA26 /* bigrm-5.lev */; };
-		FBAC4458298C5FAC00CCFA26 /* bigroom.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F4298C379300CCFA26 /* bigroom.des */; };
-		FBAC4459298C5FAC00CCFA26 /* castle.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4390298C378C00CCFA26 /* castle.lev */; };
-		FBAC445A298C5FAC00CCFA26 /* Cav-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436E298C378A00CCFA26 /* Cav-fila.lev */; };
-		FBAC445B298C5FAC00CCFA26 /* Cav-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4406298C379400CCFA26 /* Cav-filb.lev */; };
-		FBAC445C298C5FAC00CCFA26 /* Cav-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439D298C378D00CCFA26 /* Cav-goal.lev */; };
-		FBAC445D298C5FAC00CCFA26 /* Cav-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4380298C378B00CCFA26 /* Cav-loca.lev */; };
-		FBAC445E298C5FAC00CCFA26 /* Cav-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440C298C379400CCFA26 /* Cav-strt.lev */; };
-		FBAC445F298C5FAC00CCFA26 /* cmdhelp in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437E298C378B00CCFA26 /* cmdhelp */; };
-		FBAC4460298C5FAC00CCFA26 /* data in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AA298C378E00CCFA26 /* data */; };
-		FBAC4461298C5FAC00CCFA26 /* data.base in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D3298C379100CCFA26 /* data.base */; };
-		FBAC4462298C5FAC00CCFA26 /* dungeon in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BF298C378F00CCFA26 /* dungeon */; };
-		FBAC4463298C5FAC00CCFA26 /* dungeon.def in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BE298C378F00CCFA26 /* dungeon.def */; };
-		FBAC4464298C5FAC00CCFA26 /* dungeon.pdf in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C1298C378F00CCFA26 /* dungeon.pdf */; };
-		FBAC4465298C5FAC00CCFA26 /* earth.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438A298C378C00CCFA26 /* earth.lev */; };
-		FBAC4466298C5FAC00CCFA26 /* fakewiz1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438E298C378C00CCFA26 /* fakewiz1.lev */; };
-		FBAC4467298C5FAC00CCFA26 /* fakewiz2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4378298C378A00CCFA26 /* fakewiz2.lev */; };
-		FBAC4468298C5FAC00CCFA26 /* fire.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A1298C378D00CCFA26 /* fire.lev */; };
-		FBAC4469298C5FAC00CCFA26 /* gehennom.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438C298C378C00CCFA26 /* gehennom.des */; };
-		FBAC446A298C5FAC00CCFA26 /* Hea-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437F298C378B00CCFA26 /* Hea-fila.lev */; };
-		FBAC446B298C5FAC00CCFA26 /* Hea-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4402298C379300CCFA26 /* Hea-filb.lev */; };
-		FBAC446C298C5FAC00CCFA26 /* Hea-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D5298C379100CCFA26 /* Hea-goal.lev */; };
-		FBAC446D298C5FAC00CCFA26 /* Hea-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B5298C378F00CCFA26 /* Hea-loca.lev */; };
-		FBAC446E298C5FAC00CCFA26 /* Hea-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC441B298C379500CCFA26 /* Hea-strt.lev */; };
-		FBAC446F298C5FAC00CCFA26 /* help in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C9298C379000CCFA26 /* help */; };
-		FBAC4470298C5FAC00CCFA26 /* hh in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4403298C379300CCFA26 /* hh */; };
-		FBAC4471298C5FAC00CCFA26 /* history in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A5298C378E00CCFA26 /* history */; };
-		FBAC4472298C5FAC00CCFA26 /* juiblex.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4416298C379500CCFA26 /* juiblex.lev */; };
-		FBAC4473298C5FAC00CCFA26 /* Kni-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CA298C379000CCFA26 /* Kni-fila.lev */; };
-		FBAC4474298C5FAC00CCFA26 /* Kni-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439B298C378D00CCFA26 /* Kni-filb.lev */; };
-		FBAC4475298C5FAC00CCFA26 /* Kni-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438B298C378C00CCFA26 /* Kni-goal.lev */; };
-		FBAC4476298C5FAC00CCFA26 /* Kni-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CE298C379000CCFA26 /* Kni-loca.lev */; };
-		FBAC4477298C5FAC00CCFA26 /* Kni-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438D298C378C00CCFA26 /* Kni-strt.lev */; };
-		FBAC4478298C5FAC00CCFA26 /* knox.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DA298C379100CCFA26 /* knox.lev */; };
-		FBAC4479298C5FAC00CCFA26 /* license in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AB298C378E00CCFA26 /* license */; };
-		FBAC447A298C5FAC00CCFA26 /* medusa-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436A298C378A00CCFA26 /* medusa-1.lev */; };
-		FBAC447B298C5FAC00CCFA26 /* medusa-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B9298C378F00CCFA26 /* medusa-2.lev */; };
-		FBAC447C298C5FAC00CCFA26 /* minefill.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436F298C378A00CCFA26 /* minefill.lev */; };
-		FBAC447D298C5FAC00CCFA26 /* minend-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FF298C379300CCFA26 /* minend-1.lev */; };
-		FBAC447E298C5FAC00CCFA26 /* minend-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4384298C378B00CCFA26 /* minend-2.lev */; };
-		FBAC447F298C5FAC00CCFA26 /* minend-3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D6298C379100CCFA26 /* minend-3.lev */; };
-		FBAC4480298C5FAC00CCFA26 /* minetn-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4401298C379300CCFA26 /* minetn-1.lev */; };
-		FBAC4481298C5FAC00CCFA26 /* minetn-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC438F298C378C00CCFA26 /* minetn-2.lev */; };
-		FBAC4482298C5FAC00CCFA26 /* minetn-3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B8298C378F00CCFA26 /* minetn-3.lev */; };
-		FBAC4483298C5FAC00CCFA26 /* minetn-4.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43EA298C379200CCFA26 /* minetn-4.lev */; };
-		FBAC4484298C5FAC00CCFA26 /* minetn-5.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4383298C378B00CCFA26 /* minetn-5.lev */; };
-		FBAC4485298C5FAC00CCFA26 /* minetn-6.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4386298C378B00CCFA26 /* minetn-6.lev */; };
-		FBAC4486298C5FAC00CCFA26 /* minetn-7.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E8298C379200CCFA26 /* minetn-7.lev */; };
-		FBAC4487298C5FAC00CCFA26 /* Mon-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E9298C379200CCFA26 /* Mon-fila.lev */; };
-		FBAC4488298C5FAC00CCFA26 /* Mon-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436D298C378A00CCFA26 /* Mon-filb.lev */; };
-		FBAC4489298C5FAC00CCFA26 /* Mon-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DD298C379100CCFA26 /* Mon-goal.lev */; };
-		FBAC448A298C5FAC00CCFA26 /* Mon-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CD298C379000CCFA26 /* Mon-loca.lev */; };
-		FBAC448B298C5FAC00CCFA26 /* Mon-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4393298C378C00CCFA26 /* Mon-strt.lev */; };
-		FBAC448C298C5FAC00CCFA26 /* news in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439F298C378D00CCFA26 /* news */; };
-		FBAC448D298C5FAC00CCFA26 /* opthelp in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440B298C379400CCFA26 /* opthelp */; };
-		FBAC448E298C5FAC00CCFA26 /* options in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D7298C379100CCFA26 /* options */; };
-		FBAC448F298C5FAC00CCFA26 /* oracle.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4370298C378A00CCFA26 /* oracle.lev */; };
-		FBAC4490298C5FAC00CCFA26 /* oracles in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BD298C378F00CCFA26 /* oracles */; };
-		FBAC4491298C5FAC00CCFA26 /* oracles.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AF298C378E00CCFA26 /* oracles.txt */; };
-		FBAC4492298C5FAC00CCFA26 /* orcus.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CB298C379000CCFA26 /* orcus.lev */; };
-		FBAC4493298C5FAC00CCFA26 /* Pri-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A6298C378E00CCFA26 /* Pri-fila.lev */; };
-		FBAC4494298C5FAC00CCFA26 /* Pri-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4371298C378A00CCFA26 /* Pri-filb.lev */; };
-		FBAC4495298C5FAC00CCFA26 /* Pri-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AE298C378E00CCFA26 /* Pri-goal.lev */; };
-		FBAC4496298C5FAC00CCFA26 /* Pri-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D0298C379000CCFA26 /* Pri-loca.lev */; };
-		FBAC4497298C5FAC00CCFA26 /* Pri-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A2298C378D00CCFA26 /* Pri-strt.lev */; };
-		FBAC4498298C5FAC00CCFA26 /* quest_levs in Resources */ = {isa = PBXBuildFile; fileRef = FBAC436B298C378A00CCFA26 /* quest_levs */; };
-		FBAC4499298C5FAC00CCFA26 /* quest.dat in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A7298C378E00CCFA26 /* quest.dat */; };
-		FBAC449A298C5FAC00CCFA26 /* quest.txt in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A3298C378D00CCFA26 /* quest.txt */; };
-		FBAC449B298C5FAC00CCFA26 /* Ran-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E2298C379100CCFA26 /* Ran-fila.lev */; };
-		FBAC449C298C5FAC00CCFA26 /* Ran-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4410298C379400CCFA26 /* Ran-filb.lev */; };
-		FBAC449D298C5FAC00CCFA26 /* Ran-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B2298C378E00CCFA26 /* Ran-goal.lev */; };
-		FBAC449E298C5FAC00CCFA26 /* Ran-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4374298C378A00CCFA26 /* Ran-loca.lev */; };
-		FBAC449F298C5FAC00CCFA26 /* Ran-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A9298C378E00CCFA26 /* Ran-strt.lev */; };
-		FBAC44A0298C5FAC00CCFA26 /* Rog-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440D298C379400CCFA26 /* Rog-fila.lev */; };
-		FBAC44A1298C5FAC00CCFA26 /* Rog-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4377298C378A00CCFA26 /* Rog-filb.lev */; };
-		FBAC44A2298C5FAC00CCFA26 /* Rog-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43DF298C379100CCFA26 /* Rog-goal.lev */; };
-		FBAC44A3298C5FAC00CCFA26 /* Rog-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A0298C378D00CCFA26 /* Rog-loca.lev */; };
-		FBAC44A4298C5FAC00CCFA26 /* Rog-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F6298C379300CCFA26 /* Rog-strt.lev */; };
-		FBAC44A5298C5FAC00CCFA26 /* rumors in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43ED298C379200CCFA26 /* rumors */; };
-		FBAC44A6298C5FAC00CCFA26 /* rumors.fal in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C0298C378F00CCFA26 /* rumors.fal */; };
-		FBAC44A7298C5FAC00CCFA26 /* rumors.tru in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FE298C379300CCFA26 /* rumors.tru */; };
-		FBAC44A8298C5FAC00CCFA26 /* Sam-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4372298C378A00CCFA26 /* Sam-fila.lev */; };
-		FBAC44A9298C5FAC00CCFA26 /* Sam-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E7298C379200CCFA26 /* Sam-filb.lev */; };
-		FBAC44AA298C5FAC00CCFA26 /* Sam-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4394298C378C00CCFA26 /* Sam-goal.lev */; };
-		FBAC44AB298C5FAC00CCFA26 /* Sam-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F1298C379200CCFA26 /* Sam-loca.lev */; };
-		FBAC44AC298C5FAC00CCFA26 /* Sam-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4405298C379400CCFA26 /* Sam-strt.lev */; };
-		FBAC44AD298C5FAC00CCFA26 /* sanctum.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E4298C379200CCFA26 /* sanctum.lev */; };
-		FBAC44AE298C5FAC00CCFA26 /* soko1-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E6298C379200CCFA26 /* soko1-1.lev */; };
-		FBAC44AF298C5FAC00CCFA26 /* soko1-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E3298C379200CCFA26 /* soko1-2.lev */; };
-		FBAC44B0298C5FAD00CCFA26 /* soko2-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43AD298C378E00CCFA26 /* soko2-1.lev */; };
-		FBAC44B1298C5FAD00CCFA26 /* soko2-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43B0298C378E00CCFA26 /* soko2-2.lev */; };
-		FBAC44B2298C5FAD00CCFA26 /* soko3-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FA298C379300CCFA26 /* soko3-1.lev */; };
-		FBAC44B3298C5FAD00CCFA26 /* soko3-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4388298C378C00CCFA26 /* soko3-2.lev */; };
-		FBAC44B4298C5FAD00CCFA26 /* soko4-1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439A298C378D00CCFA26 /* soko4-1.lev */; };
-		FBAC44B5298C5FAD00CCFA26 /* soko4-2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4412298C379400CCFA26 /* soko4-2.lev */; };
-		FBAC44B6298C5FAD00CCFA26 /* spec_levs in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4396298C378D00CCFA26 /* spec_levs */; };
-		FBAC44B7298C5FAD00CCFA26 /* Tou-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D2298C379100CCFA26 /* Tou-fila.lev */; };
-		FBAC44B8298C5FAD00CCFA26 /* Tou-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43BA298C378F00CCFA26 /* Tou-filb.lev */; };
-		FBAC44B9298C5FAD00CCFA26 /* Tou-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4395298C378D00CCFA26 /* Tou-goal.lev */; };
-		FBAC44BA298C5FAD00CCFA26 /* Tou-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437A298C378B00CCFA26 /* Tou-loca.lev */; };
-		FBAC44BB298C5FAD00CCFA26 /* Tou-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43FB298C379300CCFA26 /* Tou-strt.lev */; };
-		FBAC44BC298C5FAD00CCFA26 /* tower1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4373298C378A00CCFA26 /* tower1.lev */; };
-		FBAC44BD298C5FAD00CCFA26 /* tower2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43A8298C378E00CCFA26 /* tower2.lev */; };
-		FBAC44BE298C5FAD00CCFA26 /* tower3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4400298C379300CCFA26 /* tower3.lev */; };
-		FBAC44BF298C5FAD00CCFA26 /* Val-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC439C298C378D00CCFA26 /* Val-fila.lev */; };
-		FBAC44C0298C5FAD00CCFA26 /* Val-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4392298C378C00CCFA26 /* Val-goal.lev */; };
-		FBAC44C1298C5FAD00CCFA26 /* Val-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43C4298C379000CCFA26 /* Val-loca.lev */; };
-		FBAC44C2298C5FAD00CCFA26 /* Val-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43CC298C379000CCFA26 /* Val-strt.lev */; };
-		FBAC44C3298C5FAD00CCFA26 /* valley.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4408298C379400CCFA26 /* valley.lev */; };
-		FBAC44C4298C5FAD00CCFA26 /* water.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43E0298C379100CCFA26 /* water.lev */; };
-		FBAC44C5298C5FAD00CCFA26 /* Wiz-fila.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4389298C378C00CCFA26 /* Wiz-fila.lev */; };
-		FBAC44C6298C5FAD00CCFA26 /* Wiz-filb.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC437C298C378B00CCFA26 /* Wiz-filb.lev */; };
-		FBAC44C7298C5FAD00CCFA26 /* Wiz-goal.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4409298C379400CCFA26 /* Wiz-goal.lev */; };
-		FBAC44C8298C5FAD00CCFA26 /* Wiz-loca.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440E298C379400CCFA26 /* Wiz-loca.lev */; };
-		FBAC44C9298C5FAD00CCFA26 /* Wiz-strt.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC440A298C379400CCFA26 /* Wiz-strt.lev */; };
-		FBAC44CA298C5FAD00CCFA26 /* Wizard.des in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43F5298C379300CCFA26 /* Wizard.des */; };
-		FBAC44CB298C5FAD00CCFA26 /* wizard1.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4381298C378B00CCFA26 /* wizard1.lev */; };
-		FBAC44CC298C5FAD00CCFA26 /* wizard2.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC4391298C378C00CCFA26 /* wizard2.lev */; };
-		FBAC44CD298C5FAD00CCFA26 /* wizard3.lev in Resources */ = {isa = PBXBuildFile; fileRef = FBAC43D4298C379100CCFA26 /* wizard3.lev */; };
-		FBAC44CE298C5FAD00CCFA26 /* wizhelp in Resources */ = {isa = PBXBuildFile; fileRef = FBAC441A298C379500CCFA26 /* wizhelp */; };
 		FBB7FAA51A893650008F64AD /* Images-2.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBB7FAA41A89364F008F64AD /* Images-2.xcassets */; };
 		FBE5BC272D84F3F30092ACCF /* dawnhack32-anim1.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE5BC262D84F3F30092ACCF /* dawnhack32-anim1.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		00B809B9AB30C9139509C8F2 /* Pri-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-loca.lua"; path = "nethack/dat/Pri-loca.lua"; sourceTree = "<group>"; };
+		0382D94602DFF866F6934D35 /* minend-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minend-2.lua"; path = "nethack/dat/minend-2.lua"; sourceTree = "<group>"; };
+		03E4694A5129BE83C55A8BEA /* savefile.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = savefile.h; path = savefile.h; sourceTree = "<group>"; };
+		041326D4D911E2B3B3C192A7 /* bigrm-3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-3.lua"; path = "nethack/dat/bigrm-3.lua"; sourceTree = "<group>"; };
+		070F1BC9C127A4A338511184 /* selvar.c */ = {isa = PBXFileReference; includeInIndex = 1; name = selvar.c; path = nethack/src/selvar.c; sourceTree = "<group>"; };
+		078275CE4F8BF6943C37819C /* Hea-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Hea-goal.lua"; path = "nethack/dat/Hea-goal.lua"; sourceTree = "<group>"; };
+		0866FFB287AC19CA1CFDE1EE /* Mon-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-goal.lua"; path = "nethack/dat/Mon-goal.lua"; sourceTree = "<group>"; };
+		0A97EB5D42B8E2118FFEEB64 /* soko3-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko3-1.lua"; path = "nethack/dat/soko3-1.lua"; sourceTree = "<group>"; };
+		0B0CD923C2D6E434A6D1A1FE /* soko1-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko1-1.lua"; path = "nethack/dat/soko1-1.lua"; sourceTree = "<group>"; };
+		0D0FC1A533751BD54A3AA631 /* optlist.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = optlist.h; path = optlist.h; sourceTree = "<group>"; };
+		1087B6214309E63DCEDF1B2B /* sfbase.c */ = {isa = PBXFileReference; includeInIndex = 1; name = sfbase.c; path = nethack/src/sfbase.c; sourceTree = "<group>"; };
+		13E3EA43B69C073D43F2AC90 /* nhcore.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = nhcore.lua; path = nethack/dat/nhcore.lua; sourceTree = "<group>"; };
+		14C38ED4BCA33E4A540D2F9F /* date.c */ = {isa = PBXFileReference; includeInIndex = 1; name = date.c; path = nethack/src/date.c; sourceTree = "<group>"; };
+		17C0E20E5D8CB3732078FAD2 /* Wiz-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Wiz-filb.lua"; path = "nethack/dat/Wiz-filb.lua"; sourceTree = "<group>"; };
+		17F5B9402A48F9DBE81E1789 /* report.c */ = {isa = PBXFileReference; includeInIndex = 1; name = report.c; path = nethack/src/report.c; sourceTree = "<group>"; };
+		197827184A9198B51D3F8C74 /* bigrm-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-2.lua"; path = "nethack/dat/bigrm-2.lua"; sourceTree = "<group>"; };
+		1A398D275347EA7A3A2F15D0 /* Mon-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-loca.lua"; path = "nethack/dat/Mon-loca.lua"; sourceTree = "<group>"; };
+		1A3BBA7B952D5FC150B4898C /* Ran-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-strt.lua"; path = "nethack/dat/Ran-strt.lua"; sourceTree = "<group>"; };
+		1A878541A723C2843647D6C5 /* themerms.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = themerms.lua; path = nethack/dat/themerms.lua; sourceTree = "<group>"; };
+		1C83688436171CF242C746A0 /* Rog-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Rog-goal.lua"; path = "nethack/dat/Rog-goal.lua"; sourceTree = "<group>"; };
 		1D30AB110D05D00D00671497 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		1D3623240D0F684500981E51 /* iNethackAppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNethackAppDelegate.h; sourceTree = "<group>"; };
 		1D3623250D0F684500981E51 /* iNethackAppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNethackAppDelegate.m; sourceTree = "<group>"; };
 		1D6058910D05DD3D006BFB54 /* iNetHack2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iNetHack2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DF11807971D41B54A87D6C3 /* engrave */ = {isa = PBXFileReference; includeInIndex = 1; name = engrave; path = nethack/dat/engrave; sourceTree = "<group>"; };
 		1DF5F4DF0D08C38300B7A737 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		1E2376DE78A384DF4750210D /* Ran-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-goal.lua"; path = "nethack/dat/Ran-goal.lua"; sourceTree = "<group>"; };
+		1E408905FDB74DDCE7CFBE47 /* earth.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = earth.lua; path = nethack/dat/earth.lua; sourceTree = "<group>"; };
+		1FC855DC7E3B5865FC2F143E /* tileset.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = tileset.h; path = tileset.h; sourceTree = "<group>"; };
+		1FF6D2B6BB6EE8C27547ED1E /* Hea-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Hea-filb.lua"; path = "nethack/dat/Hea-filb.lua"; sourceTree = "<group>"; };
+		2090480FC6B0B288FD158543 /* Mon-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-fila.lua"; path = "nethack/dat/Mon-fila.lua"; sourceTree = "<group>"; };
+		20D8314F2B10941DE302B5AD /* sym.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = sym.h; path = sym.h; sourceTree = "<group>"; };
+		22E0B514AE996EDEDC6DEA06 /* Pri-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-goal.lua"; path = "nethack/dat/Pri-goal.lua"; sourceTree = "<group>"; };
+		24F338792175F4A86F46555F /* minetn-3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-3.lua"; path = "nethack/dat/minetn-3.lua"; sourceTree = "<group>"; };
+		26D6F1CB7AB646DE8F7D4FFF /* Sam-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Sam-strt.lua"; path = "nethack/dat/Sam-strt.lua"; sourceTree = "<group>"; };
+		26E4491A89144CEE2A63DEEF /* coloratt.c */ = {isa = PBXFileReference; includeInIndex = 1; name = coloratt.c; path = nethack/src/coloratt.c; sourceTree = "<group>"; };
+		275E9FC75F9C457A7D95F0E7 /* stairs.c */ = {isa = PBXFileReference; includeInIndex = 1; name = stairs.c; path = nethack/src/stairs.c; sourceTree = "<group>"; };
 		288765FC0DF74451002DB57D /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		28AD733E0D9D9553002E5188 /* MainWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
 		29B97316FDCFA39411CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		2A207282CFD8B4E04996C331 /* Cav-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Cav-filb.lua"; path = "nethack/dat/Cav-filb.lua"; sourceTree = "<group>"; };
+		2A253561DA1CD251DD898842 /* Wiz-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Wiz-strt.lua"; path = "nethack/dat/Wiz-strt.lua"; sourceTree = "<group>"; };
+		2ACAA688B1EBF9859717E1C7 /* Cav-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Cav-fila.lua"; path = "nethack/dat/Cav-fila.lua"; sourceTree = "<group>"; };
+		2E5650418D5FF7D7535C52C7 /* Sam-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Sam-filb.lua"; path = "nethack/dat/Sam-filb.lua"; sourceTree = "<group>"; };
+		2F3B2A537B47258585BEFFB0 /* sfstruct.c */ = {isa = PBXFileReference; includeInIndex = 1; name = sfstruct.c; path = nethack/src/sfstruct.c; sourceTree = "<group>"; };
+		30E29685EE6437568BA14F48 /* wizard2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = wizard2.lua; path = nethack/dat/wizard2.lua; sourceTree = "<group>"; };
+		317C19B74D8059614A03E386 /* quest.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = quest.lua; path = nethack/dat/quest.lua; sourceTree = "<group>"; };
+		3222381A86AF328BC5EBA8E1 /* Wiz-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Wiz-goal.lua"; path = "nethack/dat/Wiz-goal.lua"; sourceTree = "<group>"; };
+		32336F2447E0C2D200BC0FB4 /* insight.c */ = {isa = PBXFileReference; includeInIndex = 1; name = insight.c; path = nethack/src/insight.c; sourceTree = "<group>"; };
 		32CA4F630368D1EE00C91783 /* iNethack_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNethack_Prefix.pch; sourceTree = "<group>"; };
+		34B2E5A14633EFC804090EF5 /* Rog-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Rog-filb.lua"; path = "nethack/dat/Rog-filb.lua"; sourceTree = "<group>"; };
+		35E196A9A12576EBF36E6430 /* Rog-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Rog-fila.lua"; path = "nethack/dat/Rog-fila.lua"; sourceTree = "<group>"; };
+		393AF6B429AA50BF695DA3C0 /* nhlua.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = nhlua.h; path = nhlua.h; sourceTree = "<group>"; };
+		3A44860C2C42EBB91B3C6656 /* selvar.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = selvar.h; path = selvar.h; sourceTree = "<group>"; };
+		3AB1CB681B84F007D7594651 /* hacklib.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = hacklib.h; path = hacklib.h; sourceTree = "<group>"; };
+		3B102B95ED01CFC434B8F72B /* Bar-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Bar-loca.lua"; path = "nethack/dat/Bar-loca.lua"; sourceTree = "<group>"; };
+		3CF48F947EC8C696897F46D5 /* juiblex.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = juiblex.lua; path = nethack/dat/juiblex.lua; sourceTree = "<group>"; };
+		3D7CE53AE892F9E98B2BE2D7 /* stairs.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = stairs.h; path = stairs.h; sourceTree = "<group>"; };
+		3E4FE35BFE1238DFCC82C0CA /* fakewiz1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = fakewiz1.lua; path = nethack/dat/fakewiz1.lua; sourceTree = "<group>"; };
+		3EA235663538EA941E5F2774 /* Arc-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Arc-filb.lua"; path = "nethack/dat/Arc-filb.lua"; sourceTree = "<group>"; };
+		3FEFFC2CD47431A9480C069B /* Bar-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Bar-strt.lua"; path = "nethack/dat/Bar-strt.lua"; sourceTree = "<group>"; };
+		41B7EC67190428B5A8848134 /* tower3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = tower3.lua; path = nethack/dat/tower3.lua; sourceTree = "<group>"; };
 		431FD067100B598200DC7260 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		431FE2E9102ADC7200B15149 /* TouchInfoStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TouchInfoStore.h; sourceTree = "<group>"; };
 		431FE2EA102ADC7200B15149 /* TouchInfoStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TouchInfoStore.m; sourceTree = "<group>"; };
@@ -404,6 +453,7 @@
 		43A7B06810302D880083CE1B /* DMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DMath.h; sourceTree = "<group>"; };
 		43A7B06910302D880083CE1B /* DMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DMath.m; sourceTree = "<group>"; };
 		43A7B1C9103046EA0083CE1B /* petmark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = petmark.png; path = ../petmark.png; sourceTree = "<group>"; };
+		43A9FECD0F23C8134955D927 /* bigrm-4.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-4.lua"; path = "nethack/dat/bigrm-4.lua"; sourceTree = "<group>"; };
 		43ACB5D10FFF4A47005DB589 /* DirectionInputView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DirectionInputView.h; sourceTree = "<group>"; };
 		43ACB5D20FFF4A47005DB589 /* DirectionInputView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DirectionInputView.m; sourceTree = "<group>"; };
 		43ACB5D40FFF4A53005DB589 /* DirectionInputViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DirectionInputViewController.h; sourceTree = "<group>"; };
@@ -459,7 +509,6 @@
 		43C0DD260FE79DFE00B63ED3 /* lock.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = lock.c; path = nethack/src/lock.c; sourceTree = "<group>"; };
 		43C0DD270FE79DFE00B63ED3 /* mail.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = mail.c; path = nethack/src/mail.c; sourceTree = "<group>"; };
 		43C0DD280FE79DFE00B63ED3 /* makemon.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = makemon.c; path = nethack/src/makemon.c; sourceTree = "<group>"; };
-		43C0DD290FE79DFE00B63ED3 /* mapglyph.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = mapglyph.c; path = nethack/src/mapglyph.c; sourceTree = "<group>"; };
 		43C0DD2A0FE79DFE00B63ED3 /* mcastu.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = mcastu.c; path = nethack/src/mcastu.c; sourceTree = "<group>"; };
 		43C0DD2B0FE79DFE00B63ED3 /* mhitm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = mhitm.c; path = nethack/src/mhitm.c; sourceTree = "<group>"; };
 		43C0DD2C0FE79DFE00B63ED3 /* mhitu.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = mhitu.c; path = nethack/src/mhitu.c; sourceTree = "<group>"; };
@@ -531,14 +580,11 @@
 		43C0DDDD0FE79E3C00B63ED3 /* artifact.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = artifact.h; sourceTree = "<group>"; };
 		43C0DDDE0FE79E3C00B63ED3 /* artilist.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = artilist.h; sourceTree = "<group>"; };
 		43C0DDDF0FE79E3C00B63ED3 /* attrib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = attrib.h; sourceTree = "<group>"; };
-		43C0DDE00FE79E3C00B63ED3 /* beconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = beconf.h; sourceTree = "<group>"; };
-		43C0DDE10FE79E3C00B63ED3 /* bitmfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = bitmfile.h; sourceTree = "<group>"; };
 		43C0DDE20FE79E3C00B63ED3 /* color.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = color.h; sourceTree = "<group>"; };
 		43C0DDE30FE79E3C00B63ED3 /* config.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = config.h; sourceTree = "<group>"; };
 		43C0DDE40FE79E3C00B63ED3 /* config1.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = config1.h; sourceTree = "<group>"; };
 		43C0DDE50FE79E3C00B63ED3 /* coord.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = coord.h; sourceTree = "<group>"; };
 		43C0DDE60FE79E3C00B63ED3 /* decl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = decl.h; sourceTree = "<group>"; };
-		43C0DDE70FE79E3C00B63ED3 /* def_os2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = def_os2.h; sourceTree = "<group>"; };
 		43C0DDE80FE79E3C00B63ED3 /* dgn_file.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = dgn_file.h; sourceTree = "<group>"; };
 		43C0DDE90FE79E3C00B63ED3 /* display.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = display.h; sourceTree = "<group>"; };
 		43C0DDEA0FE79E3C00B63ED3 /* dlb.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = dlb.h; sourceTree = "<group>"; };
@@ -547,18 +593,8 @@
 		43C0DDF10FE79E3C00B63ED3 /* extern.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = extern.h; sourceTree = "<group>"; };
 		43C0DDF20FE79E3C00B63ED3 /* flag.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = flag.h; sourceTree = "<group>"; };
 		43C0DDF30FE79E3C00B63ED3 /* func_tab.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = func_tab.h; sourceTree = "<group>"; };
-		43C0DDF40FE79E3C00B63ED3 /* gem_rsc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gem_rsc.h; sourceTree = "<group>"; };
 		43C0DDF50FE79E3C00B63ED3 /* global.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = global.h; sourceTree = "<group>"; };
 		43C0DDF60FE79E3C00B63ED3 /* hack.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hack.h; sourceTree = "<group>"; };
-		43C0DDF70FE79E3C00B63ED3 /* lev.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = lev.h; sourceTree = "<group>"; };
-		43C0DDF80FE79E3C00B63ED3 /* load_img.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = load_img.h; sourceTree = "<group>"; };
-		43C0DDF90FE79E3C00B63ED3 /* mac-carbon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "mac-carbon.h"; sourceTree = "<group>"; };
-		43C0DDFA0FE79E3C00B63ED3 /* mac-qt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "mac-qt.h"; sourceTree = "<group>"; };
-		43C0DDFB0FE79E3C00B63ED3 /* mac-term.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "mac-term.h"; sourceTree = "<group>"; };
-		43C0DDFC0FE79E3C00B63ED3 /* macconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = macconf.h; sourceTree = "<group>"; };
-		43C0DDFD0FE79E3C00B63ED3 /* macpopup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = macpopup.h; sourceTree = "<group>"; };
-		43C0DDFE0FE79E3C00B63ED3 /* mactty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mactty.h; sourceTree = "<group>"; };
-		43C0DDFF0FE79E3C00B63ED3 /* macwin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = macwin.h; sourceTree = "<group>"; };
 		43C0DE000FE79E3C00B63ED3 /* mail.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mail.h; sourceTree = "<group>"; };
 		43C0DE010FE79E3C00B63ED3 /* mfndpos.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mfndpos.h; sourceTree = "<group>"; };
 		43C0DE020FE79E3C00B63ED3 /* micro.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = micro.h; sourceTree = "<group>"; };
@@ -567,22 +603,12 @@
 		43C0DE050FE79E3C00B63ED3 /* mondata.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mondata.h; sourceTree = "<group>"; };
 		43C0DE060FE79E3C00B63ED3 /* monflag.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = monflag.h; sourceTree = "<group>"; };
 		43C0DE070FE79E3C00B63ED3 /* monst.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = monst.h; sourceTree = "<group>"; };
-		43C0DE080FE79E3C00B63ED3 /* monsym.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = monsym.h; sourceTree = "<group>"; };
-		43C0DE090FE79E3C00B63ED3 /* mttypriv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mttypriv.h; sourceTree = "<group>"; };
-		43C0DE0B0FE79E3C00B63ED3 /* ntconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ntconf.h; sourceTree = "<group>"; };
 		43C0DE0C0FE79E3C00B63ED3 /* obj.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = obj.h; sourceTree = "<group>"; };
 		43C0DE0D0FE79E3C00B63ED3 /* objclass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = objclass.h; sourceTree = "<group>"; };
-		43C0DE0E0FE79E3C00B63ED3 /* os2conf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = os2conf.h; sourceTree = "<group>"; };
 		43C0DE0F0FE79E3C00B63ED3 /* patchlevel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = patchlevel.h; sourceTree = "<group>"; };
 		43C0DE100FE79E3C00B63ED3 /* pcconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pcconf.h; sourceTree = "<group>"; };
 		43C0DE110FE79E3C00B63ED3 /* permonst.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = permonst.h; sourceTree = "<group>"; };
 		43C0DE120FE79E3C00B63ED3 /* prop.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = prop.h; sourceTree = "<group>"; };
-		43C0DE130FE79E3C00B63ED3 /* qt_clust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qt_clust.h; sourceTree = "<group>"; };
-		43C0DE140FE79E3C00B63ED3 /* qt_kde0.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qt_kde0.h; sourceTree = "<group>"; };
-		43C0DE150FE79E3C00B63ED3 /* qt_win.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qt_win.h; sourceTree = "<group>"; };
-		43C0DE160FE79E3C00B63ED3 /* qt_xpms.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qt_xpms.h; sourceTree = "<group>"; };
-		43C0DE170FE79E3C00B63ED3 /* qtext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qtext.h; sourceTree = "<group>"; };
-		43C0DE180FE79E3C00B63ED3 /* qttableview.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qttableview.h; sourceTree = "<group>"; };
 		43C0DE190FE79E3C00B63ED3 /* quest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = quest.h; sourceTree = "<group>"; };
 		43C0DE1A0FE79E3C00B63ED3 /* rect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rect.h; sourceTree = "<group>"; };
 		43C0DE1B0FE79E3C00B63ED3 /* region.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = region.h; sourceTree = "<group>"; };
@@ -590,21 +616,15 @@
 		43C0DE1D0FE79E3C00B63ED3 /* skills.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = skills.h; sourceTree = "<group>"; };
 		43C0DE1E0FE79E3C00B63ED3 /* sp_lev.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sp_lev.h; sourceTree = "<group>"; };
 		43C0DE1F0FE79E3C00B63ED3 /* spell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = spell.h; sourceTree = "<group>"; };
-		43C0DE200FE79E3C00B63ED3 /* system.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = system.h; sourceTree = "<group>"; };
 		43C0DE210FE79E3C00B63ED3 /* tcap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tcap.h; sourceTree = "<group>"; };
 		43C0DE220FE79E3C00B63ED3 /* tile2x11.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tile2x11.h; sourceTree = "<group>"; };
 		43C0DE230FE79E3C00B63ED3 /* timeout.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = timeout.h; sourceTree = "<group>"; };
-		43C0DE240FE79E3C00B63ED3 /* tosconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tosconf.h; sourceTree = "<group>"; };
 		43C0DE250FE79E3C00B63ED3 /* tradstdc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tradstdc.h; sourceTree = "<group>"; };
-		43C0DE260FE79E3C00B63ED3 /* trampoli.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = trampoli.h; sourceTree = "<group>"; };
 		43C0DE270FE79E3C00B63ED3 /* trap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = trap.h; sourceTree = "<group>"; };
 		43C0DE280FE79E3C00B63ED3 /* unixconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = unixconf.h; sourceTree = "<group>"; };
 		43C0DE2A0FE79E3C00B63ED3 /* vision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vision.h; sourceTree = "<group>"; };
 		43C0DE2B0FE79E3C00B63ED3 /* vmsconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vmsconf.h; sourceTree = "<group>"; };
-		43C0DE2C0FE79E3C00B63ED3 /* wceconf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = wceconf.h; sourceTree = "<group>"; };
 		43C0DE2D0FE79E3C00B63ED3 /* winami.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = winami.h; sourceTree = "<group>"; };
-		43C0DE2E0FE79E3C00B63ED3 /* wingem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = wingem.h; sourceTree = "<group>"; };
-		43C0DE2F0FE79E3C00B63ED3 /* winGnome.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = winGnome.h; sourceTree = "<group>"; };
 		43C0DE300FE79E3C00B63ED3 /* winprocs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = winprocs.h; sourceTree = "<group>"; };
 		43C0DE310FE79E3C00B63ED3 /* wintty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = wintty.h; sourceTree = "<group>"; };
 		43C0DE320FE79E3C00B63ED3 /* wintype.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = wintype.h; sourceTree = "<group>"; };
@@ -631,6 +651,7 @@
 		43D113CE1007491700082C8D /* TextDisplayViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextDisplayViewController.m; sourceTree = "<group>"; };
 		43D1149210075A0A00082C8D /* TilePosition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TilePosition.h; sourceTree = "<group>"; };
 		43D1149310075A0A00082C8D /* TilePosition.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TilePosition.m; sourceTree = "<group>"; };
+		43DA20DFB93BF60DAA9D3AF7 /* Cav-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Cav-loca.lua"; path = "nethack/dat/Cav-loca.lua"; sourceTree = "<group>"; };
 		43DC33671070CD1C00FBCE71 /* MainMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainMenuViewController.h; sourceTree = "<group>"; };
 		43DC33681070CD1C00FBCE71 /* MainMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainMenuViewController.m; sourceTree = "<group>"; };
 		43DC33691070CD1C00FBCE71 /* MainMenuView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = MainMenuView.xib; path = Classes/MainMenuView.xib; sourceTree = "<group>"; };
@@ -647,13 +668,153 @@
 		43F3397810BD4C6F0054E1A9 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		43F33A1410BD59390054E1A9 /* FileLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FileLogger.h; sourceTree = "<group>"; };
 		43F33A1510BD59390054E1A9 /* FileLogger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FileLogger.m; sourceTree = "<group>"; };
-		AA5C00012F000001000000B1 /* iNetHackSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNetHackSceneDelegate.h; sourceTree = "<group>"; };
-		AA5C00022F000001000000B3 /* iNetHackSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNetHackSceneDelegate.m; sourceTree = "<group>"; };
+		443FC549D77AFB9FAD4671AA /* bigrm-10.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-10.lua"; path = "nethack/dat/bigrm-10.lua"; sourceTree = "<group>"; };
+		44A145268A1E9C32BADE4380 /* license */ = {isa = PBXFileReference; includeInIndex = 1; name = license; path = nethack/dat/license; sourceTree = "<group>"; };
+		45DDA0020EB19C7E8821C994 /* hh */ = {isa = PBXFileReference; includeInIndex = 1; name = hh; path = nethack/dat/hh; sourceTree = "<group>"; };
+		47DE579F3D0E6FA13419E4A1 /* keyhelp */ = {isa = PBXFileReference; includeInIndex = 1; name = keyhelp; path = nethack/dat/keyhelp; sourceTree = "<group>"; };
+		4935FF66CE452929A8BAEA38 /* Ran-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-filb.lua"; path = "nethack/dat/Ran-filb.lua"; sourceTree = "<group>"; };
+		4A225128E42931143481DA09 /* liblua-5.4.8.a */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = archive.ar; name = "liblua-5.4.8.a"; path = "nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)/liblua-5.4.8.a"; sourceTree = "<group>"; };
+		4BAE6533ECD4029244E6667F /* strutil.c */ = {isa = PBXFileReference; includeInIndex = 1; name = strutil.c; path = nethack/src/strutil.c; sourceTree = "<group>"; };
+		4BB0D71747B2E42DA8AD2A14 /* bigrm-6.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-6.lua"; path = "nethack/dat/bigrm-6.lua"; sourceTree = "<group>"; };
+		4C1E8FB6027C39D914728445 /* orcus.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = orcus.lua; path = nethack/dat/orcus.lua; sourceTree = "<group>"; };
+		4D75313F8C92836698BF05C0 /* nhlua.c */ = {isa = PBXFileReference; includeInIndex = 1; name = nhlua.c; path = nethack/src/nhlua.c; sourceTree = "<group>"; };
+		4E88EA0E34FBE5203CC00C73 /* objects.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = objects.h; path = objects.h; sourceTree = "<group>"; };
+		529203BD5B4C175228BBCBA5 /* mcastu.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = mcastu.h; path = mcastu.h; sourceTree = "<group>"; };
+		54012B730CC655FB886C78A9 /* Hea-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Hea-loca.lua"; path = "nethack/dat/Hea-loca.lua"; sourceTree = "<group>"; };
+		5456395C816C56540B1C6A38 /* bigrm-9.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-9.lua"; path = "nethack/dat/bigrm-9.lua"; sourceTree = "<group>"; };
+		559CF84DB35572AA3BAD59A0 /* data */ = {isa = PBXFileReference; includeInIndex = 1; name = data; path = nethack/dat/data; sourceTree = "<group>"; };
+		572DE7825427A31911D940DC /* Pri-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-fila.lua"; path = "nethack/dat/Pri-fila.lua"; sourceTree = "<group>"; };
+		6007258B75A8DB36A523B019 /* Pri-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-filb.lua"; path = "nethack/dat/Pri-filb.lua"; sourceTree = "<group>"; };
+		6034B76CE78A9D327C8EC1A3 /* Hea-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Hea-fila.lua"; path = "nethack/dat/Hea-fila.lua"; sourceTree = "<group>"; };
+		60DF1A1604A5301DC3FF431C /* epitaph */ = {isa = PBXFileReference; includeInIndex = 1; name = epitaph; path = nethack/dat/epitaph; sourceTree = "<group>"; };
+		61C840930BFC34A6803D1025 /* sfprocs.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = sfprocs.h; path = sfprocs.h; sourceTree = "<group>"; };
+		63261C509341EFA3003DEA9E /* sfmacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = sfmacros.h; path = sfmacros.h; sourceTree = "<group>"; };
+		647C8FE0DBA5A0CAE5F4EB02 /* symbols.c */ = {isa = PBXFileReference; includeInIndex = 1; name = symbols.c; path = nethack/src/symbols.c; sourceTree = "<group>"; };
+		654A22FA42E8F3C7FC5D64FE /* fire.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = fire.lua; path = nethack/dat/fire.lua; sourceTree = "<group>"; };
+		658C5750133E97D15C72C6FF /* fakewiz2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = fakewiz2.lua; path = nethack/dat/fakewiz2.lua; sourceTree = "<group>"; };
+		65DC8BB764F8F60398D2C72D /* astral.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = astral.lua; path = nethack/dat/astral.lua; sourceTree = "<group>"; };
+		66402FB3374802F82FD5F8AE /* bigrm-12.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-12.lua"; path = "nethack/dat/bigrm-12.lua"; sourceTree = "<group>"; };
+		665C8DB88367A5BB9B752C3A /* Pri-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Pri-strt.lua"; path = "nethack/dat/Pri-strt.lua"; sourceTree = "<group>"; };
+		672A06EC668D548610CB727B /* nevanda5.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = nevanda5.png; sourceTree = "<group>"; };
+		67C3069C76F82BBBE0DBA8AE /* Mon-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-strt.lua"; path = "nethack/dat/Mon-strt.lua"; sourceTree = "<group>"; };
+		69488405FD93856018922408 /* soko3-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko3-2.lua"; path = "nethack/dat/soko3-2.lua"; sourceTree = "<group>"; };
+		696BAF03637223ED84C7A552 /* iactions.c */ = {isa = PBXFileReference; includeInIndex = 1; name = iactions.c; path = nethack/src/iactions.c; sourceTree = "<group>"; };
+		6C13F7910C57985CB48C3FDD /* air.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = air.lua; path = nethack/dat/air.lua; sourceTree = "<group>"; };
+		6C6864BF08BBD7B20E72D591 /* medusa-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "medusa-2.lua"; path = "nethack/dat/medusa-2.lua"; sourceTree = "<group>"; };
+		71B32B7EB6C8373B3290AE0A /* wizard1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = wizard1.lua; path = nethack/dat/wizard1.lua; sourceTree = "<group>"; };
+		742D22CB1A285AB5246E3D16 /* tribute */ = {isa = PBXFileReference; includeInIndex = 1; name = tribute; path = nethack/dat/tribute; sourceTree = "<group>"; };
+		74E9F70B1C566E6A2423E274 /* asmodeus.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = asmodeus.lua; path = nethack/dat/asmodeus.lua; sourceTree = "<group>"; };
+		76267EBDF57D16466968C91A /* mdlib.c */ = {isa = PBXFileReference; includeInIndex = 1; name = mdlib.c; path = nethack/src/mdlib.c; sourceTree = "<group>"; };
+		78D1536425BDB2A01DE7E4B5 /* options */ = {isa = PBXFileReference; includeInIndex = 1; name = options; path = nethack/dat/options; sourceTree = "<group>"; };
+		78DFE74A3B54602EE23AB740 /* castle.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = castle.lua; path = nethack/dat/castle.lua; sourceTree = "<group>"; };
+		7947F4E28D1A3FB1DF677C1D /* bigrm-13.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-13.lua"; path = "nethack/dat/bigrm-13.lua"; sourceTree = "<group>"; };
+		7A8259A5C414A37C2B317B10 /* monsters.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = monsters.h; path = monsters.h; sourceTree = "<group>"; };
+		7AEE28EDA921FE3035280AE2 /* nhlobj.c */ = {isa = PBXFileReference; includeInIndex = 1; name = nhlobj.c; path = nethack/src/nhlobj.c; sourceTree = "<group>"; };
+		7D569E8C4D266EA22EC077C0 /* medusa-4.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "medusa-4.lua"; path = "nethack/dat/medusa-4.lua"; sourceTree = "<group>"; };
+		7D769F194D71F631B6858C05 /* baalz.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = baalz.lua; path = nethack/dat/baalz.lua; sourceTree = "<group>"; };
+		80F645575A857C6F6CF15559 /* tut-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "tut-1.lua"; path = "nethack/dat/tut-1.lua"; sourceTree = "<group>"; };
+		832533F60DB61F90B11B8AAF /* wizcmds.c */ = {isa = PBXFileReference; includeInIndex = 1; name = wizcmds.c; path = nethack/src/wizcmds.c; sourceTree = "<group>"; };
+		86DEA51EF2E96AA826DE202E /* Val-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Val-fila.lua"; path = "nethack/dat/Val-fila.lua"; sourceTree = "<group>"; };
+		8939973CD36C136A9CF3119F /* dungeon.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = dungeon.lua; path = nethack/dat/dungeon.lua; sourceTree = "<group>"; };
+		8BA75F4F5EFC319A2568327F /* Val-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Val-goal.lua"; path = "nethack/dat/Val-goal.lua"; sourceTree = "<group>"; };
+		8C0693822F35FB26AB9DD523 /* Kni-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kni-goal.lua"; path = "nethack/dat/Kni-goal.lua"; sourceTree = "<group>"; };
+		8C6622B36EAAE73DB5CEE336 /* Tou-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Tou-filb.lua"; path = "nethack/dat/Tou-filb.lua"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8E7077685EDA278C8C3AA805 /* cmdhelp */ = {isa = PBXFileReference; includeInIndex = 1; name = cmdhelp; path = nethack/dat/cmdhelp; sourceTree = "<group>"; };
 		916CE037102C57E8000535FC /* credits.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = credits.html; sourceTree = "<group>"; };
 		9194B22A1032CADB009BDE61 /* RoleSelectionController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoleSelectionController.h; sourceTree = "<group>"; };
 		9194B22B1032CADB009BDE61 /* RoleSelectionController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoleSelectionController.m; sourceTree = "<group>"; };
 		9194B2AD1032E48A009BDE61 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		91C5027DA1959897089A8ADC /* help */ = {isa = PBXFileReference; includeInIndex = 1; name = help; path = nethack/dat/help; sourceTree = "<group>"; };
+		947CAB87EF0652ED0BB64C00 /* nhmd4.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = nhmd4.h; path = nhmd4.h; sourceTree = "<group>"; };
+		94BBAAB8BCF45F13FBE933BE /* soko4-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko4-1.lua"; path = "nethack/dat/soko4-1.lua"; sourceTree = "<group>"; };
+		97D2976FDE71BA32EAA7FC46 /* Rog-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Rog-strt.lua"; path = "nethack/dat/Rog-strt.lua"; sourceTree = "<group>"; };
+		9824DC21A5A5114A2F54B6D4 /* hellfill.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = hellfill.lua; path = nethack/dat/hellfill.lua; sourceTree = "<group>"; };
+		989A2DC933D14B7EA37D7868 /* minend-3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minend-3.lua"; path = "nethack/dat/minend-3.lua"; sourceTree = "<group>"; };
+		9A5B5FB652DE9FE160AF7044 /* medusa-3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "medusa-3.lua"; path = "nethack/dat/medusa-3.lua"; sourceTree = "<group>"; };
+		9A6701872553C9A7B597E857 /* minetn-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-2.lua"; path = "nethack/dat/minetn-2.lua"; sourceTree = "<group>"; };
+		9B8B133A4199C424EE3D2307 /* Val-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Val-strt.lua"; path = "nethack/dat/Val-strt.lua"; sourceTree = "<group>"; };
+		9BF17345758C8ED81B2D00A0 /* Val-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Val-loca.lua"; path = "nethack/dat/Val-loca.lua"; sourceTree = "<group>"; };
+		9CDDBC40F6CB6ACBA6135BB1 /* cstd.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = cstd.h; path = cstd.h; sourceTree = "<group>"; };
+		A01A6566A259AAB49980049E /* Bar-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Bar-filb.lua"; path = "nethack/dat/Bar-filb.lua"; sourceTree = "<group>"; };
+		A082F96B3056649EFAB3C830 /* warnings.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = warnings.h; path = warnings.h; sourceTree = "<group>"; };
+		A215F8F7C6DCD8045AFF5874 /* soko4-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko4-2.lua"; path = "nethack/dat/soko4-2.lua"; sourceTree = "<group>"; };
+		A29E085EC2137C94A5C1AB98 /* Arc-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Arc-loca.lua"; path = "nethack/dat/Arc-loca.lua"; sourceTree = "<group>"; };
+		A34177E4B525C967DF30975A /* bigrm-5.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-5.lua"; path = "nethack/dat/bigrm-5.lua"; sourceTree = "<group>"; };
+		A48B2FADE4DE37E1BA9C069C /* Ran-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-loca.lua"; path = "nethack/dat/Ran-loca.lua"; sourceTree = "<group>"; };
+		A4FA40A5A1AF37E588DE4DD7 /* minend-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minend-1.lua"; path = "nethack/dat/minend-1.lua"; sourceTree = "<group>"; };
+		A5B3A602E26CB6F43556C19F /* getpos.c */ = {isa = PBXFileReference; includeInIndex = 1; name = getpos.c; path = nethack/src/getpos.c; sourceTree = "<group>"; };
+		A61694C8691107D615CE48D2 /* cfgfiles.c */ = {isa = PBXFileReference; includeInIndex = 1; name = cfgfiles.c; path = nethack/src/cfgfiles.c; sourceTree = "<group>"; };
+		A86AAD1C2930E9E1FF292959 /* tower1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = tower1.lua; path = nethack/dat/tower1.lua; sourceTree = "<group>"; };
+		A8F6552FB4FF1472C65AD4C3 /* valley.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = valley.lua; path = nethack/dat/valley.lua; sourceTree = "<group>"; };
+		AA5C00012F000001000000B1 /* iNetHackSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNetHackSceneDelegate.h; sourceTree = "<group>"; };
+		AA5C00022F000001000000B3 /* iNetHackSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNetHackSceneDelegate.m; sourceTree = "<group>"; };
+		AC73C6C107DE8467559F56CE /* minetn-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-1.lua"; path = "nethack/dat/minetn-1.lua"; sourceTree = "<group>"; };
+		AD3BDD7EE65AC697C22C2FBF /* minetn-6.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-6.lua"; path = "nethack/dat/minetn-6.lua"; sourceTree = "<group>"; };
+		AD6A8B9673C11F647A9F2C9F /* optmenu */ = {isa = PBXFileReference; includeInIndex = 1; name = optmenu; path = nethack/dat/optmenu; sourceTree = "<group>"; };
+		AF47A5B713A120C004577E93 /* soko2-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko2-2.lua"; path = "nethack/dat/soko2-2.lua"; sourceTree = "<group>"; };
+		B23E343F99EB5DE6FD0CE65C /* Arc-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Arc-strt.lua"; path = "nethack/dat/Arc-strt.lua"; sourceTree = "<group>"; };
+		B35547FE7E675A67D2E8FCE0 /* PlatformImpl.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PlatformImpl.m; path = PlatformImpl.m; sourceTree = "<group>"; };
+		B42544AB9508E697F6F94593 /* Sam-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Sam-loca.lua"; path = "nethack/dat/Sam-loca.lua"; sourceTree = "<group>"; };
+		B639204A85C72DF2C331B0EA /* minefill.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = minefill.lua; path = nethack/dat/minefill.lua; sourceTree = "<group>"; };
+		B6C12518B23BC4F7B555F6F9 /* utf8map.c */ = {isa = PBXFileReference; includeInIndex = 1; name = utf8map.c; path = nethack/src/utf8map.c; sourceTree = "<group>"; };
+		B7DF31BD79A9B4915BC1DEB0 /* symbols */ = {isa = PBXFileReference; includeInIndex = 1; name = symbols; path = nethack/dat/symbols; sourceTree = "<group>"; };
+		B811784935CEE8C18AEC75EE /* knox.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = knox.lua; path = nethack/dat/knox.lua; sourceTree = "<group>"; };
+		B85073C02DDB7EFF9BD89D8E /* nhlsel.c */ = {isa = PBXFileReference; includeInIndex = 1; name = nhlsel.c; path = nethack/src/nhlsel.c; sourceTree = "<group>"; };
+		BAB00365BF3F1623C3382B50 /* nhregex.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = nhregex.h; path = nhregex.h; sourceTree = "<group>"; };
+		BB1360E6DB45CCA8A8D50581 /* soko2-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko2-1.lua"; path = "nethack/dat/soko2-1.lua"; sourceTree = "<group>"; };
+		BB2D0AC40111C83C63B612B8 /* medusa-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "medusa-1.lua"; path = "nethack/dat/medusa-1.lua"; sourceTree = "<group>"; };
+		BDE4A5A77AE77913B9224156 /* sndprocs.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = sndprocs.h; path = sndprocs.h; sourceTree = "<group>"; };
+		BECA81C58A3D6BA17AF1EFD9 /* weight.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = weight.h; path = weight.h; sourceTree = "<group>"; };
+		C012CEFFBB2533FCEA4CBFC5 /* bigrm-8.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-8.lua"; path = "nethack/dat/bigrm-8.lua"; sourceTree = "<group>"; };
+		C1212F963D2DC79B874A6484 /* Wiz-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Wiz-loca.lua"; path = "nethack/dat/Wiz-loca.lua"; sourceTree = "<group>"; };
+		C29136EAEF39622DD1734665 /* oracle.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = oracle.lua; path = nethack/dat/oracle.lua; sourceTree = "<group>"; };
+		C37856F7C7A6DB25ED4B6A26 /* defsym.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = defsym.h; path = defsym.h; sourceTree = "<group>"; };
+		C38E633EE175167255C4C1DB /* Cav-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Cav-goal.lua"; path = "nethack/dat/Cav-goal.lua"; sourceTree = "<group>"; };
+		C59CDD0DC23693B21C0E5461 /* earlyarg.c */ = {isa = PBXFileReference; includeInIndex = 1; name = earlyarg.c; path = nethack/src/earlyarg.c; sourceTree = "<group>"; };
+		CAD1D20C2FA13FBEDBCC3E28 /* Bar-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Bar-goal.lua"; path = "nethack/dat/Bar-goal.lua"; sourceTree = "<group>"; };
+		CB893D41520A306C1AFA9CD9 /* minetn-4.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-4.lua"; path = "nethack/dat/minetn-4.lua"; sourceTree = "<group>"; };
+		CCB203D1F83549D0E52892C5 /* bigrm-1.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-1.lua"; path = "nethack/dat/bigrm-1.lua"; sourceTree = "<group>"; };
+		CE27B8F2C662871ED7E3D777 /* Val-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Val-filb.lua"; path = "nethack/dat/Val-filb.lua"; sourceTree = "<group>"; };
+		CEE03C34F5873733FDF0E796 /* Kni-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kni-strt.lua"; path = "nethack/dat/Kni-strt.lua"; sourceTree = "<group>"; };
+		CF7DD902B15C9551385EE1B7 /* glyphs.c */ = {isa = PBXFileReference; includeInIndex = 1; name = glyphs.c; path = nethack/src/glyphs.c; sourceTree = "<group>"; };
+		D13E7323C3A20195FBF5D0F5 /* fnamesiz.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = fnamesiz.h; path = fnamesiz.h; sourceTree = "<group>"; };
+		D1A8B4CF9405F8101AEFDA73 /* rumors */ = {isa = PBXFileReference; includeInIndex = 1; name = rumors; path = nethack/dat/rumors; sourceTree = "<group>"; };
+		D24855A13BB71318C9F5E866 /* soko1-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "soko1-2.lua"; path = "nethack/dat/soko1-2.lua"; sourceTree = "<group>"; };
+		D46EF75E7CF6D5D256D14E37 /* bogusmon */ = {isa = PBXFileReference; includeInIndex = 1; name = bogusmon; path = nethack/dat/bogusmon; sourceTree = "<group>"; };
+		D7D90D625BBB4697EAA7329E /* Ran-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Ran-fila.lua"; path = "nethack/dat/Ran-fila.lua"; sourceTree = "<group>"; };
+		D8B79F1B1550207C26F19405 /* Tou-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Tou-loca.lua"; path = "nethack/dat/Tou-loca.lua"; sourceTree = "<group>"; };
+		D91A77CA9F747BBEBB27B167 /* nhmd4.c */ = {isa = PBXFileReference; includeInIndex = 1; name = nhmd4.c; path = nethack/src/nhmd4.c; sourceTree = "<group>"; };
+		D98D706CCC340BBA86CE05D3 /* Kni-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kni-filb.lua"; path = "nethack/dat/Kni-filb.lua"; sourceTree = "<group>"; };
+		DA8A761545B2AA117C7CC8DC /* windconf.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = windconf.h; path = windconf.h; sourceTree = "<group>"; };
+		DB5481F0E84DE1EB0C9AAFB4 /* tut-2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "tut-2.lua"; path = "nethack/dat/tut-2.lua"; sourceTree = "<group>"; };
+		DBCA558CC76E5BDE04AEE40A /* Tou-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Tou-goal.lua"; path = "nethack/dat/Tou-goal.lua"; sourceTree = "<group>"; };
+		DE678E71B0DED206E9F2EBB3 /* tower2.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = tower2.lua; path = nethack/dat/tower2.lua; sourceTree = "<group>"; };
+		DE90BBB8EA410FED41F49DA6 /* bigrm-11.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-11.lua"; path = "nethack/dat/bigrm-11.lua"; sourceTree = "<group>"; };
+		DEBFCF43CBC039A20082E830 /* Kni-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kni-loca.lua"; path = "nethack/dat/Kni-loca.lua"; sourceTree = "<group>"; };
+		DF0BED0107A656DB8A086A5C /* Mon-filb.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Mon-filb.lua"; path = "nethack/dat/Mon-filb.lua"; sourceTree = "<group>"; };
+		E3808BD1629EBD1E2D8719DD /* Cav-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Cav-strt.lua"; path = "nethack/dat/Cav-strt.lua"; sourceTree = "<group>"; };
+		E449A6A380D19D4AEB6D5751 /* history */ = {isa = PBXFileReference; includeInIndex = 1; name = history; path = nethack/dat/history; sourceTree = "<group>"; };
+		E47E8C3199E7B945D69668A3 /* Arc-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Arc-fila.lua"; path = "nethack/dat/Arc-fila.lua"; sourceTree = "<group>"; };
+		E54D7808A341BC3E370D0626 /* Tou-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Tou-strt.lua"; path = "nethack/dat/Tou-strt.lua"; sourceTree = "<group>"; };
+		E701B877FE20547BA8C174DB /* seffects.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = seffects.h; path = seffects.h; sourceTree = "<group>"; };
+		E7993F8966DB4B9C85F83B56 /* wincurs.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = wincurs.h; path = wincurs.h; sourceTree = "<group>"; };
+		E7FA9534D8FC1A2BFA64A18B /* Hea-strt.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Hea-strt.lua"; path = "nethack/dat/Hea-strt.lua"; sourceTree = "<group>"; };
+		EBA499647AB6CB1E22A6EF0D /* wizhelp */ = {isa = PBXFileReference; includeInIndex = 1; name = wizhelp; path = nethack/dat/wizhelp; sourceTree = "<group>"; };
+		EBBFFC30778EEA72D85B4EE3 /* calendar.c */ = {isa = PBXFileReference; includeInIndex = 1; name = calendar.c; path = nethack/src/calendar.c; sourceTree = "<group>"; };
+		ED674B8C8F6DF21D94834427 /* wizard3.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = wizard3.lua; path = nethack/dat/wizard3.lua; sourceTree = "<group>"; };
+		EEAC3EDF6291F6D6A413D833 /* minetn-5.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-5.lua"; path = "nethack/dat/minetn-5.lua"; sourceTree = "<group>"; };
+		EF3612D06F0C84564A322655 /* minetn-7.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "minetn-7.lua"; path = "nethack/dat/minetn-7.lua"; sourceTree = "<group>"; };
+		EF7C67A6661678EA1861910A /* oracles */ = {isa = PBXFileReference; includeInIndex = 1; name = oracles; path = nethack/dat/oracles; sourceTree = "<group>"; };
+		F1449BB0939BBAFFF9031842 /* Arc-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Arc-goal.lua"; path = "nethack/dat/Arc-goal.lua"; sourceTree = "<group>"; };
+		F25005E7313F0154936AB2AF /* opthelp */ = {isa = PBXFileReference; includeInIndex = 1; name = opthelp; path = nethack/dat/opthelp; sourceTree = "<group>"; };
+		F2FC60FE2FACC08BC667AE50 /* Sam-goal.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Sam-goal.lua"; path = "nethack/dat/Sam-goal.lua"; sourceTree = "<group>"; };
+		F34F132A11FC6C8416D16AC3 /* nhlib.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = nhlib.lua; path = nethack/dat/nhlib.lua; sourceTree = "<group>"; };
+		F4C74EB0DBACBF7041A98739 /* Sam-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Sam-fila.lua"; path = "nethack/dat/Sam-fila.lua"; sourceTree = "<group>"; };
+		F5C932C52396334BA6532EBD /* sanctum.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = sanctum.lua; path = nethack/dat/sanctum.lua; sourceTree = "<group>"; };
+		F5FF5743CAF2902AC98A2BB0 /* Rog-loca.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Rog-loca.lua"; path = "nethack/dat/Rog-loca.lua"; sourceTree = "<group>"; };
+		F7C3B37018D38C1EDC9C7429 /* Tou-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Tou-fila.lua"; path = "nethack/dat/Tou-fila.lua"; sourceTree = "<group>"; };
+		F9FC3B2864C76A2BDD22CD7C /* water.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = water.lua; path = nethack/dat/water.lua; sourceTree = "<group>"; };
 		FB33C48A1A7F774A0020F638 /* dawnhack32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = dawnhack32.png; sourceTree = "<group>"; };
 		FB64D9541A785ED80035BA74 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		FB6544352984542F002F4737 /* sys.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sys.h; sourceTree = "<group>"; };
@@ -667,199 +828,24 @@
 		FB654443298641BB002F4737 /* integer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = integer.h; sourceTree = "<group>"; };
 		FB6544462986429A002F4737 /* tile.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = tile.c; path = nethack/src/tile.c; sourceTree = "<group>"; };
 		FB65444A29864942002F4737 /* isaac64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = isaac64.c; path = nethack/src/isaac64.c; sourceTree = "<group>"; };
-		FB65444C29873B84002F4737 /* onames.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = onames.h; sourceTree = "<group>"; };
 		FB65444D298849E1002F4737 /* absurd32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = absurd32.png; sourceTree = "<group>"; };
 		FB65445329884A03002F4737 /* nethackmodern.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = nethackmodern.png; sourceTree = "<group>"; };
 		FB65445529884A0E002F4737 /* pixelhack32x32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pixelhack32x32.png; sourceTree = "<group>"; };
 		FB65445729884A98002F4737 /* chozo32b.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chozo32b.png; sourceTree = "<group>"; };
 		FB6CDF352994446700BD5D0E /* iNetHack2-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "iNetHack2-Bridging-Header.h"; sourceTree = "<group>"; };
-		FB6CDF7729944BF400BD5D0E /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; path = lib; sourceTree = "<group>"; };
 		FB6CDF982996976300BD5D0E /* Px437_IBM_VGA_8x16.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Px437_IBM_VGA_8x16.ttf; sourceTree = "<group>"; };
 		FB6CDF9C29B9C31500BD5D0E /* tiles32classic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tiles32classic.png; sourceTree = "<group>"; };
 		FB76CA242D53BB5500DF971A /* dawnhack32-anim.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dawnhack32-anim.png"; sourceTree = "<group>"; };
 		FB94F0592D5A794F00A9E36A /* duskhack32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duskhack32.png; sourceTree = "<group>"; };
 		FBA6C9D81B47442C006C88B5 /* nevanda32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = nevanda32.png; sourceTree = "<group>"; };
 		FBA6D35D1D52410A006B4238 /* TextInputView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TextInputView.xib; sourceTree = "<group>"; };
-		FBAC436A298C378A00CCFA26 /* medusa-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "medusa-1.lev"; path = "nethack/dat/medusa-1.lev"; sourceTree = "<group>"; };
-		FBAC436B298C378A00CCFA26 /* quest_levs */ = {isa = PBXFileReference; lastKnownFileType = text; name = quest_levs; path = nethack/dat/quest_levs; sourceTree = "<group>"; };
-		FBAC436C298C378A00CCFA26 /* mines.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = mines.des; path = nethack/dat/mines.des; sourceTree = "<group>"; };
-		FBAC436D298C378A00CCFA26 /* Mon-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Mon-filb.lev"; path = "nethack/dat/Mon-filb.lev"; sourceTree = "<group>"; };
-		FBAC436E298C378A00CCFA26 /* Cav-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Cav-fila.lev"; path = "nethack/dat/Cav-fila.lev"; sourceTree = "<group>"; };
-		FBAC436F298C378A00CCFA26 /* minefill.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = minefill.lev; path = nethack/dat/minefill.lev; sourceTree = "<group>"; };
-		FBAC4370298C378A00CCFA26 /* oracle.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = oracle.lev; path = nethack/dat/oracle.lev; sourceTree = "<group>"; };
-		FBAC4371298C378A00CCFA26 /* Pri-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pri-filb.lev"; path = "nethack/dat/Pri-filb.lev"; sourceTree = "<group>"; };
-		FBAC4372298C378A00CCFA26 /* Sam-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sam-fila.lev"; path = "nethack/dat/Sam-fila.lev"; sourceTree = "<group>"; };
-		FBAC4373298C378A00CCFA26 /* tower1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = tower1.lev; path = nethack/dat/tower1.lev; sourceTree = "<group>"; };
-		FBAC4374298C378A00CCFA26 /* Ran-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ran-loca.lev"; path = "nethack/dat/Ran-loca.lev"; sourceTree = "<group>"; };
-		FBAC4375298C378A00CCFA26 /* bigrm-10.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-10.lev"; path = "nethack/dat/bigrm-10.lev"; sourceTree = "<group>"; };
-		FBAC4376298C378A00CCFA26 /* Arch.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Arch.des; path = nethack/dat/Arch.des; sourceTree = "<group>"; };
-		FBAC4377298C378A00CCFA26 /* Rog-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Rog-filb.lev"; path = "nethack/dat/Rog-filb.lev"; sourceTree = "<group>"; };
-		FBAC4378298C378A00CCFA26 /* fakewiz2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = fakewiz2.lev; path = nethack/dat/fakewiz2.lev; sourceTree = "<group>"; };
-		FBAC4379298C378B00CCFA26 /* endgame.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = endgame.des; path = nethack/dat/endgame.des; sourceTree = "<group>"; };
-		FBAC437A298C378B00CCFA26 /* Tou-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Tou-loca.lev"; path = "nethack/dat/Tou-loca.lev"; sourceTree = "<group>"; };
-		FBAC437B298C378B00CCFA26 /* Arc-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Arc-filb.lev"; path = "nethack/dat/Arc-filb.lev"; sourceTree = "<group>"; };
-		FBAC437C298C378B00CCFA26 /* Wiz-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Wiz-filb.lev"; path = "nethack/dat/Wiz-filb.lev"; sourceTree = "<group>"; };
-		FBAC437D298C378B00CCFA26 /* bigrm-7.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-7.lev"; path = "nethack/dat/bigrm-7.lev"; sourceTree = "<group>"; };
-		FBAC437E298C378B00CCFA26 /* cmdhelp */ = {isa = PBXFileReference; lastKnownFileType = text; name = cmdhelp; path = nethack/dat/cmdhelp; sourceTree = "<group>"; };
-		FBAC437F298C378B00CCFA26 /* Hea-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Hea-fila.lev"; path = "nethack/dat/Hea-fila.lev"; sourceTree = "<group>"; };
-		FBAC4380298C378B00CCFA26 /* Cav-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Cav-loca.lev"; path = "nethack/dat/Cav-loca.lev"; sourceTree = "<group>"; };
-		FBAC4381298C378B00CCFA26 /* wizard1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = wizard1.lev; path = nethack/dat/wizard1.lev; sourceTree = "<group>"; };
-		FBAC4382298C378B00CCFA26 /* engrave */ = {isa = PBXFileReference; lastKnownFileType = text; name = engrave; path = nethack/dat/engrave; sourceTree = "<group>"; };
-		FBAC4383298C378B00CCFA26 /* minetn-5.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-5.lev"; path = "nethack/dat/minetn-5.lev"; sourceTree = "<group>"; };
-		FBAC4384298C378B00CCFA26 /* minend-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minend-2.lev"; path = "nethack/dat/minend-2.lev"; sourceTree = "<group>"; };
-		FBAC4385298C378B00CCFA26 /* Barb.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Barb.des; path = nethack/dat/Barb.des; sourceTree = "<group>"; };
-		FBAC4386298C378B00CCFA26 /* minetn-6.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-6.lev"; path = "nethack/dat/minetn-6.lev"; sourceTree = "<group>"; };
-		FBAC4387298C378C00CCFA26 /* Bar-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Bar-filb.lev"; path = "nethack/dat/Bar-filb.lev"; sourceTree = "<group>"; };
-		FBAC4388298C378C00CCFA26 /* soko3-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko3-2.lev"; path = "nethack/dat/soko3-2.lev"; sourceTree = "<group>"; };
-		FBAC4389298C378C00CCFA26 /* Wiz-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Wiz-fila.lev"; path = "nethack/dat/Wiz-fila.lev"; sourceTree = "<group>"; };
-		FBAC438A298C378C00CCFA26 /* earth.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = earth.lev; path = nethack/dat/earth.lev; sourceTree = "<group>"; };
-		FBAC438B298C378C00CCFA26 /* Kni-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Kni-goal.lev"; path = "nethack/dat/Kni-goal.lev"; sourceTree = "<group>"; };
-		FBAC438C298C378C00CCFA26 /* gehennom.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = gehennom.des; path = nethack/dat/gehennom.des; sourceTree = "<group>"; };
-		FBAC438D298C378C00CCFA26 /* Kni-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Kni-strt.lev"; path = "nethack/dat/Kni-strt.lev"; sourceTree = "<group>"; };
-		FBAC438E298C378C00CCFA26 /* fakewiz1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = fakewiz1.lev; path = nethack/dat/fakewiz1.lev; sourceTree = "<group>"; };
-		FBAC438F298C378C00CCFA26 /* minetn-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-2.lev"; path = "nethack/dat/minetn-2.lev"; sourceTree = "<group>"; };
-		FBAC4390298C378C00CCFA26 /* castle.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = castle.lev; path = nethack/dat/castle.lev; sourceTree = "<group>"; };
-		FBAC4391298C378C00CCFA26 /* wizard2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = wizard2.lev; path = nethack/dat/wizard2.lev; sourceTree = "<group>"; };
-		FBAC4392298C378C00CCFA26 /* Val-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Val-goal.lev"; path = "nethack/dat/Val-goal.lev"; sourceTree = "<group>"; };
-		FBAC4393298C378C00CCFA26 /* Mon-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Mon-strt.lev"; path = "nethack/dat/Mon-strt.lev"; sourceTree = "<group>"; };
-		FBAC4394298C378C00CCFA26 /* Sam-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sam-goal.lev"; path = "nethack/dat/Sam-goal.lev"; sourceTree = "<group>"; };
-		FBAC4395298C378D00CCFA26 /* Tou-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Tou-goal.lev"; path = "nethack/dat/Tou-goal.lev"; sourceTree = "<group>"; };
-		FBAC4396298C378D00CCFA26 /* spec_levs */ = {isa = PBXFileReference; lastKnownFileType = text; name = spec_levs; path = nethack/dat/spec_levs; sourceTree = "<group>"; };
-		FBAC4397298C378D00CCFA26 /* Knight.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Knight.des; path = nethack/dat/Knight.des; sourceTree = "<group>"; };
-		FBAC4398298C378D00CCFA26 /* Priest.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Priest.des; path = nethack/dat/Priest.des; sourceTree = "<group>"; };
-		FBAC4399298C378D00CCFA26 /* symbols */ = {isa = PBXFileReference; lastKnownFileType = text; name = symbols; path = nethack/dat/symbols; sourceTree = "<group>"; };
-		FBAC439A298C378D00CCFA26 /* soko4-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko4-1.lev"; path = "nethack/dat/soko4-1.lev"; sourceTree = "<group>"; };
-		FBAC439B298C378D00CCFA26 /* Kni-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Kni-filb.lev"; path = "nethack/dat/Kni-filb.lev"; sourceTree = "<group>"; };
-		FBAC439C298C378D00CCFA26 /* Val-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Val-fila.lev"; path = "nethack/dat/Val-fila.lev"; sourceTree = "<group>"; };
-		FBAC439D298C378D00CCFA26 /* Cav-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Cav-goal.lev"; path = "nethack/dat/Cav-goal.lev"; sourceTree = "<group>"; };
-		FBAC439E298C378D00CCFA26 /* Healer.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Healer.des; path = nethack/dat/Healer.des; sourceTree = "<group>"; };
-		FBAC439F298C378D00CCFA26 /* news */ = {isa = PBXFileReference; lastKnownFileType = text; name = news; path = nethack/dat/news; sourceTree = "<group>"; };
-		FBAC43A0298C378D00CCFA26 /* Rog-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Rog-loca.lev"; path = "nethack/dat/Rog-loca.lev"; sourceTree = "<group>"; };
-		FBAC43A1298C378D00CCFA26 /* fire.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = fire.lev; path = nethack/dat/fire.lev; sourceTree = "<group>"; };
-		FBAC43A2298C378D00CCFA26 /* Pri-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pri-strt.lev"; path = "nethack/dat/Pri-strt.lev"; sourceTree = "<group>"; };
-		FBAC43A3298C378D00CCFA26 /* quest.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = quest.txt; path = nethack/dat/quest.txt; sourceTree = "<group>"; };
-		FBAC43A4298C378E00CCFA26 /* yendor.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = yendor.des; path = nethack/dat/yendor.des; sourceTree = "<group>"; };
-		FBAC43A5298C378E00CCFA26 /* history */ = {isa = PBXFileReference; lastKnownFileType = text; name = history; path = nethack/dat/history; sourceTree = "<group>"; };
-		FBAC43A6298C378E00CCFA26 /* Pri-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pri-fila.lev"; path = "nethack/dat/Pri-fila.lev"; sourceTree = "<group>"; };
-		FBAC43A7298C378E00CCFA26 /* quest.dat */ = {isa = PBXFileReference; lastKnownFileType = file; name = quest.dat; path = nethack/dat/quest.dat; sourceTree = "<group>"; };
-		FBAC43A8298C378E00CCFA26 /* tower2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = tower2.lev; path = nethack/dat/tower2.lev; sourceTree = "<group>"; };
-		FBAC43A9298C378E00CCFA26 /* Ran-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ran-strt.lev"; path = "nethack/dat/Ran-strt.lev"; sourceTree = "<group>"; };
-		FBAC43AA298C378E00CCFA26 /* data */ = {isa = PBXFileReference; lastKnownFileType = text; name = data; path = nethack/dat/data; sourceTree = "<group>"; };
-		FBAC43AB298C378E00CCFA26 /* license */ = {isa = PBXFileReference; lastKnownFileType = text; name = license; path = nethack/dat/license; sourceTree = "<group>"; };
-		FBAC43AC298C378E00CCFA26 /* bigrm-4.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-4.lev"; path = "nethack/dat/bigrm-4.lev"; sourceTree = "<group>"; };
-		FBAC43AD298C378E00CCFA26 /* soko2-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko2-1.lev"; path = "nethack/dat/soko2-1.lev"; sourceTree = "<group>"; };
-		FBAC43AE298C378E00CCFA26 /* Pri-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pri-goal.lev"; path = "nethack/dat/Pri-goal.lev"; sourceTree = "<group>"; };
-		FBAC43AF298C378E00CCFA26 /* oracles.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = oracles.txt; path = nethack/dat/oracles.txt; sourceTree = "<group>"; };
-		FBAC43B0298C378E00CCFA26 /* soko2-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko2-2.lev"; path = "nethack/dat/soko2-2.lev"; sourceTree = "<group>"; };
-		FBAC43B1298C378E00CCFA26 /* bigrm-9.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-9.lev"; path = "nethack/dat/bigrm-9.lev"; sourceTree = "<group>"; };
-		FBAC43B2298C378E00CCFA26 /* Ran-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ran-goal.lev"; path = "nethack/dat/Ran-goal.lev"; sourceTree = "<group>"; };
-		FBAC43B3298C378E00CCFA26 /* Monk.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Monk.des; path = nethack/dat/Monk.des; sourceTree = "<group>"; };
-		FBAC43B4298C378F00CCFA26 /* sokoban.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = sokoban.des; path = nethack/dat/sokoban.des; sourceTree = "<group>"; };
-		FBAC43B5298C378F00CCFA26 /* Hea-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Hea-loca.lev"; path = "nethack/dat/Hea-loca.lev"; sourceTree = "<group>"; };
-		FBAC43B6298C378F00CCFA26 /* Valkyrie.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Valkyrie.des; path = nethack/dat/Valkyrie.des; sourceTree = "<group>"; };
-		FBAC43B7298C378F00CCFA26 /* Bar-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Bar-loca.lev"; path = "nethack/dat/Bar-loca.lev"; sourceTree = "<group>"; };
-		FBAC43B8298C378F00CCFA26 /* minetn-3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-3.lev"; path = "nethack/dat/minetn-3.lev"; sourceTree = "<group>"; };
-		FBAC43B9298C378F00CCFA26 /* medusa-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "medusa-2.lev"; path = "nethack/dat/medusa-2.lev"; sourceTree = "<group>"; };
-		FBAC43BA298C378F00CCFA26 /* Tou-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Tou-filb.lev"; path = "nethack/dat/Tou-filb.lev"; sourceTree = "<group>"; };
-		FBAC43BB298C378F00CCFA26 /* astral.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = astral.lev; path = nethack/dat/astral.lev; sourceTree = "<group>"; };
-		FBAC43BC298C378F00CCFA26 /* Ranger.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Ranger.des; path = nethack/dat/Ranger.des; sourceTree = "<group>"; };
-		FBAC43BD298C378F00CCFA26 /* oracles */ = {isa = PBXFileReference; lastKnownFileType = text; name = oracles; path = nethack/dat/oracles; sourceTree = "<group>"; };
-		FBAC43BE298C378F00CCFA26 /* dungeon.def */ = {isa = PBXFileReference; lastKnownFileType = text; name = dungeon.def; path = nethack/dat/dungeon.def; sourceTree = "<group>"; };
-		FBAC43BF298C378F00CCFA26 /* dungeon */ = {isa = PBXFileReference; lastKnownFileType = file; name = dungeon; path = nethack/dat/dungeon; sourceTree = "<group>"; };
-		FBAC43C0298C378F00CCFA26 /* rumors.fal */ = {isa = PBXFileReference; lastKnownFileType = text; name = rumors.fal; path = nethack/dat/rumors.fal; sourceTree = "<group>"; };
-		FBAC43C1298C378F00CCFA26 /* dungeon.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = dungeon.pdf; path = nethack/dat/dungeon.pdf; sourceTree = "<group>"; };
-		FBAC43C2298C378F00CCFA26 /* bogusmon.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = bogusmon.txt; path = nethack/dat/bogusmon.txt; sourceTree = "<group>"; };
-		FBAC43C3298C379000CCFA26 /* bogusmon */ = {isa = PBXFileReference; lastKnownFileType = text; name = bogusmon; path = nethack/dat/bogusmon; sourceTree = "<group>"; };
-		FBAC43C4298C379000CCFA26 /* Val-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Val-loca.lev"; path = "nethack/dat/Val-loca.lev"; sourceTree = "<group>"; };
-		FBAC43C5298C379000CCFA26 /* Caveman.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Caveman.des; path = nethack/dat/Caveman.des; sourceTree = "<group>"; };
-		FBAC43C6298C379000CCFA26 /* Arc-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Arc-fila.lev"; path = "nethack/dat/Arc-fila.lev"; sourceTree = "<group>"; };
-		FBAC43C7298C379000CCFA26 /* Bar-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Bar-goal.lev"; path = "nethack/dat/Bar-goal.lev"; sourceTree = "<group>"; };
-		FBAC43C8298C379000CCFA26 /* keyhelp */ = {isa = PBXFileReference; lastKnownFileType = text; name = keyhelp; path = nethack/dat/keyhelp; sourceTree = "<group>"; };
-		FBAC43C9298C379000CCFA26 /* help */ = {isa = PBXFileReference; lastKnownFileType = text; name = help; path = nethack/dat/help; sourceTree = "<group>"; };
-		FBAC43CA298C379000CCFA26 /* Kni-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Kni-fila.lev"; path = "nethack/dat/Kni-fila.lev"; sourceTree = "<group>"; };
-		FBAC43CB298C379000CCFA26 /* orcus.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = orcus.lev; path = nethack/dat/orcus.lev; sourceTree = "<group>"; };
-		FBAC43CC298C379000CCFA26 /* Val-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Val-strt.lev"; path = "nethack/dat/Val-strt.lev"; sourceTree = "<group>"; };
-		FBAC43CD298C379000CCFA26 /* Mon-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Mon-loca.lev"; path = "nethack/dat/Mon-loca.lev"; sourceTree = "<group>"; };
-		FBAC43CE298C379000CCFA26 /* Kni-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Kni-loca.lev"; path = "nethack/dat/Kni-loca.lev"; sourceTree = "<group>"; };
-		FBAC43CF298C379000CCFA26 /* Arc-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Arc-loca.lev"; path = "nethack/dat/Arc-loca.lev"; sourceTree = "<group>"; };
-		FBAC43D0298C379000CCFA26 /* Pri-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pri-loca.lev"; path = "nethack/dat/Pri-loca.lev"; sourceTree = "<group>"; };
-		FBAC43D1298C379000CCFA26 /* Rogue.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Rogue.des; path = nethack/dat/Rogue.des; sourceTree = "<group>"; };
-		FBAC43D2298C379100CCFA26 /* Tou-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Tou-fila.lev"; path = "nethack/dat/Tou-fila.lev"; sourceTree = "<group>"; };
-		FBAC43D3298C379100CCFA26 /* data.base */ = {isa = PBXFileReference; lastKnownFileType = text; name = data.base; path = nethack/dat/data.base; sourceTree = "<group>"; };
-		FBAC43D4298C379100CCFA26 /* wizard3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = wizard3.lev; path = nethack/dat/wizard3.lev; sourceTree = "<group>"; };
-		FBAC43D5298C379100CCFA26 /* Hea-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Hea-goal.lev"; path = "nethack/dat/Hea-goal.lev"; sourceTree = "<group>"; };
-		FBAC43D6298C379100CCFA26 /* minend-3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minend-3.lev"; path = "nethack/dat/minend-3.lev"; sourceTree = "<group>"; };
-		FBAC43D7298C379100CCFA26 /* options */ = {isa = PBXFileReference; lastKnownFileType = text; name = options; path = nethack/dat/options; sourceTree = "<group>"; };
-		FBAC43D8298C379100CCFA26 /* tribute */ = {isa = PBXFileReference; lastKnownFileType = text; name = tribute; path = nethack/dat/tribute; sourceTree = "<group>"; };
-		FBAC43D9298C379100CCFA26 /* asmodeus.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = asmodeus.lev; path = nethack/dat/asmodeus.lev; sourceTree = "<group>"; };
-		FBAC43DA298C379100CCFA26 /* knox.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = knox.lev; path = nethack/dat/knox.lev; sourceTree = "<group>"; };
-		FBAC43DB298C379100CCFA26 /* bigrm-3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-3.lev"; path = "nethack/dat/bigrm-3.lev"; sourceTree = "<group>"; };
-		FBAC43DC298C379100CCFA26 /* tower.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = tower.des; path = nethack/dat/tower.des; sourceTree = "<group>"; };
-		FBAC43DD298C379100CCFA26 /* Mon-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Mon-goal.lev"; path = "nethack/dat/Mon-goal.lev"; sourceTree = "<group>"; };
-		FBAC43DE298C379100CCFA26 /* Bar-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Bar-strt.lev"; path = "nethack/dat/Bar-strt.lev"; sourceTree = "<group>"; };
-		FBAC43DF298C379100CCFA26 /* Rog-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Rog-goal.lev"; path = "nethack/dat/Rog-goal.lev"; sourceTree = "<group>"; };
-		FBAC43E0298C379100CCFA26 /* water.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = water.lev; path = nethack/dat/water.lev; sourceTree = "<group>"; };
-		FBAC43E1298C379100CCFA26 /* Arc-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Arc-strt.lev"; path = "nethack/dat/Arc-strt.lev"; sourceTree = "<group>"; };
-		FBAC43E2298C379100CCFA26 /* Ran-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ran-fila.lev"; path = "nethack/dat/Ran-fila.lev"; sourceTree = "<group>"; };
-		FBAC43E3298C379200CCFA26 /* soko1-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko1-2.lev"; path = "nethack/dat/soko1-2.lev"; sourceTree = "<group>"; };
-		FBAC43E4298C379200CCFA26 /* sanctum.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = sanctum.lev; path = nethack/dat/sanctum.lev; sourceTree = "<group>"; };
-		FBAC43E5298C379200CCFA26 /* epitaph */ = {isa = PBXFileReference; lastKnownFileType = text; name = epitaph; path = nethack/dat/epitaph; sourceTree = "<group>"; };
-		FBAC43E6298C379200CCFA26 /* soko1-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko1-1.lev"; path = "nethack/dat/soko1-1.lev"; sourceTree = "<group>"; };
-		FBAC43E7298C379200CCFA26 /* Sam-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sam-filb.lev"; path = "nethack/dat/Sam-filb.lev"; sourceTree = "<group>"; };
-		FBAC43E8298C379200CCFA26 /* minetn-7.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-7.lev"; path = "nethack/dat/minetn-7.lev"; sourceTree = "<group>"; };
-		FBAC43E9298C379200CCFA26 /* Mon-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Mon-fila.lev"; path = "nethack/dat/Mon-fila.lev"; sourceTree = "<group>"; };
-		FBAC43EA298C379200CCFA26 /* minetn-4.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-4.lev"; path = "nethack/dat/minetn-4.lev"; sourceTree = "<group>"; };
-		FBAC43EB298C379200CCFA26 /* bigrm-8.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-8.lev"; path = "nethack/dat/bigrm-8.lev"; sourceTree = "<group>"; };
-		FBAC43EC298C379200CCFA26 /* engrave.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = engrave.txt; path = nethack/dat/engrave.txt; sourceTree = "<group>"; };
-		FBAC43ED298C379200CCFA26 /* rumors */ = {isa = PBXFileReference; lastKnownFileType = text; name = rumors; path = nethack/dat/rumors; sourceTree = "<group>"; };
-		FBAC43EE298C379200CCFA26 /* nhdat */ = {isa = PBXFileReference; lastKnownFileType = text; name = nhdat; path = nethack/dat/nhdat; sourceTree = "<group>"; };
-		FBAC43EF298C379200CCFA26 /* oracle.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = oracle.des; path = nethack/dat/oracle.des; sourceTree = "<group>"; };
-		FBAC43F0298C379200CCFA26 /* Bar-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Bar-fila.lev"; path = "nethack/dat/Bar-fila.lev"; sourceTree = "<group>"; };
-		FBAC43F1298C379200CCFA26 /* Sam-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sam-loca.lev"; path = "nethack/dat/Sam-loca.lev"; sourceTree = "<group>"; };
-		FBAC43F2298C379200CCFA26 /* medusa.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = medusa.des; path = nethack/dat/medusa.des; sourceTree = "<group>"; };
-		FBAC43F3298C379200CCFA26 /* Arc-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Arc-goal.lev"; path = "nethack/dat/Arc-goal.lev"; sourceTree = "<group>"; };
-		FBAC43F4298C379300CCFA26 /* bigroom.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = bigroom.des; path = nethack/dat/bigroom.des; sourceTree = "<group>"; };
-		FBAC43F5298C379300CCFA26 /* Wizard.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Wizard.des; path = nethack/dat/Wizard.des; sourceTree = "<group>"; };
-		FBAC43F6298C379300CCFA26 /* Rog-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Rog-strt.lev"; path = "nethack/dat/Rog-strt.lev"; sourceTree = "<group>"; };
-		FBAC43F7298C379300CCFA26 /* bigrm-6.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-6.lev"; path = "nethack/dat/bigrm-6.lev"; sourceTree = "<group>"; };
-		FBAC43F8298C379300CCFA26 /* medusa-3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "medusa-3.lev"; path = "nethack/dat/medusa-3.lev"; sourceTree = "<group>"; };
-		FBAC43F9298C379300CCFA26 /* epitaph.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = epitaph.txt; path = nethack/dat/epitaph.txt; sourceTree = "<group>"; };
-		FBAC43FA298C379300CCFA26 /* soko3-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko3-1.lev"; path = "nethack/dat/soko3-1.lev"; sourceTree = "<group>"; };
-		FBAC43FB298C379300CCFA26 /* Tou-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Tou-strt.lev"; path = "nethack/dat/Tou-strt.lev"; sourceTree = "<group>"; };
-		FBAC43FC298C379300CCFA26 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; name = Makefile; path = nethack/dat/Makefile; sourceTree = "<group>"; };
-		FBAC43FD298C379300CCFA26 /* castle.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = castle.des; path = nethack/dat/castle.des; sourceTree = "<group>"; };
-		FBAC43FE298C379300CCFA26 /* rumors.tru */ = {isa = PBXFileReference; lastKnownFileType = text; name = rumors.tru; path = nethack/dat/rumors.tru; sourceTree = "<group>"; };
-		FBAC43FF298C379300CCFA26 /* minend-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minend-1.lev"; path = "nethack/dat/minend-1.lev"; sourceTree = "<group>"; };
-		FBAC4400298C379300CCFA26 /* tower3.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = tower3.lev; path = nethack/dat/tower3.lev; sourceTree = "<group>"; };
-		FBAC4401298C379300CCFA26 /* minetn-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "minetn-1.lev"; path = "nethack/dat/minetn-1.lev"; sourceTree = "<group>"; };
-		FBAC4402298C379300CCFA26 /* Hea-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Hea-filb.lev"; path = "nethack/dat/Hea-filb.lev"; sourceTree = "<group>"; };
-		FBAC4403298C379300CCFA26 /* hh */ = {isa = PBXFileReference; lastKnownFileType = text; name = hh; path = nethack/dat/hh; sourceTree = "<group>"; };
-		FBAC4404298C379300CCFA26 /* baalz.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = baalz.lev; path = nethack/dat/baalz.lev; sourceTree = "<group>"; };
-		FBAC4405298C379400CCFA26 /* Sam-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sam-strt.lev"; path = "nethack/dat/Sam-strt.lev"; sourceTree = "<group>"; };
-		FBAC4406298C379400CCFA26 /* Cav-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Cav-filb.lev"; path = "nethack/dat/Cav-filb.lev"; sourceTree = "<group>"; };
-		FBAC4407298C379400CCFA26 /* knox.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = knox.des; path = nethack/dat/knox.des; sourceTree = "<group>"; };
-		FBAC4408298C379400CCFA26 /* valley.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = valley.lev; path = nethack/dat/valley.lev; sourceTree = "<group>"; };
-		FBAC4409298C379400CCFA26 /* Wiz-goal.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Wiz-goal.lev"; path = "nethack/dat/Wiz-goal.lev"; sourceTree = "<group>"; };
-		FBAC440A298C379400CCFA26 /* Wiz-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Wiz-strt.lev"; path = "nethack/dat/Wiz-strt.lev"; sourceTree = "<group>"; };
-		FBAC440B298C379400CCFA26 /* opthelp */ = {isa = PBXFileReference; lastKnownFileType = text; name = opthelp; path = nethack/dat/opthelp; sourceTree = "<group>"; };
-		FBAC440C298C379400CCFA26 /* Cav-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Cav-strt.lev"; path = "nethack/dat/Cav-strt.lev"; sourceTree = "<group>"; };
-		FBAC440D298C379400CCFA26 /* Rog-fila.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Rog-fila.lev"; path = "nethack/dat/Rog-fila.lev"; sourceTree = "<group>"; };
-		FBAC440E298C379400CCFA26 /* Wiz-loca.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Wiz-loca.lev"; path = "nethack/dat/Wiz-loca.lev"; sourceTree = "<group>"; };
-		FBAC440F298C379400CCFA26 /* air.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = air.lev; path = nethack/dat/air.lev; sourceTree = "<group>"; };
-		FBAC4410298C379400CCFA26 /* Ran-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ran-filb.lev"; path = "nethack/dat/Ran-filb.lev"; sourceTree = "<group>"; };
-		FBAC4411298C379400CCFA26 /* Samurai.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Samurai.des; path = nethack/dat/Samurai.des; sourceTree = "<group>"; };
-		FBAC4412298C379400CCFA26 /* soko4-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "soko4-2.lev"; path = "nethack/dat/soko4-2.lev"; sourceTree = "<group>"; };
-		FBAC4413298C379400CCFA26 /* bigrm-1.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-1.lev"; path = "nethack/dat/bigrm-1.lev"; sourceTree = "<group>"; };
-		FBAC4414298C379400CCFA26 /* Tourist.des */ = {isa = PBXFileReference; lastKnownFileType = text; name = Tourist.des; path = nethack/dat/Tourist.des; sourceTree = "<group>"; };
-		FBAC4415298C379500CCFA26 /* medusa-4.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "medusa-4.lev"; path = "nethack/dat/medusa-4.lev"; sourceTree = "<group>"; };
-		FBAC4416298C379500CCFA26 /* juiblex.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = juiblex.lev; path = nethack/dat/juiblex.lev; sourceTree = "<group>"; };
-		FBAC4417298C379500CCFA26 /* bigrm-2.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-2.lev"; path = "nethack/dat/bigrm-2.lev"; sourceTree = "<group>"; };
-		FBAC4418298C379500CCFA26 /* Val-filb.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Val-filb.lev"; path = "nethack/dat/Val-filb.lev"; sourceTree = "<group>"; };
-		FBAC4419298C379500CCFA26 /* bigrm-5.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "bigrm-5.lev"; path = "nethack/dat/bigrm-5.lev"; sourceTree = "<group>"; };
-		FBAC441A298C379500CCFA26 /* wizhelp */ = {isa = PBXFileReference; lastKnownFileType = text; name = wizhelp; path = nethack/dat/wizhelp; sourceTree = "<group>"; };
-		FBAC441B298C379500CCFA26 /* Hea-strt.lev */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Hea-strt.lev"; path = "nethack/dat/Hea-strt.lev"; sourceTree = "<group>"; };
 		FBB7FAA41A89364F008F64AD /* Images-2.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Images-2.xcassets"; path = "iNetHack2/Images-2.xcassets"; sourceTree = "<group>"; };
 		FBE5BC262D84F3F30092ACCF /* dawnhack32-anim1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dawnhack32-anim1.png"; sourceTree = "<group>"; };
+		FE2ED949B546F218D40A164A /* Bar-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Bar-fila.lua"; path = "nethack/dat/Bar-fila.lua"; sourceTree = "<group>"; };
+		FEA0DF76182A3E7DA2933514 /* bigrm-7.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "bigrm-7.lua"; path = "nethack/dat/bigrm-7.lua"; sourceTree = "<group>"; };
+		FECAB3B43FFB66DB59EABD80 /* Wiz-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Wiz-fila.lua"; path = "nethack/dat/Wiz-fila.lua"; sourceTree = "<group>"; };
+		FF60EC81D762968F0D98073B /* Kni-fila.lua */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kni-fila.lua"; path = "nethack/dat/Kni-fila.lua"; sourceTree = "<group>"; };
+		FF6745F3B32E30329F31E716 /* usagehlp */ = {isa = PBXFileReference; includeInIndex = 1; name = usagehlp; path = nethack/dat/usagehlp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -872,6 +858,7 @@
 				288765FD0DF74451002DB57D /* CoreGraphics.framework in Frameworks */,
 				9194B2AE1032E48A009BDE61 /* QuartzCore.framework in Frameworks */,
 				43F3397910BD4C6F0054E1A9 /* SystemConfiguration.framework in Frameworks */,
+				8F62A4E1ABAD03A0E89DDAEA /* liblua-5.4.8.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -947,6 +934,7 @@
 				43F33A1510BD59390054E1A9 /* FileLogger.m */,
 				AA5C00012F000001000000B1 /* iNetHackSceneDelegate.h */,
 				AA5C00022F000001000000B3 /* iNetHackSceneDelegate.m */,
+				B35547FE7E675A67D2E8FCE0 /* PlatformImpl.m */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -959,7 +947,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		29B97314FDCFA39411CA2CEA /* CustomTemplate */ = {
+		29B97314FDCFA39411CA2CEA = {
 			isa = PBXGroup;
 			children = (
 				080E96DDFE201D6D7F000001 /* Classes */,
@@ -969,6 +957,7 @@
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
 				FB6CDF352994446700BD5D0E /* iNetHack2-Bridging-Header.h */,
+				87BD6311D2583A92A7701524 /* lib */,
 			);
 			name = CustomTemplate;
 			sourceTree = "<group>";
@@ -978,7 +967,6 @@
 			children = (
 				32CA4F630368D1EE00C91783 /* iNethack_Prefix.pch */,
 				29B97316FDCFA39411CA2CEA /* main.m */,
-				FB6CDF7729944BF400BD5D0E /* lib */,
 			);
 			name = "Other Sources";
 			sourceTree = "<group>";
@@ -1037,6 +1025,7 @@
 				43A103A710B5706E006DD634 /* tiles32.png */,
 				FB6CDF9C29B9C31500BD5D0E /* tiles32classic.png */,
 				43A7B1C9103046EA0083CE1B /* petmark.png */,
+				672A06EC668D548610CB727B /* nevanda5.png */,
 			);
 			path = Tilesets;
 			sourceTree = "<group>";
@@ -1095,7 +1084,6 @@
 				43C0DD260FE79DFE00B63ED3 /* lock.c */,
 				43C0DD270FE79DFE00B63ED3 /* mail.c */,
 				43C0DD280FE79DFE00B63ED3 /* makemon.c */,
-				43C0DD290FE79DFE00B63ED3 /* mapglyph.c */,
 				43C0DD2A0FE79DFE00B63ED3 /* mcastu.c */,
 				43C0DD2B0FE79DFE00B63ED3 /* mhitm.c */,
 				43C0DD2C0FE79DFE00B63ED3 /* mhitu.c */,
@@ -1164,6 +1152,29 @@
 				43C0DD690FE79DFE00B63ED3 /* worn.c */,
 				43C0DD6A0FE79DFE00B63ED3 /* write.c */,
 				43C0DD6B0FE79DFE00B63ED3 /* zap.c */,
+				EBBFFC30778EEA72D85B4EE3 /* calendar.c */,
+				A61694C8691107D615CE48D2 /* cfgfiles.c */,
+				26E4491A89144CEE2A63DEEF /* coloratt.c */,
+				14C38ED4BCA33E4A540D2F9F /* date.c */,
+				C59CDD0DC23693B21C0E5461 /* earlyarg.c */,
+				A5B3A602E26CB6F43556C19F /* getpos.c */,
+				CF7DD902B15C9551385EE1B7 /* glyphs.c */,
+				696BAF03637223ED84C7A552 /* iactions.c */,
+				32336F2447E0C2D200BC0FB4 /* insight.c */,
+				76267EBDF57D16466968C91A /* mdlib.c */,
+				7AEE28EDA921FE3035280AE2 /* nhlobj.c */,
+				B85073C02DDB7EFF9BD89D8E /* nhlsel.c */,
+				4D75313F8C92836698BF05C0 /* nhlua.c */,
+				D91A77CA9F747BBEBB27B167 /* nhmd4.c */,
+				17F5B9402A48F9DBE81E1789 /* report.c */,
+				070F1BC9C127A4A338511184 /* selvar.c */,
+				1087B6214309E63DCEDF1B2B /* sfbase.c */,
+				2F3B2A537B47258585BEFFB0 /* sfstruct.c */,
+				275E9FC75F9C457A7D95F0E7 /* stairs.c */,
+				4BAE6533ECD4029244E6667F /* strutil.c */,
+				647C8FE0DBA5A0CAE5F4EB02 /* symbols.c */,
+				B6C12518B23BC4F7B555F6F9 /* utf8map.c */,
+				832533F60DB61F90B11B8AAF /* wizcmds.c */,
 			);
 			name = src;
 			sourceTree = "<group>";
@@ -1182,14 +1193,11 @@
 				FB6544352984542F002F4737 /* sys.h */,
 				43C0DDDE0FE79E3C00B63ED3 /* artilist.h */,
 				43C0DDDF0FE79E3C00B63ED3 /* attrib.h */,
-				43C0DDE00FE79E3C00B63ED3 /* beconf.h */,
-				43C0DDE10FE79E3C00B63ED3 /* bitmfile.h */,
 				43C0DDE20FE79E3C00B63ED3 /* color.h */,
 				43C0DDE30FE79E3C00B63ED3 /* config.h */,
 				43C0DDE40FE79E3C00B63ED3 /* config1.h */,
 				43C0DDE50FE79E3C00B63ED3 /* coord.h */,
 				43C0DDE60FE79E3C00B63ED3 /* decl.h */,
-				43C0DDE70FE79E3C00B63ED3 /* def_os2.h */,
 				43C0DDE80FE79E3C00B63ED3 /* dgn_file.h */,
 				43C0DDE90FE79E3C00B63ED3 /* display.h */,
 				43C0DDEA0FE79E3C00B63ED3 /* dlb.h */,
@@ -1198,20 +1206,10 @@
 				43C0DDF10FE79E3C00B63ED3 /* extern.h */,
 				43C0DDF20FE79E3C00B63ED3 /* flag.h */,
 				43C0DDF30FE79E3C00B63ED3 /* func_tab.h */,
-				43C0DDF40FE79E3C00B63ED3 /* gem_rsc.h */,
 				43C0DDF50FE79E3C00B63ED3 /* global.h */,
 				43C0DDF60FE79E3C00B63ED3 /* hack.h */,
 				FB654443298641BB002F4737 /* integer.h */,
 				FB6544422986419C002F4737 /* isaac64.h */,
-				43C0DDF70FE79E3C00B63ED3 /* lev.h */,
-				43C0DDF80FE79E3C00B63ED3 /* load_img.h */,
-				43C0DDF90FE79E3C00B63ED3 /* mac-carbon.h */,
-				43C0DDFA0FE79E3C00B63ED3 /* mac-qt.h */,
-				43C0DDFB0FE79E3C00B63ED3 /* mac-term.h */,
-				43C0DDFC0FE79E3C00B63ED3 /* macconf.h */,
-				43C0DDFD0FE79E3C00B63ED3 /* macpopup.h */,
-				43C0DDFE0FE79E3C00B63ED3 /* mactty.h */,
-				43C0DDFF0FE79E3C00B63ED3 /* macwin.h */,
 				43C0DE000FE79E3C00B63ED3 /* mail.h */,
 				43C0DE010FE79E3C00B63ED3 /* mfndpos.h */,
 				43C0DE020FE79E3C00B63ED3 /* micro.h */,
@@ -1220,23 +1218,12 @@
 				43C0DE050FE79E3C00B63ED3 /* mondata.h */,
 				43C0DE060FE79E3C00B63ED3 /* monflag.h */,
 				43C0DE070FE79E3C00B63ED3 /* monst.h */,
-				43C0DE080FE79E3C00B63ED3 /* monsym.h */,
-				43C0DE090FE79E3C00B63ED3 /* mttypriv.h */,
-				43C0DE0B0FE79E3C00B63ED3 /* ntconf.h */,
 				43C0DE0C0FE79E3C00B63ED3 /* obj.h */,
 				43C0DE0D0FE79E3C00B63ED3 /* objclass.h */,
-				43C0DE0E0FE79E3C00B63ED3 /* os2conf.h */,
-				FB65444C29873B84002F4737 /* onames.h */,
 				43C0DE0F0FE79E3C00B63ED3 /* patchlevel.h */,
 				43C0DE100FE79E3C00B63ED3 /* pcconf.h */,
 				43C0DE110FE79E3C00B63ED3 /* permonst.h */,
 				43C0DE120FE79E3C00B63ED3 /* prop.h */,
-				43C0DE130FE79E3C00B63ED3 /* qt_clust.h */,
-				43C0DE140FE79E3C00B63ED3 /* qt_kde0.h */,
-				43C0DE150FE79E3C00B63ED3 /* qt_win.h */,
-				43C0DE160FE79E3C00B63ED3 /* qt_xpms.h */,
-				43C0DE170FE79E3C00B63ED3 /* qtext.h */,
-				43C0DE180FE79E3C00B63ED3 /* qttableview.h */,
 				43C0DE190FE79E3C00B63ED3 /* quest.h */,
 				43C0DE1A0FE79E3C00B63ED3 /* rect.h */,
 				43C0DE1B0FE79E3C00B63ED3 /* region.h */,
@@ -1244,21 +1231,15 @@
 				43C0DE1D0FE79E3C00B63ED3 /* skills.h */,
 				43C0DE1E0FE79E3C00B63ED3 /* sp_lev.h */,
 				43C0DE1F0FE79E3C00B63ED3 /* spell.h */,
-				43C0DE200FE79E3C00B63ED3 /* system.h */,
 				43C0DE210FE79E3C00B63ED3 /* tcap.h */,
 				43C0DE220FE79E3C00B63ED3 /* tile2x11.h */,
 				43C0DE230FE79E3C00B63ED3 /* timeout.h */,
-				43C0DE240FE79E3C00B63ED3 /* tosconf.h */,
 				43C0DE250FE79E3C00B63ED3 /* tradstdc.h */,
-				43C0DE260FE79E3C00B63ED3 /* trampoli.h */,
 				43C0DE270FE79E3C00B63ED3 /* trap.h */,
 				43C0DE280FE79E3C00B63ED3 /* unixconf.h */,
 				43C0DE2A0FE79E3C00B63ED3 /* vision.h */,
 				43C0DE2B0FE79E3C00B63ED3 /* vmsconf.h */,
-				43C0DE2C0FE79E3C00B63ED3 /* wceconf.h */,
 				43C0DE2D0FE79E3C00B63ED3 /* winami.h */,
-				43C0DE2E0FE79E3C00B63ED3 /* wingem.h */,
-				43C0DE2F0FE79E3C00B63ED3 /* winGnome.h */,
 				43C0DE300FE79E3C00B63ED3 /* winprocs.h */,
 				43C0DE310FE79E3C00B63ED3 /* wintty.h */,
 				43C0DE320FE79E3C00B63ED3 /* wintype.h */,
@@ -1267,6 +1248,30 @@
 				43C0DE350FE79E3C00B63ED3 /* xwindowp.h */,
 				43C0DE360FE79E3C00B63ED3 /* you.h */,
 				43C0DE370FE79E3C00B63ED3 /* youprop.h */,
+				9CDDBC40F6CB6ACBA6135BB1 /* cstd.h */,
+				C37856F7C7A6DB25ED4B6A26 /* defsym.h */,
+				D13E7323C3A20195FBF5D0F5 /* fnamesiz.h */,
+				3AB1CB681B84F007D7594651 /* hacklib.h */,
+				529203BD5B4C175228BBCBA5 /* mcastu.h */,
+				7A8259A5C414A37C2B317B10 /* monsters.h */,
+				393AF6B429AA50BF695DA3C0 /* nhlua.h */,
+				947CAB87EF0652ED0BB64C00 /* nhmd4.h */,
+				BAB00365BF3F1623C3382B50 /* nhregex.h */,
+				4E88EA0E34FBE5203CC00C73 /* objects.h */,
+				0D0FC1A533751BD54A3AA631 /* optlist.h */,
+				03E4694A5129BE83C55A8BEA /* savefile.h */,
+				E701B877FE20547BA8C174DB /* seffects.h */,
+				3A44860C2C42EBB91B3C6656 /* selvar.h */,
+				63261C509341EFA3003DEA9E /* sfmacros.h */,
+				61C840930BFC34A6803D1025 /* sfprocs.h */,
+				BDE4A5A77AE77913B9224156 /* sndprocs.h */,
+				3D7CE53AE892F9E98B2BE2D7 /* stairs.h */,
+				20D8314F2B10941DE302B5AD /* sym.h */,
+				1FC855DC7E3B5865FC2F143E /* tileset.h */,
+				A082F96B3056649EFAB3C830 /* warnings.h */,
+				BECA81C58A3D6BA17AF1EFD9 /* weight.h */,
+				E7993F8966DB4B9C85F83B56 /* wincurs.h */,
+				DA8A761545B2AA117C7CC8DC /* windconf.h */,
 			);
 			name = include;
 			path = nethack/include;
@@ -1290,187 +1295,168 @@
 			path = iphone;
 			sourceTree = "<group>";
 		};
+		87BD6311D2583A92A7701524 /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				4A225128E42931143481DA09 /* liblua-5.4.8.a */,
+			);
+			name = lib;
+			path = .;
+			sourceTree = "<group>";
+		};
 		FBAC4443298C37B300CCFA26 /* dat */ = {
 			isa = PBXGroup;
 			children = (
-				FBAC440F298C379400CCFA26 /* air.lev */,
-				FBAC43C6298C379000CCFA26 /* Arc-fila.lev */,
-				FBAC437B298C378B00CCFA26 /* Arc-filb.lev */,
-				FBAC43F3298C379200CCFA26 /* Arc-goal.lev */,
-				FBAC43CF298C379000CCFA26 /* Arc-loca.lev */,
-				FBAC43E1298C379100CCFA26 /* Arc-strt.lev */,
-				FBAC4376298C378A00CCFA26 /* Arch.des */,
-				FBAC43D9298C379100CCFA26 /* asmodeus.lev */,
-				FBAC43BB298C378F00CCFA26 /* astral.lev */,
-				FBAC4404298C379300CCFA26 /* baalz.lev */,
-				FBAC43F0298C379200CCFA26 /* Bar-fila.lev */,
-				FBAC4387298C378C00CCFA26 /* Bar-filb.lev */,
-				FBAC43C7298C379000CCFA26 /* Bar-goal.lev */,
-				FBAC43B7298C378F00CCFA26 /* Bar-loca.lev */,
-				FBAC43DE298C379100CCFA26 /* Bar-strt.lev */,
-				FBAC4385298C378B00CCFA26 /* Barb.des */,
-				FBAC4413298C379400CCFA26 /* bigrm-1.lev */,
-				FBAC4417298C379500CCFA26 /* bigrm-2.lev */,
-				FBAC43DB298C379100CCFA26 /* bigrm-3.lev */,
-				FBAC43AC298C378E00CCFA26 /* bigrm-4.lev */,
-				FBAC4419298C379500CCFA26 /* bigrm-5.lev */,
-				FBAC43F7298C379300CCFA26 /* bigrm-6.lev */,
-				FBAC437D298C378B00CCFA26 /* bigrm-7.lev */,
-				FBAC43EB298C379200CCFA26 /* bigrm-8.lev */,
-				FBAC43B1298C378E00CCFA26 /* bigrm-9.lev */,
-				FBAC4375298C378A00CCFA26 /* bigrm-10.lev */,
-				FBAC43F4298C379300CCFA26 /* bigroom.des */,
-				FBAC43C3298C379000CCFA26 /* bogusmon */,
-				FBAC43C2298C378F00CCFA26 /* bogusmon.txt */,
-				FBAC43FD298C379300CCFA26 /* castle.des */,
-				FBAC4390298C378C00CCFA26 /* castle.lev */,
-				FBAC436E298C378A00CCFA26 /* Cav-fila.lev */,
-				FBAC4406298C379400CCFA26 /* Cav-filb.lev */,
-				FBAC439D298C378D00CCFA26 /* Cav-goal.lev */,
-				FBAC4380298C378B00CCFA26 /* Cav-loca.lev */,
-				FBAC440C298C379400CCFA26 /* Cav-strt.lev */,
-				FBAC43C5298C379000CCFA26 /* Caveman.des */,
-				FBAC437E298C378B00CCFA26 /* cmdhelp */,
-				FBAC43AA298C378E00CCFA26 /* data */,
-				FBAC43D3298C379100CCFA26 /* data.base */,
-				FBAC43BF298C378F00CCFA26 /* dungeon */,
-				FBAC43BE298C378F00CCFA26 /* dungeon.def */,
-				FBAC43C1298C378F00CCFA26 /* dungeon.pdf */,
-				FBAC438A298C378C00CCFA26 /* earth.lev */,
-				FBAC4379298C378B00CCFA26 /* endgame.des */,
-				FBAC4382298C378B00CCFA26 /* engrave */,
-				FBAC43EC298C379200CCFA26 /* engrave.txt */,
-				FBAC43E5298C379200CCFA26 /* epitaph */,
-				FBAC43F9298C379300CCFA26 /* epitaph.txt */,
-				FBAC438E298C378C00CCFA26 /* fakewiz1.lev */,
-				FBAC4378298C378A00CCFA26 /* fakewiz2.lev */,
-				FBAC43A1298C378D00CCFA26 /* fire.lev */,
-				FBAC438C298C378C00CCFA26 /* gehennom.des */,
-				FBAC437F298C378B00CCFA26 /* Hea-fila.lev */,
-				FBAC4402298C379300CCFA26 /* Hea-filb.lev */,
-				FBAC43D5298C379100CCFA26 /* Hea-goal.lev */,
-				FBAC43B5298C378F00CCFA26 /* Hea-loca.lev */,
-				FBAC441B298C379500CCFA26 /* Hea-strt.lev */,
-				FBAC439E298C378D00CCFA26 /* Healer.des */,
-				FBAC43C9298C379000CCFA26 /* help */,
-				FBAC4403298C379300CCFA26 /* hh */,
-				FBAC43A5298C378E00CCFA26 /* history */,
-				FBAC4416298C379500CCFA26 /* juiblex.lev */,
-				FBAC43C8298C379000CCFA26 /* keyhelp */,
-				FBAC43CA298C379000CCFA26 /* Kni-fila.lev */,
-				FBAC439B298C378D00CCFA26 /* Kni-filb.lev */,
-				FBAC438B298C378C00CCFA26 /* Kni-goal.lev */,
-				FBAC43CE298C379000CCFA26 /* Kni-loca.lev */,
-				FBAC438D298C378C00CCFA26 /* Kni-strt.lev */,
-				FBAC4397298C378D00CCFA26 /* Knight.des */,
-				FBAC4407298C379400CCFA26 /* knox.des */,
-				FBAC43DA298C379100CCFA26 /* knox.lev */,
-				FBAC43AB298C378E00CCFA26 /* license */,
-				FBAC43FC298C379300CCFA26 /* Makefile */,
-				FBAC436A298C378A00CCFA26 /* medusa-1.lev */,
-				FBAC43B9298C378F00CCFA26 /* medusa-2.lev */,
-				FBAC43F8298C379300CCFA26 /* medusa-3.lev */,
-				FBAC4415298C379500CCFA26 /* medusa-4.lev */,
-				FBAC43F2298C379200CCFA26 /* medusa.des */,
-				FBAC436F298C378A00CCFA26 /* minefill.lev */,
-				FBAC43FF298C379300CCFA26 /* minend-1.lev */,
-				FBAC4384298C378B00CCFA26 /* minend-2.lev */,
-				FBAC43D6298C379100CCFA26 /* minend-3.lev */,
-				FBAC436C298C378A00CCFA26 /* mines.des */,
-				FBAC4401298C379300CCFA26 /* minetn-1.lev */,
-				FBAC438F298C378C00CCFA26 /* minetn-2.lev */,
-				FBAC43B8298C378F00CCFA26 /* minetn-3.lev */,
-				FBAC43EA298C379200CCFA26 /* minetn-4.lev */,
-				FBAC4383298C378B00CCFA26 /* minetn-5.lev */,
-				FBAC4386298C378B00CCFA26 /* minetn-6.lev */,
-				FBAC43E8298C379200CCFA26 /* minetn-7.lev */,
-				FBAC43E9298C379200CCFA26 /* Mon-fila.lev */,
-				FBAC436D298C378A00CCFA26 /* Mon-filb.lev */,
-				FBAC43DD298C379100CCFA26 /* Mon-goal.lev */,
-				FBAC43CD298C379000CCFA26 /* Mon-loca.lev */,
-				FBAC4393298C378C00CCFA26 /* Mon-strt.lev */,
-				FBAC43B3298C378E00CCFA26 /* Monk.des */,
-				FBAC439F298C378D00CCFA26 /* news */,
-				FBAC43EE298C379200CCFA26 /* nhdat */,
-				FBAC440B298C379400CCFA26 /* opthelp */,
-				FBAC43D7298C379100CCFA26 /* options */,
-				FBAC43EF298C379200CCFA26 /* oracle.des */,
-				FBAC4370298C378A00CCFA26 /* oracle.lev */,
-				FBAC43BD298C378F00CCFA26 /* oracles */,
-				FBAC43AF298C378E00CCFA26 /* oracles.txt */,
-				FBAC43CB298C379000CCFA26 /* orcus.lev */,
-				FBAC43A6298C378E00CCFA26 /* Pri-fila.lev */,
-				FBAC4371298C378A00CCFA26 /* Pri-filb.lev */,
-				FBAC43AE298C378E00CCFA26 /* Pri-goal.lev */,
-				FBAC43D0298C379000CCFA26 /* Pri-loca.lev */,
-				FBAC43A2298C378D00CCFA26 /* Pri-strt.lev */,
-				FBAC4398298C378D00CCFA26 /* Priest.des */,
-				FBAC436B298C378A00CCFA26 /* quest_levs */,
-				FBAC43A7298C378E00CCFA26 /* quest.dat */,
-				FBAC43A3298C378D00CCFA26 /* quest.txt */,
-				FBAC43E2298C379100CCFA26 /* Ran-fila.lev */,
-				FBAC4410298C379400CCFA26 /* Ran-filb.lev */,
-				FBAC43B2298C378E00CCFA26 /* Ran-goal.lev */,
-				FBAC4374298C378A00CCFA26 /* Ran-loca.lev */,
-				FBAC43A9298C378E00CCFA26 /* Ran-strt.lev */,
-				FBAC43BC298C378F00CCFA26 /* Ranger.des */,
-				FBAC440D298C379400CCFA26 /* Rog-fila.lev */,
-				FBAC4377298C378A00CCFA26 /* Rog-filb.lev */,
-				FBAC43DF298C379100CCFA26 /* Rog-goal.lev */,
-				FBAC43A0298C378D00CCFA26 /* Rog-loca.lev */,
-				FBAC43F6298C379300CCFA26 /* Rog-strt.lev */,
-				FBAC43D1298C379000CCFA26 /* Rogue.des */,
-				FBAC43ED298C379200CCFA26 /* rumors */,
-				FBAC43C0298C378F00CCFA26 /* rumors.fal */,
-				FBAC43FE298C379300CCFA26 /* rumors.tru */,
-				FBAC4372298C378A00CCFA26 /* Sam-fila.lev */,
-				FBAC43E7298C379200CCFA26 /* Sam-filb.lev */,
-				FBAC4394298C378C00CCFA26 /* Sam-goal.lev */,
-				FBAC43F1298C379200CCFA26 /* Sam-loca.lev */,
-				FBAC4405298C379400CCFA26 /* Sam-strt.lev */,
-				FBAC4411298C379400CCFA26 /* Samurai.des */,
-				FBAC43E4298C379200CCFA26 /* sanctum.lev */,
-				FBAC43E6298C379200CCFA26 /* soko1-1.lev */,
-				FBAC43E3298C379200CCFA26 /* soko1-2.lev */,
-				FBAC43AD298C378E00CCFA26 /* soko2-1.lev */,
-				FBAC43B0298C378E00CCFA26 /* soko2-2.lev */,
-				FBAC43FA298C379300CCFA26 /* soko3-1.lev */,
-				FBAC4388298C378C00CCFA26 /* soko3-2.lev */,
-				FBAC439A298C378D00CCFA26 /* soko4-1.lev */,
-				FBAC4412298C379400CCFA26 /* soko4-2.lev */,
-				FBAC43B4298C378F00CCFA26 /* sokoban.des */,
-				FBAC4396298C378D00CCFA26 /* spec_levs */,
-				FBAC4399298C378D00CCFA26 /* symbols */,
-				FBAC43D2298C379100CCFA26 /* Tou-fila.lev */,
-				FBAC43BA298C378F00CCFA26 /* Tou-filb.lev */,
-				FBAC4395298C378D00CCFA26 /* Tou-goal.lev */,
-				FBAC437A298C378B00CCFA26 /* Tou-loca.lev */,
-				FBAC43FB298C379300CCFA26 /* Tou-strt.lev */,
-				FBAC4414298C379400CCFA26 /* Tourist.des */,
-				FBAC43DC298C379100CCFA26 /* tower.des */,
-				FBAC4373298C378A00CCFA26 /* tower1.lev */,
-				FBAC43A8298C378E00CCFA26 /* tower2.lev */,
-				FBAC4400298C379300CCFA26 /* tower3.lev */,
-				FBAC43D8298C379100CCFA26 /* tribute */,
-				FBAC439C298C378D00CCFA26 /* Val-fila.lev */,
-				FBAC4418298C379500CCFA26 /* Val-filb.lev */,
-				FBAC4392298C378C00CCFA26 /* Val-goal.lev */,
-				FBAC43C4298C379000CCFA26 /* Val-loca.lev */,
-				FBAC43CC298C379000CCFA26 /* Val-strt.lev */,
-				FBAC43B6298C378F00CCFA26 /* Valkyrie.des */,
-				FBAC4408298C379400CCFA26 /* valley.lev */,
-				FBAC43E0298C379100CCFA26 /* water.lev */,
-				FBAC4389298C378C00CCFA26 /* Wiz-fila.lev */,
-				FBAC437C298C378B00CCFA26 /* Wiz-filb.lev */,
-				FBAC4409298C379400CCFA26 /* Wiz-goal.lev */,
-				FBAC440E298C379400CCFA26 /* Wiz-loca.lev */,
-				FBAC440A298C379400CCFA26 /* Wiz-strt.lev */,
-				FBAC43F5298C379300CCFA26 /* Wizard.des */,
-				FBAC4381298C378B00CCFA26 /* wizard1.lev */,
-				FBAC4391298C378C00CCFA26 /* wizard2.lev */,
-				FBAC43D4298C379100CCFA26 /* wizard3.lev */,
-				FBAC441A298C379500CCFA26 /* wizhelp */,
-				FBAC43A4298C378E00CCFA26 /* yendor.des */,
+				91C5027DA1959897089A8ADC /* help */,
+				45DDA0020EB19C7E8821C994 /* hh */,
+				8E7077685EDA278C8C3AA805 /* cmdhelp */,
+				47DE579F3D0E6FA13419E4A1 /* keyhelp */,
+				E449A6A380D19D4AEB6D5751 /* history */,
+				F25005E7313F0154936AB2AF /* opthelp */,
+				AD6A8B9673C11F647A9F2C9F /* optmenu */,
+				FF6745F3B32E30329F31E716 /* usagehlp */,
+				EBA499647AB6CB1E22A6EF0D /* wizhelp */,
+				44A145268A1E9C32BADE4380 /* license */,
+				B7DF31BD79A9B4915BC1DEB0 /* symbols */,
+				742D22CB1A285AB5246E3D16 /* tribute */,
+				559CF84DB35572AA3BAD59A0 /* data */,
+				D1A8B4CF9405F8101AEFDA73 /* rumors */,
+				EF7C67A6661678EA1861910A /* oracles */,
+				1DF11807971D41B54A87D6C3 /* engrave */,
+				60DF1A1604A5301DC3FF431C /* epitaph */,
+				D46EF75E7CF6D5D256D14E37 /* bogusmon */,
+				78D1536425BDB2A01DE7E4B5 /* options */,
+				E47E8C3199E7B945D69668A3 /* Arc-fila.lua */,
+				3EA235663538EA941E5F2774 /* Arc-filb.lua */,
+				F1449BB0939BBAFFF9031842 /* Arc-goal.lua */,
+				A29E085EC2137C94A5C1AB98 /* Arc-loca.lua */,
+				B23E343F99EB5DE6FD0CE65C /* Arc-strt.lua */,
+				FE2ED949B546F218D40A164A /* Bar-fila.lua */,
+				A01A6566A259AAB49980049E /* Bar-filb.lua */,
+				CAD1D20C2FA13FBEDBCC3E28 /* Bar-goal.lua */,
+				3B102B95ED01CFC434B8F72B /* Bar-loca.lua */,
+				3FEFFC2CD47431A9480C069B /* Bar-strt.lua */,
+				2ACAA688B1EBF9859717E1C7 /* Cav-fila.lua */,
+				2A207282CFD8B4E04996C331 /* Cav-filb.lua */,
+				C38E633EE175167255C4C1DB /* Cav-goal.lua */,
+				43DA20DFB93BF60DAA9D3AF7 /* Cav-loca.lua */,
+				E3808BD1629EBD1E2D8719DD /* Cav-strt.lua */,
+				6034B76CE78A9D327C8EC1A3 /* Hea-fila.lua */,
+				1FF6D2B6BB6EE8C27547ED1E /* Hea-filb.lua */,
+				078275CE4F8BF6943C37819C /* Hea-goal.lua */,
+				54012B730CC655FB886C78A9 /* Hea-loca.lua */,
+				E7FA9534D8FC1A2BFA64A18B /* Hea-strt.lua */,
+				FF60EC81D762968F0D98073B /* Kni-fila.lua */,
+				D98D706CCC340BBA86CE05D3 /* Kni-filb.lua */,
+				8C0693822F35FB26AB9DD523 /* Kni-goal.lua */,
+				DEBFCF43CBC039A20082E830 /* Kni-loca.lua */,
+				CEE03C34F5873733FDF0E796 /* Kni-strt.lua */,
+				2090480FC6B0B288FD158543 /* Mon-fila.lua */,
+				DF0BED0107A656DB8A086A5C /* Mon-filb.lua */,
+				0866FFB287AC19CA1CFDE1EE /* Mon-goal.lua */,
+				1A398D275347EA7A3A2F15D0 /* Mon-loca.lua */,
+				67C3069C76F82BBBE0DBA8AE /* Mon-strt.lua */,
+				572DE7825427A31911D940DC /* Pri-fila.lua */,
+				6007258B75A8DB36A523B019 /* Pri-filb.lua */,
+				22E0B514AE996EDEDC6DEA06 /* Pri-goal.lua */,
+				00B809B9AB30C9139509C8F2 /* Pri-loca.lua */,
+				665C8DB88367A5BB9B752C3A /* Pri-strt.lua */,
+				D7D90D625BBB4697EAA7329E /* Ran-fila.lua */,
+				4935FF66CE452929A8BAEA38 /* Ran-filb.lua */,
+				1E2376DE78A384DF4750210D /* Ran-goal.lua */,
+				A48B2FADE4DE37E1BA9C069C /* Ran-loca.lua */,
+				1A3BBA7B952D5FC150B4898C /* Ran-strt.lua */,
+				35E196A9A12576EBF36E6430 /* Rog-fila.lua */,
+				34B2E5A14633EFC804090EF5 /* Rog-filb.lua */,
+				1C83688436171CF242C746A0 /* Rog-goal.lua */,
+				F5FF5743CAF2902AC98A2BB0 /* Rog-loca.lua */,
+				97D2976FDE71BA32EAA7FC46 /* Rog-strt.lua */,
+				F4C74EB0DBACBF7041A98739 /* Sam-fila.lua */,
+				2E5650418D5FF7D7535C52C7 /* Sam-filb.lua */,
+				F2FC60FE2FACC08BC667AE50 /* Sam-goal.lua */,
+				B42544AB9508E697F6F94593 /* Sam-loca.lua */,
+				26D6F1CB7AB646DE8F7D4FFF /* Sam-strt.lua */,
+				F7C3B37018D38C1EDC9C7429 /* Tou-fila.lua */,
+				8C6622B36EAAE73DB5CEE336 /* Tou-filb.lua */,
+				DBCA558CC76E5BDE04AEE40A /* Tou-goal.lua */,
+				D8B79F1B1550207C26F19405 /* Tou-loca.lua */,
+				E54D7808A341BC3E370D0626 /* Tou-strt.lua */,
+				86DEA51EF2E96AA826DE202E /* Val-fila.lua */,
+				CE27B8F2C662871ED7E3D777 /* Val-filb.lua */,
+				8BA75F4F5EFC319A2568327F /* Val-goal.lua */,
+				9BF17345758C8ED81B2D00A0 /* Val-loca.lua */,
+				9B8B133A4199C424EE3D2307 /* Val-strt.lua */,
+				FECAB3B43FFB66DB59EABD80 /* Wiz-fila.lua */,
+				17C0E20E5D8CB3732078FAD2 /* Wiz-filb.lua */,
+				3222381A86AF328BC5EBA8E1 /* Wiz-goal.lua */,
+				C1212F963D2DC79B874A6484 /* Wiz-loca.lua */,
+				2A253561DA1CD251DD898842 /* Wiz-strt.lua */,
+				6C13F7910C57985CB48C3FDD /* air.lua */,
+				74E9F70B1C566E6A2423E274 /* asmodeus.lua */,
+				65DC8BB764F8F60398D2C72D /* astral.lua */,
+				7D769F194D71F631B6858C05 /* baalz.lua */,
+				CCB203D1F83549D0E52892C5 /* bigrm-1.lua */,
+				443FC549D77AFB9FAD4671AA /* bigrm-10.lua */,
+				DE90BBB8EA410FED41F49DA6 /* bigrm-11.lua */,
+				66402FB3374802F82FD5F8AE /* bigrm-12.lua */,
+				7947F4E28D1A3FB1DF677C1D /* bigrm-13.lua */,
+				197827184A9198B51D3F8C74 /* bigrm-2.lua */,
+				041326D4D911E2B3B3C192A7 /* bigrm-3.lua */,
+				43A9FECD0F23C8134955D927 /* bigrm-4.lua */,
+				A34177E4B525C967DF30975A /* bigrm-5.lua */,
+				4BB0D71747B2E42DA8AD2A14 /* bigrm-6.lua */,
+				FEA0DF76182A3E7DA2933514 /* bigrm-7.lua */,
+				C012CEFFBB2533FCEA4CBFC5 /* bigrm-8.lua */,
+				5456395C816C56540B1C6A38 /* bigrm-9.lua */,
+				78DFE74A3B54602EE23AB740 /* castle.lua */,
+				8939973CD36C136A9CF3119F /* dungeon.lua */,
+				1E408905FDB74DDCE7CFBE47 /* earth.lua */,
+				3E4FE35BFE1238DFCC82C0CA /* fakewiz1.lua */,
+				658C5750133E97D15C72C6FF /* fakewiz2.lua */,
+				654A22FA42E8F3C7FC5D64FE /* fire.lua */,
+				9824DC21A5A5114A2F54B6D4 /* hellfill.lua */,
+				3CF48F947EC8C696897F46D5 /* juiblex.lua */,
+				B811784935CEE8C18AEC75EE /* knox.lua */,
+				BB2D0AC40111C83C63B612B8 /* medusa-1.lua */,
+				6C6864BF08BBD7B20E72D591 /* medusa-2.lua */,
+				9A5B5FB652DE9FE160AF7044 /* medusa-3.lua */,
+				7D569E8C4D266EA22EC077C0 /* medusa-4.lua */,
+				B639204A85C72DF2C331B0EA /* minefill.lua */,
+				A4FA40A5A1AF37E588DE4DD7 /* minend-1.lua */,
+				0382D94602DFF866F6934D35 /* minend-2.lua */,
+				989A2DC933D14B7EA37D7868 /* minend-3.lua */,
+				AC73C6C107DE8467559F56CE /* minetn-1.lua */,
+				9A6701872553C9A7B597E857 /* minetn-2.lua */,
+				24F338792175F4A86F46555F /* minetn-3.lua */,
+				CB893D41520A306C1AFA9CD9 /* minetn-4.lua */,
+				EEAC3EDF6291F6D6A413D833 /* minetn-5.lua */,
+				AD3BDD7EE65AC697C22C2FBF /* minetn-6.lua */,
+				EF3612D06F0C84564A322655 /* minetn-7.lua */,
+				13E3EA43B69C073D43F2AC90 /* nhcore.lua */,
+				F34F132A11FC6C8416D16AC3 /* nhlib.lua */,
+				C29136EAEF39622DD1734665 /* oracle.lua */,
+				4C1E8FB6027C39D914728445 /* orcus.lua */,
+				317C19B74D8059614A03E386 /* quest.lua */,
+				F5C932C52396334BA6532EBD /* sanctum.lua */,
+				0B0CD923C2D6E434A6D1A1FE /* soko1-1.lua */,
+				D24855A13BB71318C9F5E866 /* soko1-2.lua */,
+				BB1360E6DB45CCA8A8D50581 /* soko2-1.lua */,
+				AF47A5B713A120C004577E93 /* soko2-2.lua */,
+				0A97EB5D42B8E2118FFEEB64 /* soko3-1.lua */,
+				69488405FD93856018922408 /* soko3-2.lua */,
+				94BBAAB8BCF45F13FBE933BE /* soko4-1.lua */,
+				A215F8F7C6DCD8045AFF5874 /* soko4-2.lua */,
+				1A878541A723C2843647D6C5 /* themerms.lua */,
+				A86AAD1C2930E9E1FF292959 /* tower1.lua */,
+				DE678E71B0DED206E9F2EBB3 /* tower2.lua */,
+				41B7EC67190428B5A8848134 /* tower3.lua */,
+				80F645575A857C6F6CF15559 /* tut-1.lua */,
+				DB5481F0E84DE1EB0C9AAFB4 /* tut-2.lua */,
+				A8F6552FB4FF1472C65AD4C3 /* valley.lua */,
+				F9FC3B2864C76A2BDD22CD7C /* water.lua */,
+				71B32B7EB6C8373B3290AE0A /* wizard1.lua */,
+				30E29685EE6437568BA14F48 /* wizard2.lua */,
+				ED674B8C8F6DF21D94834427 /* wizard3.lua */,
 			);
 			name = dat;
 			sourceTree = "<group>";
@@ -1517,7 +1503,8 @@
 				en,
 				Base,
 			);
-			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
+			mainGroup = 29B97314FDCFA39411CA2CEA;
+			productRefGroup = 19C28FACFE9D520D11CA2CBB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -1533,187 +1520,8 @@
 			files = (
 				FBE5BC272D84F3F30092ACCF /* dawnhack32-anim1.png in Resources */,
 				FB6CDF992996977600BD5D0E /* Px437_IBM_VGA_8x16.ttf in Resources */,
-				FBAC4445298C5FAC00CCFA26 /* air.lev in Resources */,
-				FBAC4446298C5FAC00CCFA26 /* Arc-fila.lev in Resources */,
-				FBAC4447298C5FAC00CCFA26 /* Arc-filb.lev in Resources */,
-				FBAC4448298C5FAC00CCFA26 /* Arc-goal.lev in Resources */,
-				FBAC4449298C5FAC00CCFA26 /* Arc-loca.lev in Resources */,
-				FBAC444A298C5FAC00CCFA26 /* Arc-strt.lev in Resources */,
-				FBAC444B298C5FAC00CCFA26 /* asmodeus.lev in Resources */,
-				FBAC444C298C5FAC00CCFA26 /* astral.lev in Resources */,
-				FBAC444D298C5FAC00CCFA26 /* baalz.lev in Resources */,
-				FBAC444E298C5FAC00CCFA26 /* Bar-fila.lev in Resources */,
-				FBAC444F298C5FAC00CCFA26 /* Bar-filb.lev in Resources */,
-				FBAC4450298C5FAC00CCFA26 /* Bar-goal.lev in Resources */,
-				FBAC4451298C5FAC00CCFA26 /* Bar-loca.lev in Resources */,
-				FBAC4452298C5FAC00CCFA26 /* Bar-strt.lev in Resources */,
-				FBAC4453298C5FAC00CCFA26 /* bigrm-1.lev in Resources */,
-				FBAC4454298C5FAC00CCFA26 /* bigrm-2.lev in Resources */,
-				FBAC4455298C5FAC00CCFA26 /* bigrm-3.lev in Resources */,
-				FBAC4456298C5FAC00CCFA26 /* bigrm-4.lev in Resources */,
-				FBAC4457298C5FAC00CCFA26 /* bigrm-5.lev in Resources */,
-				FBAC4458298C5FAC00CCFA26 /* bigroom.des in Resources */,
-				FBAC4459298C5FAC00CCFA26 /* castle.lev in Resources */,
-				FBAC445A298C5FAC00CCFA26 /* Cav-fila.lev in Resources */,
-				FBAC445B298C5FAC00CCFA26 /* Cav-filb.lev in Resources */,
-				FBAC445C298C5FAC00CCFA26 /* Cav-goal.lev in Resources */,
-				FBAC445D298C5FAC00CCFA26 /* Cav-loca.lev in Resources */,
 				FB6CDF9D29B9C31A00BD5D0E /* tiles32classic.png in Resources */,
-				FBAC445E298C5FAC00CCFA26 /* Cav-strt.lev in Resources */,
-				FBAC445F298C5FAC00CCFA26 /* cmdhelp in Resources */,
-				FBAC4460298C5FAC00CCFA26 /* data in Resources */,
-				FBAC4461298C5FAC00CCFA26 /* data.base in Resources */,
-				FBAC4462298C5FAC00CCFA26 /* dungeon in Resources */,
-				FBAC4463298C5FAC00CCFA26 /* dungeon.def in Resources */,
-				FBAC4464298C5FAC00CCFA26 /* dungeon.pdf in Resources */,
-				FBAC4465298C5FAC00CCFA26 /* earth.lev in Resources */,
-				FBAC4466298C5FAC00CCFA26 /* fakewiz1.lev in Resources */,
-				FBAC4467298C5FAC00CCFA26 /* fakewiz2.lev in Resources */,
-				FBAC4468298C5FAC00CCFA26 /* fire.lev in Resources */,
-				FBAC4469298C5FAC00CCFA26 /* gehennom.des in Resources */,
-				FBAC446A298C5FAC00CCFA26 /* Hea-fila.lev in Resources */,
-				FBAC446B298C5FAC00CCFA26 /* Hea-filb.lev in Resources */,
-				FBAC446C298C5FAC00CCFA26 /* Hea-goal.lev in Resources */,
-				FBAC446D298C5FAC00CCFA26 /* Hea-loca.lev in Resources */,
-				FBAC446E298C5FAC00CCFA26 /* Hea-strt.lev in Resources */,
-				FB6CDF7829944BF400BD5D0E /* lib in Resources */,
-				FBAC446F298C5FAC00CCFA26 /* help in Resources */,
-				FBAC4470298C5FAC00CCFA26 /* hh in Resources */,
-				FBAC4471298C5FAC00CCFA26 /* history in Resources */,
-				FBAC4472298C5FAC00CCFA26 /* juiblex.lev in Resources */,
-				FBAC4473298C5FAC00CCFA26 /* Kni-fila.lev in Resources */,
-				FBAC4474298C5FAC00CCFA26 /* Kni-filb.lev in Resources */,
-				FBAC4475298C5FAC00CCFA26 /* Kni-goal.lev in Resources */,
-				FBAC4476298C5FAC00CCFA26 /* Kni-loca.lev in Resources */,
-				FBAC4477298C5FAC00CCFA26 /* Kni-strt.lev in Resources */,
-				FBAC4478298C5FAC00CCFA26 /* knox.lev in Resources */,
-				FBAC4479298C5FAC00CCFA26 /* license in Resources */,
-				FBAC447A298C5FAC00CCFA26 /* medusa-1.lev in Resources */,
-				FBAC447B298C5FAC00CCFA26 /* medusa-2.lev in Resources */,
-				FBAC447C298C5FAC00CCFA26 /* minefill.lev in Resources */,
-				FBAC447D298C5FAC00CCFA26 /* minend-1.lev in Resources */,
-				FBAC447E298C5FAC00CCFA26 /* minend-2.lev in Resources */,
-				FBAC447F298C5FAC00CCFA26 /* minend-3.lev in Resources */,
-				FBAC4480298C5FAC00CCFA26 /* minetn-1.lev in Resources */,
-				FBAC4481298C5FAC00CCFA26 /* minetn-2.lev in Resources */,
-				FBAC4482298C5FAC00CCFA26 /* minetn-3.lev in Resources */,
-				FBAC4483298C5FAC00CCFA26 /* minetn-4.lev in Resources */,
-				FBAC4484298C5FAC00CCFA26 /* minetn-5.lev in Resources */,
-				FBAC4485298C5FAC00CCFA26 /* minetn-6.lev in Resources */,
-				FBAC4486298C5FAC00CCFA26 /* minetn-7.lev in Resources */,
-				FBAC4487298C5FAC00CCFA26 /* Mon-fila.lev in Resources */,
-				FBAC4488298C5FAC00CCFA26 /* Mon-filb.lev in Resources */,
-				FBAC4489298C5FAC00CCFA26 /* Mon-goal.lev in Resources */,
-				FBAC448A298C5FAC00CCFA26 /* Mon-loca.lev in Resources */,
-				FBAC448B298C5FAC00CCFA26 /* Mon-strt.lev in Resources */,
-				FBAC448C298C5FAC00CCFA26 /* news in Resources */,
-				FBAC448D298C5FAC00CCFA26 /* opthelp in Resources */,
-				FBAC448E298C5FAC00CCFA26 /* options in Resources */,
-				FBAC448F298C5FAC00CCFA26 /* oracle.lev in Resources */,
-				FBAC4490298C5FAC00CCFA26 /* oracles in Resources */,
-				FBAC4491298C5FAC00CCFA26 /* oracles.txt in Resources */,
-				FBAC4492298C5FAC00CCFA26 /* orcus.lev in Resources */,
-				FBAC4493298C5FAC00CCFA26 /* Pri-fila.lev in Resources */,
-				FBAC4494298C5FAC00CCFA26 /* Pri-filb.lev in Resources */,
-				FBAC4495298C5FAC00CCFA26 /* Pri-goal.lev in Resources */,
-				FBAC4496298C5FAC00CCFA26 /* Pri-loca.lev in Resources */,
-				FBAC4497298C5FAC00CCFA26 /* Pri-strt.lev in Resources */,
-				FBAC4498298C5FAC00CCFA26 /* quest_levs in Resources */,
-				FBAC4499298C5FAC00CCFA26 /* quest.dat in Resources */,
-				FBAC449A298C5FAC00CCFA26 /* quest.txt in Resources */,
-				FBAC449B298C5FAC00CCFA26 /* Ran-fila.lev in Resources */,
-				FBAC449C298C5FAC00CCFA26 /* Ran-filb.lev in Resources */,
-				FBAC449D298C5FAC00CCFA26 /* Ran-goal.lev in Resources */,
-				FBAC449E298C5FAC00CCFA26 /* Ran-loca.lev in Resources */,
-				FBAC449F298C5FAC00CCFA26 /* Ran-strt.lev in Resources */,
-				FBAC44A0298C5FAC00CCFA26 /* Rog-fila.lev in Resources */,
-				FBAC44A1298C5FAC00CCFA26 /* Rog-filb.lev in Resources */,
-				FBAC44A2298C5FAC00CCFA26 /* Rog-goal.lev in Resources */,
-				FBAC44A3298C5FAC00CCFA26 /* Rog-loca.lev in Resources */,
-				FBAC44A4298C5FAC00CCFA26 /* Rog-strt.lev in Resources */,
-				FBAC44A5298C5FAC00CCFA26 /* rumors in Resources */,
-				FBAC44A6298C5FAC00CCFA26 /* rumors.fal in Resources */,
-				FBAC44A7298C5FAC00CCFA26 /* rumors.tru in Resources */,
-				FBAC44A8298C5FAC00CCFA26 /* Sam-fila.lev in Resources */,
-				FBAC44A9298C5FAC00CCFA26 /* Sam-filb.lev in Resources */,
 				FB76CA252D53BB5500DF971A /* dawnhack32-anim.png in Resources */,
-				FBAC44AA298C5FAC00CCFA26 /* Sam-goal.lev in Resources */,
-				FBAC44AB298C5FAC00CCFA26 /* Sam-loca.lev in Resources */,
-				FBAC44AC298C5FAC00CCFA26 /* Sam-strt.lev in Resources */,
-				FBAC44AD298C5FAC00CCFA26 /* sanctum.lev in Resources */,
-				FBAC44AE298C5FAC00CCFA26 /* soko1-1.lev in Resources */,
-				FBAC44AF298C5FAC00CCFA26 /* soko1-2.lev in Resources */,
-				FBAC44B0298C5FAD00CCFA26 /* soko2-1.lev in Resources */,
-				FBAC44B1298C5FAD00CCFA26 /* soko2-2.lev in Resources */,
-				FBAC44B2298C5FAD00CCFA26 /* soko3-1.lev in Resources */,
-				FBAC44B3298C5FAD00CCFA26 /* soko3-2.lev in Resources */,
-				FBAC44B4298C5FAD00CCFA26 /* soko4-1.lev in Resources */,
-				FBAC44B5298C5FAD00CCFA26 /* soko4-2.lev in Resources */,
-				FBAC44B6298C5FAD00CCFA26 /* spec_levs in Resources */,
-				FBAC44B7298C5FAD00CCFA26 /* Tou-fila.lev in Resources */,
-				FBAC44B8298C5FAD00CCFA26 /* Tou-filb.lev in Resources */,
-				FBAC44B9298C5FAD00CCFA26 /* Tou-goal.lev in Resources */,
-				FBAC44BA298C5FAD00CCFA26 /* Tou-loca.lev in Resources */,
-				FBAC44BB298C5FAD00CCFA26 /* Tou-strt.lev in Resources */,
-				FBAC44BC298C5FAD00CCFA26 /* tower1.lev in Resources */,
-				FBAC44BD298C5FAD00CCFA26 /* tower2.lev in Resources */,
-				FBAC44BE298C5FAD00CCFA26 /* tower3.lev in Resources */,
-				FBAC44BF298C5FAD00CCFA26 /* Val-fila.lev in Resources */,
-				FBAC44C0298C5FAD00CCFA26 /* Val-goal.lev in Resources */,
-				FBAC44C1298C5FAD00CCFA26 /* Val-loca.lev in Resources */,
-				FBAC44C2298C5FAD00CCFA26 /* Val-strt.lev in Resources */,
-				FBAC44C3298C5FAD00CCFA26 /* valley.lev in Resources */,
-				FBAC44C4298C5FAD00CCFA26 /* water.lev in Resources */,
-				FBAC44C5298C5FAD00CCFA26 /* Wiz-fila.lev in Resources */,
-				FBAC44C6298C5FAD00CCFA26 /* Wiz-filb.lev in Resources */,
-				FBAC44C7298C5FAD00CCFA26 /* Wiz-goal.lev in Resources */,
-				FBAC44C8298C5FAD00CCFA26 /* Wiz-loca.lev in Resources */,
-				FBAC44C9298C5FAD00CCFA26 /* Wiz-strt.lev in Resources */,
-				FBAC44CA298C5FAD00CCFA26 /* Wizard.des in Resources */,
-				FBAC44CB298C5FAD00CCFA26 /* wizard1.lev in Resources */,
-				FBAC44CC298C5FAD00CCFA26 /* wizard2.lev in Resources */,
-				FBAC44CD298C5FAD00CCFA26 /* wizard3.lev in Resources */,
-				FBAC44CE298C5FAD00CCFA26 /* wizhelp in Resources */,
-				FBAC4444298C5F7700CCFA26 /* Val-filb.lev in Resources */,
-				FBAC441C298C379500CCFA26 /* mines.des in Resources */,
-				FBAC441D298C379500CCFA26 /* bigrm-10.lev in Resources */,
-				FBAC441E298C379500CCFA26 /* Arch.des in Resources */,
-				FBAC441F298C379500CCFA26 /* endgame.des in Resources */,
-				FBAC4420298C379500CCFA26 /* bigrm-7.lev in Resources */,
-				FBAC4421298C379500CCFA26 /* engrave in Resources */,
-				FBAC4422298C379500CCFA26 /* Barb.des in Resources */,
-				FBAC4423298C379500CCFA26 /* Knight.des in Resources */,
-				FBAC4424298C379500CCFA26 /* Priest.des in Resources */,
-				FBAC4425298C379500CCFA26 /* symbols in Resources */,
-				FBAC4426298C379500CCFA26 /* Healer.des in Resources */,
-				FBAC4427298C379500CCFA26 /* yendor.des in Resources */,
-				FBAC4428298C379500CCFA26 /* bigrm-9.lev in Resources */,
-				FBAC4429298C379500CCFA26 /* Monk.des in Resources */,
-				FBAC442A298C379500CCFA26 /* sokoban.des in Resources */,
-				FBAC442B298C379500CCFA26 /* Valkyrie.des in Resources */,
-				FBAC442C298C379500CCFA26 /* Ranger.des in Resources */,
-				FBAC442D298C379500CCFA26 /* bogusmon.txt in Resources */,
-				FBAC442E298C379500CCFA26 /* bogusmon in Resources */,
-				FBAC442F298C379500CCFA26 /* Caveman.des in Resources */,
-				FBAC4430298C379500CCFA26 /* keyhelp in Resources */,
-				FBAC4431298C379500CCFA26 /* Rogue.des in Resources */,
-				FBAC4432298C379500CCFA26 /* tribute in Resources */,
-				FBAC4433298C379500CCFA26 /* tower.des in Resources */,
-				FBAC4434298C379500CCFA26 /* epitaph in Resources */,
-				FBAC4435298C379500CCFA26 /* bigrm-8.lev in Resources */,
-				FBAC4436298C379500CCFA26 /* engrave.txt in Resources */,
-				FBAC4437298C379500CCFA26 /* nhdat in Resources */,
-				FBAC4438298C379500CCFA26 /* oracle.des in Resources */,
-				FBAC4439298C379500CCFA26 /* medusa.des in Resources */,
-				FBAC443A298C379500CCFA26 /* bigrm-6.lev in Resources */,
-				FBAC443B298C379500CCFA26 /* medusa-3.lev in Resources */,
-				FBAC443C298C379500CCFA26 /* epitaph.txt in Resources */,
-				FBAC443D298C379500CCFA26 /* Makefile in Resources */,
-				FBAC443E298C379500CCFA26 /* castle.des in Resources */,
-				FBAC443F298C379600CCFA26 /* knox.des in Resources */,
-				FBAC4440298C379600CCFA26 /* Samurai.des in Resources */,
-				FBAC4441298C379600CCFA26 /* Tourist.des in Resources */,
-				FBAC4442298C379600CCFA26 /* medusa-4.lev in Resources */,
 				28AD733F0D9D9553002E5188 /* MainWindow.xib in Resources */,
 				43DD07B20FF4C64100580249 /* MainView.xib in Resources */,
 				FB65445829884A98002F4737 /* chozo32b.png in Resources */,
@@ -1739,6 +1547,157 @@
 				43AFFC22103FE53500DCC8C1 /* ItemAmountView.xib in Resources */,
 				43DC336B1070CD1C00FBCE71 /* MainMenuView.xib in Resources */,
 				43A103AC10B5706E006DD634 /* tiles32.png in Resources */,
+				51FB19931D62E032AC3EFA33 /* help in Resources */,
+				B2E0D0B2FE46FBB39514292B /* hh in Resources */,
+				1B6E251B1127371A86907342 /* cmdhelp in Resources */,
+				294EB0BD0E74301E89402E53 /* keyhelp in Resources */,
+				7DB7F0DB589EE330935734AB /* history in Resources */,
+				B2810725BC10EBFCD3D3DD21 /* opthelp in Resources */,
+				16379EFE69160AA70ED53722 /* optmenu in Resources */,
+				5CF418335AD60F51658F3CA5 /* usagehlp in Resources */,
+				CF4AE9883E39E17091CF071B /* wizhelp in Resources */,
+				446578EFD9A29C089AC08FD3 /* license in Resources */,
+				4CAC51760FE82F5F11682E21 /* symbols in Resources */,
+				2E6B3D04A4641C1528BD6222 /* tribute in Resources */,
+				12CDD091606933C2AE995E9B /* data in Resources */,
+				54A815E99C390BF826135104 /* rumors in Resources */,
+				0EFA81E106E2418FA1E22E60 /* oracles in Resources */,
+				2298474CD9071C4DEADAD99A /* engrave in Resources */,
+				403140F7D43AE1BBD94847DB /* epitaph in Resources */,
+				769F57743865FDF56BCCB2A6 /* bogusmon in Resources */,
+				F858CF76FF2AC238790D0709 /* options in Resources */,
+				0CAED14D315AA39DAD4C3148 /* Arc-fila.lua in Resources */,
+				E0202BEC4D538AD1DAA3721B /* Arc-filb.lua in Resources */,
+				C5BA7E3B5BE60E33A172BF0E /* Arc-goal.lua in Resources */,
+				32254F4AC002F7C3F5835AF5 /* Arc-loca.lua in Resources */,
+				9B0C2DEB80CD176C77E036F0 /* Arc-strt.lua in Resources */,
+				2B8692B8E16FB0C4EF225BC6 /* Bar-fila.lua in Resources */,
+				4B49BB5E2638ADF904C9F6CF /* Bar-filb.lua in Resources */,
+				C840173A1853A7EE1E0738BE /* Bar-goal.lua in Resources */,
+				C4B1476F0E4D0A6C90862420 /* Bar-loca.lua in Resources */,
+				456421A3D4A99C054AAD8845 /* Bar-strt.lua in Resources */,
+				A9F8CA6EC005C2924A4DC58C /* Cav-fila.lua in Resources */,
+				BAE7FE5C4180982AA9899312 /* Cav-filb.lua in Resources */,
+				76CAE98FA2CFFE388DC311C1 /* Cav-goal.lua in Resources */,
+				9E8E62A76BDA72C643FA6D8E /* Cav-loca.lua in Resources */,
+				51D1C45C182307F7827CEF83 /* Cav-strt.lua in Resources */,
+				7B591D8DA0431DBCFF83FF82 /* Hea-fila.lua in Resources */,
+				1B8DE052B1972E3CA65231B3 /* Hea-filb.lua in Resources */,
+				647CEC99B3448B01B8F93511 /* Hea-goal.lua in Resources */,
+				6B1F3CF4C4E75AE68F37187A /* Hea-loca.lua in Resources */,
+				2BFB4036343156ABE65B3E06 /* Hea-strt.lua in Resources */,
+				704BDCD1133F31918375225B /* Kni-fila.lua in Resources */,
+				1C2F455885C2E10FC046E921 /* Kni-filb.lua in Resources */,
+				6A4F70A78672C79EA1BE9A22 /* Kni-goal.lua in Resources */,
+				A0E1E5FF3F67A9F81883C8EB /* Kni-loca.lua in Resources */,
+				9E0FA081C05863B891E912CC /* Kni-strt.lua in Resources */,
+				EA7BB8D72AE6D1659E73CA07 /* Mon-fila.lua in Resources */,
+				47FD32007C66FA0A3E5EB6A2 /* Mon-filb.lua in Resources */,
+				7F69BBAD8F9A90F104C36FFD /* Mon-goal.lua in Resources */,
+				C4CBC9265FA4DB103FD197D6 /* Mon-loca.lua in Resources */,
+				E0CE59D89BD1003DFAE1F015 /* Mon-strt.lua in Resources */,
+				52C9C739EA668B715B0BD936 /* Pri-fila.lua in Resources */,
+				6B9B4C022AC93BEC625F4152 /* Pri-filb.lua in Resources */,
+				5908847EB391A68EE41E21F2 /* Pri-goal.lua in Resources */,
+				72F793D8C0DC5928D910D1DE /* Pri-loca.lua in Resources */,
+				7254754B89364A6118D109D8 /* Pri-strt.lua in Resources */,
+				A9CD58CFAA8D36D0ACDE571B /* Ran-fila.lua in Resources */,
+				AEF3F2E8E3F835C01AB02B0C /* Ran-filb.lua in Resources */,
+				B3C0029B58A6C64262BE0010 /* Ran-goal.lua in Resources */,
+				9F9928080C96FE75E9B1208B /* Ran-loca.lua in Resources */,
+				6C57B1715EAE96E6C2BE2668 /* Ran-strt.lua in Resources */,
+				1F9F8195EC124E6DF2957FF6 /* Rog-fila.lua in Resources */,
+				4108446026FEA8E4F8B54241 /* Rog-filb.lua in Resources */,
+				94784AA478541D8E826306C9 /* Rog-goal.lua in Resources */,
+				B89941740D7968276DF80E01 /* Rog-loca.lua in Resources */,
+				87202CB3F67ED2EF2EA5C788 /* Rog-strt.lua in Resources */,
+				B6F5922A056F62E1984EABED /* Sam-fila.lua in Resources */,
+				3F72552F220C8B155DA042F0 /* Sam-filb.lua in Resources */,
+				4D2DB68B00236F36FFC1D4FE /* Sam-goal.lua in Resources */,
+				BDFA20CA0462C06AA4F30AFC /* Sam-loca.lua in Resources */,
+				8594A439E541BF229E0447DA /* Sam-strt.lua in Resources */,
+				18C5835BB6BE3CB0A979AEB6 /* Tou-fila.lua in Resources */,
+				51433CE74845C52E713EC802 /* Tou-filb.lua in Resources */,
+				64A0892EE1D43FF00A2F5423 /* Tou-goal.lua in Resources */,
+				E10EA282166762B5156FD9A9 /* Tou-loca.lua in Resources */,
+				920FCE37AC2BDA92F08EE045 /* Tou-strt.lua in Resources */,
+				705067F14AEC155621D7A0C3 /* Val-fila.lua in Resources */,
+				B3AAE76E93396675CB7C57F5 /* Val-filb.lua in Resources */,
+				76EB45BB30415BD1AD389EA3 /* Val-goal.lua in Resources */,
+				7BD46D2E5510162085E341EE /* Val-loca.lua in Resources */,
+				2A36A4530C80FE3A08878F88 /* Val-strt.lua in Resources */,
+				9A2ED497CC448AABEA99ED83 /* Wiz-fila.lua in Resources */,
+				B368EBE4D340EF089BDF4E25 /* Wiz-filb.lua in Resources */,
+				F84056950B0360E9AA2ACF84 /* Wiz-goal.lua in Resources */,
+				199E6C928417EF765BB29109 /* Wiz-loca.lua in Resources */,
+				0268637331109A48B33D90AA /* Wiz-strt.lua in Resources */,
+				259426098DF6B47F5EF19965 /* air.lua in Resources */,
+				A4E7452B22E0ED7EF42D1E6C /* asmodeus.lua in Resources */,
+				859A615B33301FAE6D7BF5F2 /* astral.lua in Resources */,
+				43B1E06D6A7296831BDF71A9 /* baalz.lua in Resources */,
+				7EAE0FEDB3F50E1A4CA015BD /* bigrm-1.lua in Resources */,
+				831A216BEB7CD0798A3238F0 /* bigrm-10.lua in Resources */,
+				D0B99B60EA37FB558A310A5A /* bigrm-11.lua in Resources */,
+				745A8DDC4F1F6ECDDFEC23A1 /* bigrm-12.lua in Resources */,
+				71C471D2DB44E96A0767C073 /* bigrm-13.lua in Resources */,
+				29B940E4BF3806B151E257D1 /* bigrm-2.lua in Resources */,
+				BEEEF47A26AB28183564D442 /* bigrm-3.lua in Resources */,
+				51F9119B78D5EEDD2D3B916E /* bigrm-4.lua in Resources */,
+				69F0159C68E666A697E6B77A /* bigrm-5.lua in Resources */,
+				518C7B93551155C802EFE420 /* bigrm-6.lua in Resources */,
+				9C40D7378BFFA04DF2A482F9 /* bigrm-7.lua in Resources */,
+				DBF42D9983E92FB9B25DE479 /* bigrm-8.lua in Resources */,
+				BC703D15179D511825C34826 /* bigrm-9.lua in Resources */,
+				4D0603D66ED78FFB9AA17F72 /* castle.lua in Resources */,
+				13CC3A8741CB3152F4842FCD /* dungeon.lua in Resources */,
+				5121DB386918F3DA9259E5F0 /* earth.lua in Resources */,
+				5B198CC858B49FA27D746C77 /* fakewiz1.lua in Resources */,
+				EB7FD6E59BF5AAC4198F9340 /* fakewiz2.lua in Resources */,
+				8636FF8266EEAF4F21756CE4 /* fire.lua in Resources */,
+				6BECFCF0405A37B90D55B212 /* hellfill.lua in Resources */,
+				910E161F2CA84DF7DC28F721 /* juiblex.lua in Resources */,
+				B9B3798EA586C53D0C32551A /* knox.lua in Resources */,
+				B3B9B5C350BDE063757B9D53 /* medusa-1.lua in Resources */,
+				2E5A569CCA58D9A42C3041C2 /* medusa-2.lua in Resources */,
+				A9B208337FC4703CA5347B62 /* medusa-3.lua in Resources */,
+				795D30DBE4384521F98018D1 /* medusa-4.lua in Resources */,
+				F4A99920E858A35D85D98F83 /* minefill.lua in Resources */,
+				FA7D15F30945932D1477DE0E /* minend-1.lua in Resources */,
+				DE234B6937F0A9891BBAE6A1 /* minend-2.lua in Resources */,
+				0A3AAB60330FC44326BF9D0F /* minend-3.lua in Resources */,
+				BF7F911ED9F180AE64BD9EE0 /* minetn-1.lua in Resources */,
+				038A731ED2CF2E634350D5C5 /* minetn-2.lua in Resources */,
+				E2A41C3FB57512B9CB361A8B /* minetn-3.lua in Resources */,
+				A69DE557CC048F4CAE2556F7 /* minetn-4.lua in Resources */,
+				A89982E06CDD4B40F9C166D7 /* minetn-5.lua in Resources */,
+				2F7E59BA22AC80428712ECE8 /* minetn-6.lua in Resources */,
+				E7ACEAAA2D50D944F7AED2C2 /* minetn-7.lua in Resources */,
+				5A89DC7166654C072826D4E3 /* nhcore.lua in Resources */,
+				ED7E223E2A08E07E217B0DAE /* nhlib.lua in Resources */,
+				2A70A9CAFC82B8B5A6C93929 /* oracle.lua in Resources */,
+				5582F77957B5FD4F43DD24AD /* orcus.lua in Resources */,
+				63AB601B4C63E55F6401B565 /* quest.lua in Resources */,
+				96914EC08D1A9FEC618D44DF /* sanctum.lua in Resources */,
+				85892C9528DFB49B4D6540EA /* soko1-1.lua in Resources */,
+				11C0041437134F856F29198C /* soko1-2.lua in Resources */,
+				5FBEBBE184D04B67E495EBD3 /* soko2-1.lua in Resources */,
+				F0BB0024D4CD86862ED2D312 /* soko2-2.lua in Resources */,
+				5B1AB2996F5C67F8E08861A6 /* soko3-1.lua in Resources */,
+				D8C661C169687E9D30C79E70 /* soko3-2.lua in Resources */,
+				6917DE4B91D1962B39BF7410 /* soko4-1.lua in Resources */,
+				C894F72FAF5155372E919339 /* soko4-2.lua in Resources */,
+				7FD5AD60D6C59FDE2610089D /* themerms.lua in Resources */,
+				C0CFFA8472F52694910B63EE /* tower1.lua in Resources */,
+				CA0F03C211AFEE111AE14DA3 /* tower2.lua in Resources */,
+				9BCDA495FE484B4E8B200031 /* tower3.lua in Resources */,
+				0104AB51B16980AAA75EFBB4 /* tut-1.lua in Resources */,
+				1844EBED17D96673CE0AED11 /* tut-2.lua in Resources */,
+				99597BF021109BC3D8F05FD1 /* valley.lua in Resources */,
+				31798F2EC1C85BE2274A5468 /* water.lua in Resources */,
+				6F16E3FE853668B242E387A4 /* wizard1.lua in Resources */,
+				05A68E7DCDC677CDA9462339 /* wizard2.lua in Resources */,
+				133344FA906AE2FB02DCB85E /* wizard3.lua in Resources */,
+				727E166D95FED733ACB65567 /* nevanda5.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1792,7 +1751,6 @@
 				43C0DD900FE79DFE00B63ED3 /* lock.c in Sources */,
 				43C0DD910FE79DFE00B63ED3 /* mail.c in Sources */,
 				43C0DD920FE79DFE00B63ED3 /* makemon.c in Sources */,
-				43C0DD930FE79DFE00B63ED3 /* mapglyph.c in Sources */,
 				43C0DD940FE79DFE00B63ED3 /* mcastu.c in Sources */,
 				43C0DD950FE79DFE00B63ED3 /* mhitm.c in Sources */,
 				43C0DD960FE79DFE00B63ED3 /* mhitu.c in Sources */,
@@ -1894,6 +1852,30 @@
 				43CA7F73108F0B67006D377A /* HearseFileRegistry.m in Sources */,
 				43F33A1610BD59390054E1A9 /* FileLogger.m in Sources */,
 				AA5C00022F000001000000B2 /* iNetHackSceneDelegate.m in Sources */,
+				E7727B44E528B2594F2E2EAA /* calendar.c in Sources */,
+				8C7E715C6A6AC9E2AB8F19B5 /* cfgfiles.c in Sources */,
+				EEC1116F2E365EB6157ABEF9 /* coloratt.c in Sources */,
+				E89C3DA035D10140C765D3C5 /* date.c in Sources */,
+				8D3DCA30F4E027921CE8495F /* earlyarg.c in Sources */,
+				5F68DBDF487B573FD895A829 /* getpos.c in Sources */,
+				062C68684623112648E9EDDE /* glyphs.c in Sources */,
+				0161EED1FC7006B60B8FEFCC /* iactions.c in Sources */,
+				AA88285BE6B4306EAE3CD70A /* insight.c in Sources */,
+				B399D4CB69E8D3848D83C768 /* mdlib.c in Sources */,
+				5F161380D694972BC09A82AC /* nhlobj.c in Sources */,
+				465811FC6B77AED0C08DEF34 /* nhlsel.c in Sources */,
+				02566E5536B99238DFDF4AA6 /* nhlua.c in Sources */,
+				BB8ABE307A691DA9D149B491 /* nhmd4.c in Sources */,
+				95877A4CE50A621CC1438CF9 /* report.c in Sources */,
+				2E95D594729880B221D8CB80 /* selvar.c in Sources */,
+				D57AF2A7257E449488354633 /* sfbase.c in Sources */,
+				7E54AE2ABF4C9D64AFFA2EB0 /* sfstruct.c in Sources */,
+				A4341C6F30F2385A45D60C0F /* stairs.c in Sources */,
+				01336113DFF2B2BFA3D21576 /* strutil.c in Sources */,
+				0C63FC276B65E3FD57A68F5D /* symbols.c in Sources */,
+				773A7F223560BBF80EC0A3C3 /* utf8map.c in Sources */,
+				08B18938427BB5975776D764 /* wizcmds.c in Sources */,
+				EC2D238D54A26ED9CA0CE64D /* PlatformImpl.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1921,12 +1903,17 @@
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
+				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
 		};
@@ -1948,11 +1935,16 @@
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
+				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;
 		};
@@ -2014,12 +2006,17 @@
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/nethack/lib/lua-5.4.8-ios/$(PLATFORM_NAME)",
+				);
 				MARKETING_VERSION = 2.1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.futureshocksoftware.inethack2;
 				PRODUCT_NAME = iNetHack2;
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Distribution;
 		};

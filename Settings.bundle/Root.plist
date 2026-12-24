@@ -155,6 +155,7 @@
 				<string>DawnHack Animated</string>
 				<string>DuskHack</string>
 				<string>Nevanda</string>
+				<string>Nevanda 5.0</string>
 				<string>Tiles32</string>
 				<string>Tiles 32 (Classic)</string>
 				<string>Absurd</string>
@@ -171,6 +172,7 @@
 				<string>dawnhack32-anim</string>
 				<string>duskhack32</string>
 				<string>nevanda32</string>
+				<string>nevanda5</string>
 				<string>tiles32</string>
 				<string>tiles32classic</string>
 				<string>absurd32</string>
@@ -228,7 +230,7 @@
 			<key>MaximumValue</key>
 			<real>1</real>
 			<key>DefaultValue</key>
-			<real>0</real>
+			<real>0.5</real>
 		</dict>
 		<dict>
 			<key>Type</key>

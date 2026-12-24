@@ -43,7 +43,6 @@
 #include <fcntl.h>
 #include "dlb.h"
 #include "hack.h"
-#include "date.h"
 
 #ifdef __APPLE__
 #include "TargetConditionals.h"
@@ -72,13 +71,14 @@ boolean winiphone_clickable_tiles = FALSE;
 boolean winiphone_travel = TRUE;
 
 struct window_procs iphone_procs = {
-"iphone",
+WPID(iphone),	  /* iNethack2 5.0: "iphone", wp_iphone */
 WC_COLOR|WC_HILITE_PET|
 WC_ASCII_MAP|WC_TILED_MAP|
 WC_FONT_MAP|WC_TILE_FILE|WC_TILE_WIDTH|WC_TILE_HEIGHT|
 WC_PLAYER_SELECTION|WC_SPLASH_SCREEN,
 0L,
-{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+{FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
+ FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE}, /* colors */
 iphone_init_nhwindows,
 iphone_player_selection,
 iphone_askname,
@@ -99,7 +99,6 @@ iphone_add_menu,
 iphone_end_menu,
 iphone_select_menu,
 genl_message_menu,	  /* no need for X-specific handling */
-iphone_update_inventory,
 iphone_mark_synch,
 iphone_wait_synch,
 #ifdef CLIPPING
@@ -124,9 +123,6 @@ iphone_delay_output,
 donull,
 donull,
 #endif
-/* other defs that really should go away (they're tty specific) */
-iphone_start_screen,
-iphone_end_screen,
 iphone_outrip,
 genl_preference_update,
 genl_getmsghistory,
@@ -136,6 +132,8 @@ genl_status_finish,
 genl_status_enablefield,
 genl_status_update,
 genl_can_suspend_no,
+iphone_update_inventory,
+iphone_ctrl_nhwindow,
 };
 
 // ScreenTimer object to handle updating map for animated tilesets.
@@ -234,6 +232,11 @@ int child(int wt) {
 
 void iphone_init_nhwindows(int* argc, char** argv) {
 	iflags.window_inited = TRUE;
+	/* Keep all end-of-game score output in one NHW_TEXT window.  Without
+	   this, topten_print() falls back to raw_print() and the iPhone backend
+	   presents every individual score line as a separate OK modal. */
+	iflags.toptenwin = TRUE;
+	set_option_mod_status("toptenwin", set_in_config);
 }
 
 void iphone_player_selection() {
@@ -251,19 +254,19 @@ void iphone_askname() {
 			[defaults setObject:name forKey:kOptionUsername];
 		}
 		// issue 33 patch provided by ciawal
-		if(![name getCString:plname maxLength:PL_NSIZ encoding:NSASCIIStringEncoding]) {
+		if(![name getCString:svp.plname maxLength:PL_NSIZ encoding:NSASCIIStringEncoding]) {
 			// If the conversion fails attempt to perform a lossy conversion instead
 			NSData* lossyName = [name dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];
-			[lossyName getBytes:plname length:PL_NSIZ-1];
-			plname[lossyName.length] = 0;
+			[lossyName getBytes:svp.plname length:PL_NSIZ-1];
+			svp.plname[lossyName.length] = 0;
 		}
-		//NSCAssert1(plname[0], @"Failed to init plname from name '%@'", name);
-        if (!plname[0]) {
-            strcpy(plname, "Mobile User");
+		//NSCAssert1(svp.plname[0], @"Failed to init plname from name '%@'", name);
+        if (!svp.plname[0]) {
+            strcpy(svp.plname, "Mobile User");
             [defaults setObject:@"Mobile User" forKey:kOptionUsername];
         }
 	} else {
-		strcpy(plname, "wizard");
+		strcpy(svp.plname, "wizard");
 	}
 }
 
@@ -296,7 +299,7 @@ void iphone_clear_nhwindow(winid wid) {
 	[w clear];
 }
 
-void iphone_display_nhwindow(winid wid, BOOLEAN_P block) {
+void iphone_display_nhwindow(winid wid, boolean block) {
 	//NSLog(@"iphone_display_nhwindow %d", wid);
 	[[MainViewController instance] displayWindowId:wid blocking:block ? YES:NO];
 }
@@ -316,23 +319,26 @@ void iphone_putstr(winid wid, int attr, const char *text) {
 	[w putString:text];
 }
 
-void iphone_display_file(const char *filename, BOOLEAN_P must_exist) {
+void iphone_display_file(const char *filename, boolean must_exist) {
 	//NSLog(@"iphone_display_file %s", filename);
 	[[MainViewController instance] displayFile:[NSString stringWithCString:filename encoding:NSASCIIStringEncoding]
 									 mustExist:must_exist ? YES : NO];
 }
 
-void iphone_start_menu(winid wid) {
+void iphone_start_menu(winid wid, unsigned long behavior) {
 	//NSLog(@"iphone_start_menu %d", wid);
 	Window *w = [[MainViewController instance] windowWithId:wid];
 	[w startMenu];
 }
 
-void iphone_add_menu(winid wid, int glyph, const ANY_P *identifier,
-					 CHAR_P accelerator, CHAR_P group_accel, int attr, 
-					 const char *str, BOOLEAN_P presel) {
+void iphone_add_menu(winid wid, const glyph_info *glyphinfo,
+					 const ANY_P *identifier,
+					 char accelerator, char group_accel, int attr,
+					 int color, const char *str, unsigned int itemflags) {
 	//NSLog(@"iphone_add_menu %d %s", wid, str);
-    NethackMenuItem *i = [[NethackMenuItem alloc] initWithId:identifier title:str glyph:glyph preselected:presel?YES:NO accelerator:accelerator];
+	int glyph = glyphinfo ? glyphinfo->glyph : 0;
+	BOOL presel = (itemflags & MENU_ITEMFLAGS_SELECTED) ? YES : NO;
+    NethackMenuItem *i = [[NethackMenuItem alloc] initWithId:identifier title:str glyph:glyph preselected:presel accelerator:accelerator];
 	Window *w = [[MainViewController instance] windowWithId:wid];
 	[w addMenuItem:i];
 	[i release];
@@ -357,8 +363,13 @@ int iphone_select_menu(winid wid, int how, menu_item **selected) {
 	return w.menuResult;
 }
 
-void iphone_update_inventory() {
+void iphone_update_inventory(int winid) {
 	//NSLog(@"iphone_update_inventory");
+}
+
+win_request_info *iphone_ctrl_nhwindow(winid wid, int req, win_request_info *info) {
+	//NSLog(@"iphone_ctrl_nhwindow %d %d", wid, req);
+	return NULL;
 }
 
 void iphone_mark_synch() {
@@ -375,15 +386,12 @@ void iphone_cliparound(int x, int y) {
 	v.clip.x = x;
 	v.clip.y = y;
 }
-
-void iphone_cliparound_window(winid wid, int x, int y) {
-	NSLog(@"iphone_cliparound_window %d %d,%d", wid, x, y);
-}
-
-void iphone_print_glyph(winid wid, XCHAR_P x, XCHAR_P y, int glyph, int ignore) {
+void iphone_print_glyph(winid wid, coordxy x, coordxy y,
+						const glyph_info *glyphinfo,
+						const glyph_info *bkglyphinfo) {
 	//NSLog(@"iphone_print_glyph %d %d,%d", wid, x, y);
 	Window *w = [[MainViewController instance] windowWithId:wid];
-	[w setGlyph:glyph atX:x y:y];
+	[w setGlyph:(glyphinfo ? glyphinfo->glyph : 0) atX:x y:y];
 }
 
 void iphone_raw_print(const char *str) {
@@ -411,7 +419,7 @@ int iphone_nhgetch() {
 	return 0;
 }
 
-int iphone_nh_poskey(int *x, int *y, int *mod) {
+int iphone_nh_poskey(coordxy *x, coordxy *y, int *mod) {
 	//NSLog(@"iphone_nh_poskey");
 	NethackEvent *e = [[[MainViewController instance] nethackEventQueue] waitForNextEvent];
 	*x = e.x;
@@ -451,7 +459,7 @@ static NSString *expandInventoryLetters(NSString *lets) {
 	return res;
 }
 
-char iphone_yn_function(const char *question, const char *choices, CHAR_P def) {
+char iphone_yn_function(const char *question, const char *choices, char def) {
 	NSLog(@"iphone_yn_function %s", question);
 	[[MainViewController instance] updateScreen];
 	if (!choices) {
@@ -572,15 +580,7 @@ void iphone_delay_output() {
     usleep(50000); // Standard delay so animations are visible.
 }
 
-void iphone_start_screen() {
-	//NSLog(@"iphone_start_screen");
-}
-
-void iphone_end_screen() {
-	//NSLog(@"iphone_end_screen");
-}
-
-void iphone_outrip(winid wid, int how, long ignore) {
+void iphone_outrip(winid wid, int how, time_t when) {
 	//NSLog(@"iphone_outrip %d", wid);
 }
 
@@ -591,7 +591,6 @@ void iphone_init_options() {
     iflags.use_color = TRUE;
     flags.runmode = RUN_STEP;
     flags.verbose = TRUE;
-    iflags.toptenwin = TRUE;
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     //iNethack2: custom boulder symbol
     NSString *boulderSym = [defaults objectForKey:kOptionBoulderSym];
@@ -607,8 +606,8 @@ void iphone_init_options() {
     
     // Nethack 36: custom boulders work different now.
     if (![boulderSym isEqual: @"`"]) {
-        ov_primary_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
-        ov_rogue_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
+        go.ov_primary_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
+        go.ov_rogue_syms[SYM_BOULDER + SYM_OFF_X] = (nhsym) iflags.bouldersym;
         init_primary_symbols();
         init_showsyms();
     }
@@ -631,9 +630,8 @@ void iphone_init_options() {
 
 #if TARGET_IPHONE_SIMULATOR
     wizard = YES; //iNethack2 YES for sim usually..
-#else */
+#else
     wizard = [defaults boolForKey:kOptionWizard];
-
 #endif
 
     winiphone_autokick = [defaults boolForKey:kOptionAutokick];
@@ -681,20 +679,20 @@ getlock(void)
 	int fd;
 	int pid = getpid(); /* Process ID */
 
-	set_levelfile_name(lock, 0);
+	set_levelfile_name(gl.lock, 0);
 
-	const char* fq_lock = fqname(lock, LEVELPREFIX, 1);
-	if ((fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644)) == -1) {
+	const char* fq_lock = fqname(gl.lock, LEVELPREFIX, 1);
+	if ((fd = open(gl.lock, O_RDWR | O_EXCL | O_CREAT, 0644)) == -1) {
         //char c = yn("There are files from a game in progress. Recover?");
         char c = 'y'; // 2.1.0+: autoload checkpoint file to work smoothly with new saving method.
 		if (c != 'y' && c != 'Y') {
-			int fail = unlink(lock);
+			int fail = unlink(gl.lock);
 			if (!fail) {
 				iphone_remove_stale_files();
-				fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644);
+				fd = open(gl.lock, O_RDWR | O_EXCL | O_CREAT, 0644);
 				delete_savefile();
 			} else {
-				panic("Failed to unlink %s", lock);
+				panic("Failed to unlink %s", gl.lock);
 			}
 		} else {
 			// Try to recover
@@ -704,17 +702,17 @@ getlock(void)
 //				NSCAssert1(!fail, @"Failed to unlink lock %s", lock);
 //				panic("Couldn't recover old game.");
                 iphone_remove_stale_files();
-                fd = open(lock, O_RDWR | O_EXCL | O_CREAT, 0644);
+                fd = open(gl.lock, O_RDWR | O_EXCL | O_CREAT, 0644);
                 delete_savefile();
 			} else {
-				set_levelfile_name(lock, 0);
+				set_levelfile_name(gl.lock, 0);
 				fd = open(fq_lock, O_RDWR | O_EXCL | O_CREAT, 0644);
 			}
 		}
 	}
 	
 	if (write(fd, (char *)&pid, sizeof (pid)) != sizeof (pid))  {
-		raw_printf("Could not lock the game %s.", lock);
+		raw_printf("Could not lock the game %s.", gl.lock);
 		panic("Disk locked?");
 	}
 	close (fd);
@@ -841,95 +839,9 @@ void iphone_haptic(int haptictype) {
     }
 }
 
-boolean
-check_version_64(version_data, filename, complain)
-struct version_info *version_data;
-const char *filename;
-boolean complain;
-{
-    unsigned long sanity2;
-#if __LP64__
-    sanity2=VERSION_SANITY2_64;
-#else
-    sanity2=VERSION_SANITY2;
-#endif
-    
-    if (
-#ifdef VERSION_COMPATIBILITY
-        version_data->incarnation < VERSION_COMPATIBILITY ||
-        version_data->incarnation > VERSION_NUMBER
-#else
-        version_data->incarnation != VERSION_NUMBER
-#endif
-        ) {
-        if (complain)
-            pline("Version mismatch for file \"%s\".", filename);
-        return FALSE;
-    } else if (
-#ifndef IGNORED_FEATURES
-               version_data->feature_set != VERSION_FEATURES ||
-#else
-               (version_data->feature_set & ~IGNORED_FEATURES) !=
-               (VERSION_FEATURES & ~IGNORED_FEATURES) ||
-#endif
-               version_data->entity_count != VERSION_SANITY1 /*||
-               version_data->struct_sizes != sanity2*/) {
-        if (complain)
-            pline("Configuration incompatibility for file \"%s\".",
-                  filename);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-/* this used to be based on file date and somewhat OS-dependant,
- but now examines the initial part of the file's contents */
-boolean
-uptodate_64(fd, name)
-int fd;
-const char *name;
-{
-    int rlen;
-    struct version_info vers_info;
-    boolean verbose = name ? TRUE : FALSE;
-    
-    rlen = read(fd, (genericptr_t) &vers_info, sizeof vers_info);
-    minit();		/* ZEROCOMP */
-    if (rlen == 0) {
-        if (verbose) {
-            pline("File \"%s\" is empty?", name);
-            wait_synch();
-        }
-        return FALSE;
-    }
-    if (!check_version_64(&vers_info, name, verbose)) {
-        if (verbose) wait_synch();
-        return FALSE;
-    }
-    return TRUE;
-}
-
-void
-store_version_64(fd)
-int fd;
-{
-#if __LP64__
-    const static struct version_info version_data = {
-        VERSION_NUMBER, VERSION_FEATURES,
-        VERSION_SANITY1, VERSION_SANITY2_64
-    };
-#else
-    const static struct version_info version_data = {
-        VERSION_NUMBER, VERSION_FEATURES,
-        VERSION_SANITY1, VERSION_SANITY2
-    };
-#endif
-    bufoff(fd);
-    /* bwrite() before bufon() uses plain write() */
-    bwrite(fd,(genericptr_t)&version_data,(unsigned)(sizeof version_data));
-    bufon(fd);
-    return;
-}
+// iNethack2 5.0: the old dlb 64-bit version helpers
+// (check_version_64/uptodate_64/store_version_64) are gone; 5.0
+// handles save/bones versioning in the core (see files.c).
 
 // iNetack added function copied from sys/unix/unixmain.c
 unsigned long
@@ -969,34 +881,37 @@ sys_random_seed()
 void iphone_main() {
 	int argc = 0;
 	char **argv = NULL;
-    
+
     ScreenTimer *screenTimer = [[ScreenTimer alloc] init];
     [screenTimer timerAction];
-    
 
-	
-	// from macmain.c, enables special levels like sokoban
-	x_maze_max = COLNO-1;
-	if (x_maze_max % 2) {
-		x_maze_max--;
-	}
-	y_maze_max = ROWNO-1;
-	if (y_maze_max % 2) {
-		y_maze_max--;
+	/* iNethack2 5.0: follow sys/unix/unixmain.c main() flow.
+	   x_maze_max/y_maze_max are now initialized via the gx grid
+	   (decl.c); set_wear(0)/pickup(1) happen in moveloop_preamble(). */
+
+	/* early_init() must run before initoptions(): it initializes the
+	   obj_descr[], monster and decl global tables that initoptions()
+	   reads (e.g. fill_glyphid_cache() -> parse_id() dereferences
+	   obj_descr[].oc_name/oc_descr). Mirrors unixmain.c main().
+	   NB: early_init()->crashreport_init() does `char *binfile = argv[0]`
+	   on MACOS, so argv must not be NULL — supply a stub. */
+	{
+		char *early_argv[] = { (char *) "iNetHack2", NULL };
+		early_init(1, early_argv);
 	}
 
-	hackpid = getpid();
-	
+	svh.hackpid = getpid();
+	u.uhp = 1; /* prevent RIP on early quits */
+
 	choose_windows(DEFAULT_WINDOW_SYS); /* choose a default window system */
 	initoptions();			   /* read the resource file */
-	init_nhwindows(&argc, argv);		   /* initialize the window system */
-	process_options(argc, argv);	   /* process command line options or equiv */
+	init_nhwindows(&argc, argv);	   /* initialize the window system */
 	iphone_init_options();
 
     NSString* logFilePath =	[[NSString alloc] initWithCString:LOGFILE encoding:NSASCIIStringEncoding];
 
     logFilePath = [NSString stringWithFormat:@"./%@", logFilePath]; //iNethack2 -- fix for iOS8.. needs full path
-    
+
     if (![[NSFileManager defaultManager] fileExistsAtPath:logFilePath]) {
 		[[NSFileManager defaultManager] createFileAtPath:logFilePath contents:nil attributes:nil];
 	}
@@ -1006,20 +921,25 @@ void iphone_main() {
 
 	dlb_init();
 	vision_init();
-	display_gamewindows();		   /* create & display the game windows */
+	init_sound_disp_gamewindows();   /* create & display the game windows */
 
-	Sprintf(lock, "%d%s", getuid(), [NSUserName() cStringUsingEncoding:NSASCIIStringEncoding]);
-	getlock();
+	/* wizard mode access is deferred until here */
+	set_playmode();
+	gp.plnamelen = 0; /* plname always comes from iphone_askname() */
+	plnamesuffix();   /* calls askname() if plname[] is empty */
 
-	register int fd;
-    bool restored = false;
-	if ((fd = restore_saved_game()) >= 0) {
+	Sprintf(gl.lock, "%d%s", getuid(), [NSUserName() cStringUsingEncoding:NSASCIIStringEncoding]);
+	if (*svp.plname)
+		getlock();
+
+	NHFILE *nhfp;
+    boolean restored = FALSE;
+	if (*svp.plname && (nhfp = restore_saved_game()) != 0) {
 #ifdef WIZARD
 		/* Since wizard is actually flags.debug, restoring might
 		 * overwrite it.
 		 */
 		boolean remember_wiz_mode = wizard;
-        restored = true;
 #endif
 		//(void) chmod(fq_save,0);	/* disallow parallel restores */
 		(void) signal(SIGINT, (SIG_RET_TYPE) done1);
@@ -1031,34 +951,36 @@ void iphone_main() {
 #endif
 		pline("Restoring save file...");
 		mark_synch();	/* flush output */
-		if(!dorecover(fd))
-			goto not_recovered;
+		if (dorecover(nhfp)) {
+			restored = TRUE;
+			//wd_message();
 #ifdef WIZARD
-		if(!wizard && remember_wiz_mode) wizard = TRUE;
+			if(!wizard && remember_wiz_mode) wizard = TRUE;
 #endif
-		check_special_room(FALSE);
-		//wd_message();
-		
-		if (discover || wizard) {
-			if(yn("Do you want to keep the save file?") == 'n') {
-			    (void) delete_savefile();
-			}
-			else {
-			    //(void) chmod(fq_save,FCMASK); /* back to readable */
-				// compress only works in the sim
-			    //compress(fq_save);
+			check_special_room(FALSE);
+
+			if (discover || wizard) {
+				if(y_n("Do you want to keep the save file?") == 'n') {
+				    (void) delete_savefile();
+				}
+				else {
+				    //(void) chmod(fq_save,FCMASK); /* back to readable */
+					// compress only works in the sim
+					//compress(fq_save);
+				}
 			}
 		}
-	} else {
-	not_recovered:
-        restored = false;
+		if (program_state.in_self_recover) {
+			program_state.in_self_recover = FALSE;
+		}
+	}
+
+	if (!restored) {
 		player_selection();
 		newgame();
 		//wd_message();
-        set_wear(0);
-		(void) pickup(1);
 	}
-	
+
 	iphone_override_options();
 	[[MainViewController instance] setGameInProgress:YES];
 	moveloop(restored);

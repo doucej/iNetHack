@@ -160,6 +160,11 @@
         return false; // don't bother showing #?
     if ((efp->flags & CMD_NOT_AVAILABLE) != 0)
         return false;
+    /* Keep required wizard commands visible even though they lack AUTOCOMPLETE. */
+    if ((original == 'O' && strcmp(efp->ef_txt, "options") == 0)
+        || (original == 0 && strcmp(efp->ef_txt, "optionsfull") == 0)
+        || strcmp(efp->ef_txt, "wizlevelport") == 0)
+        return true;
     /* if hiding non-autocomplete commands, skip such */
     if ((efp->flags & AUTOCOMPLETE) == 0)
         return false;

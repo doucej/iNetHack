@@ -24,6 +24,8 @@
 #import "Window.h"
 #import "NethackMenuItem.h"
 #import "MainViewController.h"
+#import "NethackEvent.h"
+#import "NethackEventQueue.h"
 #import "TileSet.h"
 #import "NSString+Regexp.h"
 #import "NSString+NetHack.h"
@@ -66,8 +68,14 @@ extern short glyph2tile[];
 	menuWindow.menuResult = kMenuCancelled;
 	self.title = (w.menuPrompt && w.menuPrompt.length > 0) ? menuWindow.menuPrompt : @"Menu";
 
+	NethackEvent *lastEvent = [[MainViewController instance] nethackEventQueue].lastEvent;
+	BOOL offerAllInventory = w.menuHow == PICK_ONE
+		&& w.menuItems.count == 1
+		&& lastEvent
+		&& (lastEvent.key == 't' || lastEvent.key == 'd' || lastEvent.key == 'D');
+
 	// extend menu items
-	if (menuWindow.acceptBareHanded || menuWindow.acceptMoney || menuWindow.acceptMore) {
+	if (menuWindow.acceptBareHanded || menuWindow.acceptMoney || menuWindow.acceptMore || offerAllInventory) {
 		anything any;
 		any.a_int = 0;
 		NethackMenuItem *miParent = [[NethackMenuItem alloc] initWithId:&any title:"Meta" glyph:kNoGlyph preselected:NO];
@@ -80,16 +88,17 @@ extern short glyph2tile[];
 			[menuWindow addMenuItem:mi];
 			[mi release];
 		}
-		if (menuWindow.acceptMore) {
+		if (menuWindow.acceptMore || offerAllInventory) {
 			any.a_int = '*';
-			NethackMenuItem *mi = [[NethackMenuItem alloc] initWithId:&any title:"More (*)"
+			NethackMenuItem *mi = [[NethackMenuItem alloc] initWithId:&any title:"All inventory items (*)"
 																glyph:kNoGlyph isMeta:YES preselected:NO];
 			[menuWindow addMenuItem:mi];
 			[mi release];
 		}
 		if (menuWindow.acceptMoney) {
 			any.a_int = '$';
-            NSString *title = [NSString stringWithFormat:@"%d %s ($)", (int) money_cnt(invent), currency(u.umoney0)];
+		// 5.0: invent is a linked list in instance globals (gi.invent)
+		NSString *title = [NSString stringWithFormat:@"%d %s ($)", (int) money_cnt(gi.invent), currency(u.umoney0)];
 
 			NethackMenuItem *mi = [[NethackMenuItem alloc] initWithId:&any title:[title cStringUsingEncoding:NSASCIIStringEncoding]
 																glyph:kNoGlyph isMeta:YES preselected:NO];
@@ -217,6 +226,32 @@ extern short glyph2tile[];
 	[self.navigationController popToRootViewControllerAnimated:NO];
 }
 
+- (BOOL)itemSupportsAmountSelection:(NethackMenuItem *)i {
+	if (i.isMeta && !i.isGold)
+		return NO;
+
+	int amount = [i.title parseNetHackAmount];
+	if (amount <= 1)
+		return NO;
+
+	NSString *title = self.title.lowercaseString;
+	if ([title containsString:@"throw"] || [title containsString:@"drop"])
+		return YES;
+
+	NethackEvent *lastEvent = [[MainViewController instance] nethackEventQueue].lastEvent;
+	return lastEvent && (lastEvent.key == 't' || lastEvent.key == 'd' || lastEvent.key == 'D');
+}
+
+- (BOOL)showAmountSelectionForItem:(NethackMenuItem *)i {
+	if (menuWindow.menuHow != PICK_ONE || ![self itemSupportsAmountSelection:i])
+		return NO;
+
+	menuWindow.nethackMenuItem = i;
+	itemAmountViewController.menuWindow = menuWindow;
+	[self.navigationController pushViewController:itemAmountViewController animated:YES];
+	return YES;
+}
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
 	NethackMenuItem *i = [self nethackMenuItemAtIndexPath:indexPath];
 	if (menuWindow.menuHow == PICK_ANY) {
@@ -224,7 +259,8 @@ extern short glyph2tile[];
 		UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
 		cell.accessoryType = i.isSelected ? UITableViewCellAccessoryCheckmark:UITableViewCellAccessoryNone;
 	} else {
-		[self finishPickOne:i];
+		if (![self showAmountSelectionForItem:i])
+			[self finishPickOne:i];
 	}
 }
 
@@ -234,17 +270,7 @@ extern short glyph2tile[];
 
 - (void)tableView:(UITableView *)tableView willBeginEditingRowAtIndexPath:(NSIndexPath *)indexPath {
 	[tableView reloadData]; // cancel delete
-	if (menuWindow.menuHow == PICK_ONE && ([self.title containsString:@"throw"] || [self.title containsString:@"drop"])) {
-		NethackMenuItem *i = [self nethackMenuItemAtIndexPath:indexPath];
-		if (!i.isMeta || i.isGold) {
-			menuWindow.nethackMenuItem = i;
-			int a = [i.title parseNetHackAmount];
-			if (a > 1) {
-				itemAmountViewController.menuWindow = menuWindow;
-				[self.navigationController pushViewController:itemAmountViewController animated:YES];
-			}
-		}
-	}
+	[self showAmountSelectionForItem:[self nethackMenuItemAtIndexPath:indexPath]];
 }
 
 #pragma mark UITableView datasource
@@ -343,12 +369,11 @@ forRowAtIndexPath:(NSIndexPath *)indexPath {
 
 //iNethack2: fixes swipe-to-left issue for cells and handles itemAmount
 //overrides the other code that does itemAmount
-//TODO: make THROW non-weapons work with itemAmount (title becomes "Menu" so this code doesn't know the context..need to fix)
 - (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     tv.allowsSelection=FALSE; //iNethack2: to help fix bugginess with amount selection transition
     //iNethack2: support for selecting amount to put/take to/from a container.
-    if ((menuWindow.menuHow == PICK_ONE && ([self.title containsString:@"throw"] || [self.title containsString:@"drop"]))
+    if ([self itemSupportsAmountSelection:[self nethackMenuItemAtIndexPath:indexPath]]
         ||
         (menuWindow.menuHow == PICK_ANY && ([self.title containsString:@"Put"] || [self.title containsString:@"Take"]))) {
         NethackMenuItem *i = [self nethackMenuItemAtIndexPath:indexPath];

@@ -91,9 +91,22 @@ extern short glyph2tile[];
 	[[MainViewController instance] broadcastUIEvent];
 }
 
+- (void) selectAllAmount:(id)sender {
+	int amount = round(amountSlider.maximumValue);
+	amountSlider.value = amount;
+	amountTextLabel.text = [NSString stringWithFormat:@"%d", amount];
+	amountTextField.text = [NSString stringWithFormat:@"%d", amount];
+	menuWindow.nethackMenuItem.amount = amount;
+	[amountTextField resignFirstResponder];
+}
 
 - (void)viewWillAppear:(BOOL)animated {
 	amountSlider.continuous = YES;
+	self.navigationItem.rightBarButtonItem = [[[UIBarButtonItem alloc]
+		initWithTitle:@"All"
+		style:UIBarButtonItemStylePlain
+		target:self
+		action:@selector(selectAllAmount:)] autorelease];
 
 	if (!targetsSet) {
 		// things like this should be in awakeFromNib
@@ -136,6 +149,7 @@ extern short glyph2tile[];
 	amountSlider.minimumValue = 0;
 	amountSlider.maximumValue = amount;
 	amountSlider.value = amount;
+	menuWindow.nethackMenuItem.amount = amount;
     
 
     [amountTextField setKeyboardType:UIKeyboardTypeDecimalPad];
