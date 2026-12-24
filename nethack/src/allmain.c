@@ -47,6 +47,13 @@ early_init(int argc USED_FOR_CRASHREPORT, char *argv[] USED_FOR_CRASHREPORT)
 staticfn void
 moveloop_preamble(boolean resuming)
 {
+#ifdef TILES_IN_GLYPHMAP
+    /* restnames() has restored the randomized descriptions and glyph tiles,
+       so rebuild the decoy table before the first resumed frame. */
+    if (resuming)
+        init_obfuscated_objs();
+#endif
+
     /* if a save file created in normal mode is now being restored in
        explore mode, treat it as normal restore followed by 'X' command
        to use up the save file and require confirmation for explore mode */

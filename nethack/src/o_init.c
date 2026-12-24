@@ -101,6 +101,8 @@ struct obfuscated_obj {
     { TOUCHSTONE, 0, 0, 0, 0 }
 };
 
+static boolean obfuscated_objs_initialized = FALSE;
+
 /* Initialize the obfuscated_objs array so it can be used by obfuscate_tile(). */
 void
 init_obfuscated_objs(void)
@@ -244,6 +246,7 @@ init_obfuscated_objs(void)
             obfuscated_objs[i].unk_glyph_idx;
     } /* for (i = 0; i < NUM_OBFUSCATED_OBJS; i++) */
 
+    obfuscated_objs_initialized = TRUE;
     for (i = 0; i < NUM_OBJECTS; i++)
         obfuscate_tile(i);
 }
@@ -252,6 +255,9 @@ void
 obfuscate_tile(int item)
 {
     int i;
+
+    if (!obfuscated_objs_initialized)
+        return;
 
     for (i = 0; i < NUM_OBFUSCATED_OBJS; i++) {
         if (item == obfuscated_objs[i].objid) {
